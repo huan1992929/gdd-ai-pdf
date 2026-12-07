@@ -1,6 +1,6 @@
-//! Windows only: embed version info (VERSIONINFO) into `pdfcraft-cli.exe`, so Explorer's
-//! Details tab, `(Get-Item pdfcraft-cli.exe).VersionInfo` and inventory tools can read the version
-//! and publisher, as they can for `pdfcraft.exe` (`apps/pdfcraft/build.rs`).
+//! Windows only: embed version info (VERSIONINFO) into `gdd-ai-pdf-cli.exe`, so Explorer's
+//! Details tab, `(Get-Item gdd-ai-pdf-cli.exe).VersionInfo` and inventory tools can read the version
+//! and publisher, as they can for `gdd-ai-pdf.exe` (`apps/pdfcraft/build.rs`).
 //!
 //! On every other target this does nothing. A missing resource compiler is a warning, so a
 //! cross-compile from macOS or Linux still links, unless `PDFCRAFT_REQUIRE_WINRES=1` turns it
@@ -26,16 +26,16 @@ fn main() {
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
     let mut res = winresource::WindowsResource::new();
-    res.set("ProductName", "PdfCraft")
-        .set("FileDescription", "PdfCraft command-line tool")
+    res.set("ProductName", "gdd AI pdf")
+        .set("FileDescription", "gdd AI pdf command-line tool")
         .set("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "pdfcraft-cli.exe")
-        .set("InternalName", "pdfcraft-cli");
+        .set("OriginalFilename", "gdd-ai-pdf-cli.exe")
+        .set("InternalName", "gdd-ai-pdf-cli");
     if let Err(e) = res.compile() {
         if std::env::var_os("PDFCRAFT_REQUIRE_WINRES").is_some() {
             println!("cargo::error=embedding Windows resources failed: {e}");
             return;
         }
-        println!("cargo:warning=pdfcraft-cli.exe built without version resources: {e}");
+        println!("cargo:warning=gdd-ai-pdf-cli.exe built without version resources: {e}");
     }
 }

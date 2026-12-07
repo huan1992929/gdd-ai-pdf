@@ -34,7 +34,7 @@ pub struct DigitalIdEntry {
     pub issuer: String,
     pub email: String,
     pub expires: String,
-    /// Why the ID can't sign (a Windows store certificate whose key PdfCraft can't use): shown
+    /// Why the ID can't sign (a Windows store certificate whose key gdd AI pdf can't use): shown
     /// greyed with the reason, and never selectable.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unusable: Option<String>,
@@ -183,8 +183,8 @@ pub struct SignView {
     pub field: Option<String>,
 }
 
-/// Where new digital IDs are saved: next to the recovery folder (`…/PdfCraft/Digital IDs`, or
-/// `PdfCraftData/Digital IDs` in portable mode).
+/// Where new digital IDs are saved: next to the recovery folder (`…/gdd AI pdf/Digital IDs`, or
+/// `gdd-ai-pdf-data/Digital IDs` in portable mode).
 fn id_dir() -> Option<PathBuf> {
     crate::recovery::default_dir().and_then(|d| d.parent().map(|p| p.join("Digital IDs")))
 }
@@ -779,7 +779,7 @@ mod tests {
 
         let out = PathBuf::from("/scripted/out");
         let files = Arc::new(ScriptedFiles::answering([Picked::Paths(vec![out.clone()])]));
-        let host = Host::builder(AppInfo { id: "pdfcraft", name: "PdfCraft", version: "0" }).files(files.clone()).build();
+        let host = Host::builder(AppInfo { id: "com.gdd.aipdf", name: "gdd AI pdf", version: "0" }).files(files.clone()).build();
         let (intake, _) = FileIntake::new(Wake::none());
         let clipboard = Clipboard::new(EventClipboard::new(|| 0, |_| Ok(0)));
         let services = crate::AppServices::new(Wake::none(), clipboard, None, None, intake, FileWatch::new(Wake::none()).inline());
@@ -1093,7 +1093,7 @@ mod tests {
         let saved = create_in(&dir).unwrap();
         let out_pdf = dir.join("signed.pdf");
         let files = std::sync::Arc::new(craft::host::ScriptedFiles::answering([craft::host::Picked::Paths(vec![out_pdf.clone()])]));
-        let host = craft::host::Host::builder(craft::host::AppInfo { id: "pdfcraft", name: "PdfCraft", version: "0" }).files(files).build();
+        let host = craft::host::Host::builder(craft::host::AppInfo { id: "com.gdd.aipdf", name: "gdd AI pdf", version: "0" }).files(files).build();
         let (intake, _) = craft::platform::open::FileIntake::new(craft::host::Wake::none());
         let clipboard = craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::EventClipboard::new(|| 0, |_| Ok(0)));
         let watch = craft::platform::watch::FileWatch::new(craft::host::Wake::none()).inline();

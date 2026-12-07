@@ -1,6 +1,6 @@
 //! `cargo xtask netcheck`: which network-capable crates the batch path can reach.
 //!
-//! The batch folder job runs `pdfcraft-cli`, which drives `pdfcraft-automation` over
+//! The batch folder job runs `gdd-ai-pdf-cli`, which drives `pdfcraft-automation` over
 //! `pdfcraft-engine`; none of them may open a socket. That promise is only as strong as the
 //! dependency graph behind those three packages, so this gate walks the resolved graph recorded
 //! in `Cargo.lock` and asks, for each of them and each crate that can open a socket, whether that

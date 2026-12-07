@@ -1,4 +1,4 @@
-//! Agents in the open window: the ArtCraft Launcher's switch starts and stops the window's control
+//! Agents in the open window: the gdd Launcher's switch starts and stops the window's control
 //! server for agents, and an agent's requests reach only the agent folders.
 
 use std::path::{Path, PathBuf};
@@ -58,7 +58,7 @@ fn window(dir: &Path, folder: &Path, switch: Arc<AtomicBool>) -> Harness<'static
         settings.read_root = folder.to_string_lossy().into_owned();
         settings.write_root = folder.to_string_lossy().into_owned();
         let save = Box::new(|_: &AgentSettings| Ok(()));
-        app.with_agents(Agents::new(dir, "PdfCraft test".into(), switch, settings, save, prefix_guards()));
+        app.with_agents(Agents::new(dir, "gdd AI pdf test".into(), switch, settings, save, prefix_guards()));
         app
     })
 }
@@ -97,7 +97,7 @@ fn connect(dir: &Path) -> Arc<std::sync::Mutex<ControlClient>> {
 }
 
 // The launcher's switch on: the window listens and publishes where; off: it stops and the
-// connection file goes, so `pdfcraft-cli mcp` finds no window.
+// connection file goes, so `gdd-ai-pdf-cli mcp` finds no window.
 #[test]
 fn the_switch_starts_and_stops_the_window_for_agents() {
     let base = temp("switch");

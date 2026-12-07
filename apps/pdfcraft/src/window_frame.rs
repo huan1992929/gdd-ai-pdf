@@ -7,7 +7,7 @@
 //! offset by the caption and border, leaving a black bar at the top, while the pointer keeps the
 //! un-offset client coordinates, so a click lands above the control that is drawn under it.
 //!
-//! PhotoCraft (storytold/photocraft#2401, #2246), VectorCraft, FigCraft and DesignCraft fixed the
+//! the upstream image editor (storytold/photocraft#2401, #2246), VectorCraft, FigCraft and DesignCraft fixed the
 //! same symptom the same way: strip `WS_CAPTION`/`WS_BORDER` and have Windows recalculate the
 //! frame. winit puts the styles back whenever it changes the window flags (maximize, restore,
 //! ...), so the guard runs every frame; once they are gone it only reads the style.

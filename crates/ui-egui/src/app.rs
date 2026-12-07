@@ -148,7 +148,7 @@ impl PdfCraftApp {
         let mark = if dirty { " •" } else { "" };
         let titled = |name: Option<String>| {
             name.or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
-                .map_or_else(|| "PdfCraft".to_owned(), |name| format!("{name}{mark} — PdfCraft"))
+                .map_or_else(|| "gdd AI pdf".to_owned(), |name| format!("{name}{mark} — gdd AI pdf"))
         };
         let title = titled(front.and_then(|i| crate::canvas::tab_label(self, i)));
         // The web page's title is what an embedding host reads to tell which file opened, so it
@@ -590,7 +590,7 @@ impl PdfCraftApp {
         static SIZES: std::sync::OnceLock<Arc<craft::theme::AppSizes>> = std::sync::OnceLock::new();
         let sizes = SIZES.get_or_init(|| {
             let mut sizes = craft::theme::AppSizes::default();
-            // PdfCraft's shapes and sizes from before the framework port (v0.22.0's `theme.rs`), over the
+            // gdd AI pdf's shapes and sizes from before the framework port (v0.22.0's `theme.rs`), over the
             // framework's Comfortable set: buttons with 6-point corners rather than pills, windows with 10-point
             // corners, 13-point button labels, 11-point small text and 8 points between neighbouring controls.
             // They go in the Comfortable section only, so Compact keeps the framework's own tighter set.
@@ -627,7 +627,7 @@ impl PdfCraftApp {
         root.values.set(craft::ui::contract::MoveBandCursor::Arrow);
         // Every parameter dialog lays out as a document dialog: inline captions, shaded groups, buttons across the foot.
         root.values.set(craft::ui::patterns::form_dialogs::DialogLayout(craft::ui::patterns::form_dialogs::ParamLayout::Document));
-        // PdfCraft's looks, opt-in over the framework's defaults: the filled dropdown triangle, shrinking document
+        // gdd AI pdf's looks, opt-in over the framework's defaults: the filled dropdown triangle, shrinking document
         // tabs with the modified dot, quiet (ghost) Cancel and Don't Save, the theme's page insets and the note
         // pop-up's flat Reply button.
         root.values

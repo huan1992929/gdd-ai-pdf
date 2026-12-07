@@ -22,7 +22,7 @@ fn harness(setup: impl FnOnce(&mut PdfCraftApp) + 'static) -> Harness<'static, P
 #[test]
 fn home_community_card_closes_for_this_run() {
     let mut h = harness(|_| {});
-    let card = h.get_by_role_and_label(egui::accesskit::Role::Group, "Join the ArtCraft community");
+    let card = h.get_by_role_and_label(egui::accesskit::Role::Group, "Join the gdd community");
     let close = card.get_by_label("Close");
     let close_rect = close.rect();
     let end_gap = card.rect().right() - close_rect.right();
@@ -30,7 +30,7 @@ fn home_community_card_closes_for_this_run() {
     close.click();
     h.run_steps(2);
     assert!(h.state().community_card_closed);
-    assert!(h.query_by_label("Join the ArtCraft community").is_none());
+    assert!(h.query_by_label("Join the gdd community").is_none());
     assert!(h.query_by_label("Join our Discord").is_none());
     // Not remembered: a fresh app shows the card again.
     assert!(!crate::control::new_app().community_card_closed);
@@ -77,11 +77,11 @@ fn embedded_mode_hides_community_links_and_discord_button() {
     let h = harness(|app| {
         app.embedded = true;
     });
-    assert!(h.query_by_label("Join the ArtCraft community").is_none());
+    assert!(h.query_by_label("Join the gdd community").is_none());
     assert!(h.query_by_label("Join our Discord").is_none());
-    assert!(h.query_by_label("PdfCraft web page").is_none());
-    assert!(h.query_by_label("PdfCraft on GitHub").is_none());
-    assert!(h.query_by_label("ArtCraft website").is_none());
+    assert!(h.query_by_label("gdd AI pdf web page").is_none());
+    assert!(h.query_by_label("gdd AI pdf on GitHub").is_none());
+    assert!(h.query_by_label("gdd website").is_none());
     assert!(h.query_by_label("Discord").is_none());
 }
 

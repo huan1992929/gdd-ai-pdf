@@ -111,9 +111,12 @@ fn remote_document_paths_to_other_computers_and_devices_are_refused() {
 }
 
 #[test]
-fn urls_follow_the_artcraft_scheme() {
-    assert_eq!(super::APP_PAGE, format!("{}/apps/{}", super::WEBSITE, super::APP));
-    assert_eq!(super::GITHUB, format!("https://github.com/storytold/{}", super::APP));
+fn urls_point_at_this_fork() {
+    let home = "https://github.com/huan1992929/gdd-ai-pdf";
+    assert_eq!(super::APP_PAGE, home);
+    assert_eq!(super::GITHUB, home);
+    assert_eq!(super::WEBSITE, home);
+    assert_eq!(super::DISCORD, home);
     for l in super::LINKS {
         assert!(l.url.starts_with("https://"), "{}", l.url);
         assert!(crate::commands::command(l.command).is_some(), "{} is a registered command", l.command);

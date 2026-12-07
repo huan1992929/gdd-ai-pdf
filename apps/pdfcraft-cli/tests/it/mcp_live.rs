@@ -1,5 +1,5 @@
-//! Plain `pdfcraft-cli mcp` with the suite's AI-MCP flag: it looks for the open window the
-//! ArtCraft Launcher's switch lets agents into, and works without one when there is none.
+//! Plain `gdd-ai-pdf-cli mcp` with the suite's AI-MCP flag: it looks for the open window the
+//! gdd Launcher's switch lets agents into, and works without one when there is none.
 #![cfg(feature = "mcp")]
 
 use std::io::Write as _;
@@ -8,10 +8,10 @@ use std::process::{Command, Stdio};
 
 use serde_json::{Value, json};
 
-const BIN: &str = env!("CARGO_BIN_EXE_pdfcraft-cli");
+const BIN: &str = env!("CARGO_BIN_EXE_gdd-ai-pdf-cli");
 
 fn temp(tag: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("pdfcraft-cli-live-{tag}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("gdd-ai-pdf-cli-live-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("settings")).unwrap();
     std::fs::create_dir_all(dir.join("launcher")).unwrap();
@@ -19,7 +19,7 @@ fn temp(tag: &str) -> PathBuf {
 }
 
 /// `mcp <flags>` with AI-MCP on, its settings in `base/settings` and a launcher that lists no app
-/// (the switch off for PdfCraft); sends `requests` and returns the replies.
+/// (the switch off for gdd AI pdf); sends `requests` and returns the replies.
 fn session(base: &Path, flags: &[&str], requests: &[Value]) -> Vec<Value> {
     let mut child = Command::new(BIN)
         .arg("mcp")
@@ -55,7 +55,7 @@ fn plain_mcp_offers_the_window_and_works_without_it() {
     let names = tool_names(&replies[0]);
     assert!(names.iter().any(|n| n == "ui_state") && names.iter().any(|n| n == "agent_folders"), "{names:?}");
     assert_eq!(replies[1]["result"]["isError"], true);
-    assert!(replies[1]["result"]["content"][0]["text"].as_str().unwrap().contains("needs the open PdfCraft window"), "{}", replies[1]);
+    assert!(replies[1]["result"]["content"][0]["text"].as_str().unwrap().contains("needs the open gdd AI pdf window"), "{}", replies[1]);
     assert_eq!(replies[2]["result"]["isError"], false, "{}", replies[2]);
     let _ = std::fs::remove_dir_all(base);
 }

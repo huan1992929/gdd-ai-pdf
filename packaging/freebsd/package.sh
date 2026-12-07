@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build PdfCraft for FreeBSD and package it:
+# Build gdd AI pdf for FreeBSD and package it:
 #   $DIST/pdfcraft-<version>-freebsd-<arch>.tar.gz   a /usr/local-style tree (bin/, share/)
 #
 # Extract it into /usr/local (or anywhere, and run bin/pdfcraft from there). The desktop entry,
@@ -11,7 +11,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 LINUX="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.pdfcraft
+APP_ID=com.gdd.aipdf
 
 SKIP_BUILD=0
 while [[ $# -gt 0 ]]; do
@@ -46,9 +46,9 @@ HOST_ARCH="$(release_arch "$(uname -m)" 2>/dev/null)" || HOST_ARCH="$(uname -m)"
 if [[ -n "${CARGO_BUILD_TARGET:-}" ]] && [[ "$(uname -s)" != FreeBSD ]]; then
   HOST_ARCH="$(uname -s) $HOST_ARCH"
 fi
-BASENAME="pdfcraft-$VERSION-freebsd-$ARCH"
+BASENAME="gdd-ai-pdf-$VERSION-freebsd-$ARCH"
 
-echo "==> PdfCraft $VERSION for FreeBSD $ARCH"
+echo "==> gdd AI pdf $VERSION for FreeBSD $ARCH"
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
   (cd "$ROOT" && cargo build --release --locked ${CARGO_BUILD_TARGET:+--target "$CARGO_BUILD_TARGET"} -p pdfcraft -p pdfcraft-cli)
@@ -70,9 +70,9 @@ sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$PDFCRAFT_BUILD_DATE/g" \
   "$LINUX/$APP_ID.metainfo.xml.in" >"$STAGE/share/metainfo/$APP_ID.metainfo.xml"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/share/icons/"
 copy_docs "$STAGE/share/doc/pdfcraft"
-# OCR models: the app finds them at <bin>/../share/pdfcraft/models. They come from cargo xtask,
+# OCR models: the app finds them at <bin>/../share/gdd-ai-pdf/models. They come from cargo xtask,
 # which has to run here: build it for this machine, not for CARGO_BUILD_TARGET.
-(unset CARGO_BUILD_TARGET; stage_models "$STAGE/share/pdfcraft/models")
+(unset CARGO_BUILD_TARGET; stage_models "$STAGE/share/gdd-ai-pdf/models")
 
 if [[ -z "${CARGO_BUILD_TARGET:-}" ]] && [[ "$ARCH" = "$HOST_ARCH" ]]; then
   "$STAGE/bin/pdfcraft" --version
