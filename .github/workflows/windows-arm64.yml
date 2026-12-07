@@ -31,7 +31,7 @@ jobs:
       app-name: gdd-ai-pdf
       app-dir: gdd AI pdf
       app-title: gdd AI pdf
-      install-relative-path: Programs/gdd AI pdf
+      install-relative-path: Programs/gdd/gdd AI pdf
       install-scope: perUser
       main-binary: gdd-ai-pdf.exe
       cli-binary: gdd-ai-pdf-cli.exe

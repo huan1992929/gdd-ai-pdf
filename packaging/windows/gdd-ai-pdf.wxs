@@ -66,8 +66,10 @@
     <UIRef Id="GddAiPdfInstallerUI" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="INSTALLFOLDER" Name="gdd AI pdf">
-        <Directory Id="ModelsFolder" Name="models" />
+      <Directory Id="CraftSuiteFolder" Name="gdd">
+        <Directory Id="INSTALLFOLDER" Name="gdd AI pdf">
+          <Directory Id="ModelsFolder" Name="models" />
+        </Directory>
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
