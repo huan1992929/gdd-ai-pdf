@@ -9,7 +9,7 @@ version = "0.23.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/pdfcraft"
+repository = "https://github.com/huan1992929/gdd-ai-pdf"
 
 [workspace.dependencies]
 # The framework facade: every framework crate is reached through it (contract head); its features pick the crates.
@@ -44,7 +44,7 @@ craft-fonts-build = { version = "0.1.0", git = "https://github.com/storytold/cra
 craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "9888a585552d872ec94734daf064f96a0a25c41e", features = ["ui"] }
 craft-pdf = { git = "https://github.com/storytold/craft-libs", version = "0.1.0", rev = "9888a585552d872ec94734daf064f96a0a25c41e", features = ["cos", "crypt", "filters", "fonts"] }
 # The writers the Word and RTF exports map onto (storytold/craft-libs#793), at storytold/craft-libs#1467:
-# its font and colour lookups take constant time, as PdfCraft's own writer did. craft-rtf, craft-wordmodel and
+# its font and colour lookups take constant time, as gdd AI pdf's own writer did. craft-rtf, craft-wordmodel and
 # craft-docx move together: craft_rtf::doc::export takes its own revision's Document.
 craft-rtf = { git = "https://github.com/storytold/craft-libs", version = "0.1.0", rev = "9888a585552d872ec94734daf064f96a0a25c41e" }
 # Shared Base64 encoder; use the existing RTF revision to reuse its codepage dependency.

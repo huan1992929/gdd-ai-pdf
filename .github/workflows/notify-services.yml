@@ -15,6 +15,8 @@ permissions: {}
 
 jobs:
   notify:
-    uses: storytold/craft-common-actions/.github/workflows/notify-services.yml@main
-    secrets:
-      ARTCRAFT_SERVICES_DISPATCH_TOKEN: ${{ secrets.ARTCRAFT_SERVICES_DISPATCH_TOKEN }}
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disabled
+        run: echo "Notifications to the original authors' services are disabled on this fork."

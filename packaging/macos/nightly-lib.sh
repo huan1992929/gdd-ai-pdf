@@ -3,8 +3,8 @@
 # Stable packaging (package.sh, verify.sh) does not source this file. The text checks take tool output
 # as arguments, so packaging/macos/nightly_sign_tests.py runs them without macOS.
 
-MAC_NIGHTLY_APP='PdfCraft Nightly.app'
-MAC_NIGHTLY_ID='ai.storyteller.pdfcraft.nightly'
+MAC_NIGHTLY_APP='gdd AI pdf Nightly.app'
+MAC_NIGHTLY_ID='com.gdd.aipdf.nightly'
 # The release environment's names, as stable release.yml passes them (packaging/macos/import-cert.sh).
 MAC_NIGHTLY_SECRETS=(APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD KEYCHAIN_PASSWORD APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID)
 
@@ -72,7 +72,7 @@ with zipfile.ZipFile(archive) as z:
 PY
 }
 
-# An unpacked payload directory holds exactly the GUI-only Nightly bundle: one thin arm64 PdfCraft
+# An unpacked payload directory holds exactly the GUI-only Nightly bundle: one thin arm64 gdd AI pdf
 # executable, the Nightly identity and the exact version (no numeric fallback), no CLI, no links or special
 # files, no document or URL types.
 mac_nightly_check_bundle() {
@@ -81,15 +81,15 @@ mac_nightly_check_bundle() {
   entries="$(ls -A "$payload")"
   [[ "$entries" == "$MAC_NIGHTLY_APP" && -d "$app" && ! -L "$app" ]] || mac_nightly_die "the archive must hold exactly $MAC_NIGHTLY_APP"
   [[ -z "$(find "$payload" ! -type f ! -type d -print -quit)" ]] || mac_nightly_die 'the bundle contains links or special files'
-  [[ "$(ls -A "$app/Contents/MacOS")" == PdfCraft ]] || mac_nightly_die 'Contents/MacOS must hold only the PdfCraft GUI (no CLI)'
-  [[ -f "$app/Contents/MacOS/PdfCraft" && -x "$app/Contents/MacOS/PdfCraft" ]] || mac_nightly_die 'missing executable GUI'
-  [[ "$(lipo -archs "$app/Contents/MacOS/PdfCraft")" == arm64 ]] || mac_nightly_die 'the GUI must be thin arm64'
+  [[ "$(ls -A "$app/Contents/MacOS")" == gdd AI pdf ]] || mac_nightly_die 'Contents/MacOS must hold only the gdd AI pdf GUI (no CLI)'
+  [[ -f "$app/Contents/MacOS/gdd AI pdf" && -x "$app/Contents/MacOS/gdd AI pdf" ]] || mac_nightly_die 'missing executable GUI'
+  [[ "$(lipo -archs "$app/Contents/MacOS/gdd AI pdf")" == arm64 ]] || mac_nightly_die 'the GUI must be thin arm64'
   plist="$app/Contents/Info.plist"
   for key in CFBundleIdentifier CFBundleExecutable PdfCraftVersion; do
     value="$(plutil -extract "$key" raw -o - "$plist")" || mac_nightly_die "Info.plist has no $key"
     case "$key" in
       CFBundleIdentifier) [[ "$value" == "$MAC_NIGHTLY_ID" ]] ;;
-      CFBundleExecutable) [[ "$value" == PdfCraft ]] ;;
+      CFBundleExecutable) [[ "$value" == gdd AI pdf ]] ;;
       PdfCraftVersion) [[ "$value" == "$version" ]] ;;
     esac || mac_nightly_die "Info.plist $key is not the prepared Nightly identity"
   done

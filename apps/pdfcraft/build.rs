@@ -1,6 +1,6 @@
-//! Windows only: embed the app icon and version info (VERSIONINFO) into `pdfcraft.exe`, so it
+//! Windows only: embed the app icon and version info (VERSIONINFO) into `gdd-ai-pdf.exe`, so it
 //! shows in Explorer, the taskbar, the Start menu and Alt-Tab. A separate PDF document icon
-//! uses resource ID 2; the installer references it as `pdfcraft.exe,-2`.
+//! uses resource ID 2; the installer references it as `gdd-ai-pdf.exe,-2`.
 //!
 //! The build channel comes from `PDFCRAFT_BUILD_CHANNEL`: `nightly-v1` compiles a Nightly build
 //! with its own icon and version, `stable`/unset is the stable build, and anything else is refused
@@ -25,9 +25,9 @@ const DELAY_LOADED: [&str; 2] = ["windows.data.pdf.dll", "prntvpt.dll"];
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=src/build_channel.rs");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/pdfcraft.ico");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/pdfcraft-nightly.ico");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/pdfcraft-document.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-pdf.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-pdf-nightly.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/gdd-ai-pdf-document.ico");
     println!("cargo:rerun-if-changed=src/windows_manifest.rs");
     println!("cargo:rerun-if-env-changed=PDFCRAFT_REQUIRE_WINRES");
     println!("cargo:rerun-if-env-changed=PDFCRAFT_BUILD_SHA");
@@ -71,22 +71,22 @@ fn main() {
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
         .set_manifest(windows_manifest::WINDOWS_MANIFEST)
-        .set("ProductName", if nightly { "PdfCraft Nightly" } else { "PdfCraft" })
-        .set("FileDescription", if nightly { "PdfCraft Nightly PDF workbench" } else { "PdfCraft PDF workbench" })
+        .set("ProductName", if nightly { "gdd AI pdf Nightly" } else { "gdd AI pdf" })
+        .set("FileDescription", if nightly { "gdd AI pdf Nightly PDF workbench" } else { "gdd AI pdf PDF workbench" })
         .set("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "pdfcraft.exe")
-        .set("InternalName", "pdfcraft");
+        .set("OriginalFilename", "gdd-ai-pdf.exe")
+        .set("InternalName", "gdd-ai-pdf");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);
     } else {
-        res.set_icon_with_id("../../assets/app-icon/pdfcraft-document.ico", "2");
+        res.set_icon_with_id("../../assets/app-icon/gdd-ai-pdf-document.ico", "2");
     }
     if let Err(e) = res.compile() {
         if std::env::var_os("PDFCRAFT_REQUIRE_WINRES").is_some() {
             println!("cargo::error=embedding Windows resources failed: {e}");
             return;
         }
-        println!("cargo:warning=pdfcraft.exe built without icon/version resources: {e}");
+        println!("cargo:warning=gdd-ai-pdf.exe built without icon/version resources: {e}");
     }
 }

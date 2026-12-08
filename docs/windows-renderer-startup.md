@@ -2,29 +2,29 @@
 
 ## If the window freezes at startup
 
-Keep the frozen window open. In File Explorer, paste `%APPDATA%\PdfCraft\data\logs` into the address bar. For a portable copy, open `PdfCraftData\logs` beside `pdfcraft.exe`. The current log is `pdfcraft.log`. Copy it before starting PdfCraft again. You can read it while the window is frozen.
+Keep the frozen window open. In File Explorer, paste `%APPDATA%\gdd AI pdf\data\logs` into the address bar. For a portable copy, open `gdd-ai-pdf-data\logs` beside `gdd-ai-pdf.exe`. The current log is `pdfcraft.log`. Copy it before starting gdd AI pdf again. You can read it while the window is frozen.
 
 From 0.23.1 onward, each `pdfcraft::startup` line records a stage and the elapsed milliseconds. The renderer lines identify the GPU and graphics backend. To extract those lines from the installed app, run this in PowerShell:
 
 ```powershell
-Get-Content "$env:APPDATA\PdfCraft\data\logs\pdfcraft.log" |
+Get-Content "$env:APPDATA\gdd AI pdf\data\logs\pdfcraft.log" |
     Select-String 'pdfcraft::startup|drawing on |renderer:|the GPU renderer'
 ```
 
-Include the last launch's matching lines, PdfCraft version, Windows version from `winver`, and whether you launched the Home screen or opened a PDF. The first UI pass means the application prepared the frame. It can still stall while the driver presents it. Review the excerpt before sharing it.
+Include the last launch's matching lines, gdd AI pdf version, Windows version from `winver`, and whether you launched the Home screen or opened a PDF. The first UI pass means the application prepared the frame. It can still stall while the driver presents it. Review the excerpt before sharing it.
 
-For a comparison, close PdfCraft, open PowerShell in the folder containing `pdfcraft.exe`, and run:
+For a comparison, close gdd AI pdf, open PowerShell in the folder containing `gdd-ai-pdf.exe`, and run:
 
 ```powershell
 $env:PDFCRAFT_RENDERER = 'gl'
-.\pdfcraft.exe
+.\gdd-ai-pdf.exe
 ```
 
 Closing this PowerShell window clears the override. Report whether the same operation works with OpenGL.
 
 ## Reproduced failure
 
-On one Windows 11 Pro build 26200 host, the official PdfCraft 0.6.0 x86 installation and
+On one Windows 11 Pro build 26200 host, the official gdd AI pdf 0.6.0 x86 installation and
 portable EXE both exited with code 101 before displaying a usable window. Their EXE SHA-256
 matched: `3a3a9ba75ec9f8ecc25863e9138fac57e17f359a5de5add486efedd83e0fcf8f`.
 The host has an NVIDIA GeForce RTX 3050 Laptop GPU, driver `32.0.16.1088`, and an AMD iGPU.

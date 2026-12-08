@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate the staged Arch launcher without building or opening PdfCraft.
+# Validate the staged Arch launcher without building or opening gdd AI pdf.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -28,18 +28,18 @@ bin="$work/extract/$base/bin"
 mkdir -p "$work/installed"
 cp -R "$bin" "$work/installed/bin"
 bin="$work/installed/bin"
-mv "$bin/pdfcraft" "$bin/pdfcraft-nightly"
-mv "$bin/pdfcraft-cli" "$bin/pdfcraft-nightly-cli"
+mv "$bin/pdfcraft" "$bin/gdd-ai-pdf-nightly"
+mv "$bin/pdfcraft-cli" "$bin/gdd-ai-pdf-nightly-cli"
 
-test ! -e "$stage/bin/.pdfcraft-nightly"
-cmp "$stage/bin/pdfcraft" "$bin/.pdfcraft-nightly/pdfcraft"
-cmp "$stage/bin/pdfcraft-cli" "$bin/pdfcraft-nightly-cli"
+test ! -e "$stage/bin/.gdd-ai-pdf-nightly"
+cmp "$stage/bin/pdfcraft" "$bin/.gdd-ai-pdf-nightly/pdfcraft"
+cmp "$stage/bin/pdfcraft-cli" "$bin/gdd-ai-pdf-nightly-cli"
 export HOME="$work/home with space"
 unset XDG_DATA_HOME PDFCRAFT_CONFIG_DIR
 expect() {
   expected="$1"
   shift
-  actual=$(PATH="$bin:$PATH" pdfcraft-nightly "$@")
+  actual=$(PATH="$bin:$PATH" gdd-ai-pdf-nightly "$@")
   if [[ "$actual" != "$expected" ]]; then
     printf 'expected:\n%s\nactual:\n%s\n' "$expected" "$actual" >&2
     exit 1
@@ -52,9 +52,9 @@ launch() {
   printf 'config=<>\n<--launch-profile>\n<nightly-v1>\n<--profile-root>\n<%s>\n<-->\n' "$profile"
   for file in "$@"; do printf '<%s>\n' "$file"; done
 }
-expect "$(launch "$HOME/.local/share/pdfcraft-nightly" 'sample.dxf')" sample.dxf
+expect "$(launch "$HOME/.local/share/gdd-ai-pdf-nightly" 'sample.dxf')" sample.dxf
 export XDG_DATA_HOME="$work/xdg with space"
-expect "$(launch "$XDG_DATA_HOME/pdfcraft-nightly" 'drawing with spaces.dxf' '--other-name.dxf')" \
+expect "$(launch "$XDG_DATA_HOME/gdd-ai-pdf-nightly" 'drawing with spaces.dxf' '--other-name.dxf')" \
   'drawing with spaces.dxf' '--other-name.dxf'
 # A version query answers with the plain argument, so it needs no profile at all.
 expect "$(printf 'config=<>\n<--version>\n')" --version
@@ -65,7 +65,7 @@ expect "$(printf 'config=<>\n<--launch-profile>\n<nightly-v1>\n<--profile-root>\
 # A PDFCRAFT_CONFIG_DIR from an older wrapper is neither honoured nor rewritten: the profile is the
 # launcher's, and the flavor refuses a variable outside it.
 PDFCRAFT_CONFIG_DIR="$work/explicit with space" \
-  expect "$(launch "$XDG_DATA_HOME/pdfcraft-nightly" 'sample.dxf' | sed '1s|.*|config=<'"$work"'/explicit with space>|')" \
+  expect "$(launch "$XDG_DATA_HOME/gdd-ai-pdf-nightly" 'sample.dxf' | sed '1s|.*|config=<'"$work"'/explicit with space>|')" \
   sample.dxf
 
 echo "PASS: Arch Nightly handoff starts the flavor's profile and preserves launch arguments"

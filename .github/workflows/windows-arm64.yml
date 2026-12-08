@@ -28,7 +28,10 @@ jobs:
     # Intentionally tracked at @main (not SHA-pinned) so org-wide CI improvements, security fixes, and build optimizations propagate without PR churn across all craftapp repos.
     uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
     with:
-      app-name: pdfcraft
-      app-dir: PdfCraft
-      install-relative-path: Programs/ArtCraft/PdfCraft
+      app-name: gdd-ai-pdf
+      app-dir: gdd AI pdf
+      app-title: gdd AI pdf
+      install-relative-path: Programs/gdd/gdd AI pdf
       install-scope: perUser
+      main-binary: gdd-ai-pdf.exe
+      cli-binary: gdd-ai-pdf-cli.exe

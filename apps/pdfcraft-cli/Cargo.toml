@@ -1,12 +1,14 @@
 [package]
 name = "pdfcraft-cli"
-description = "PdfCraft command-line tool: inspect, render and robustness-check PDFs"
+description = "gdd AI pdf command-line tool: inspect, render and robustness-check PDFs"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+autobins = false
+
 [[bin]]
-name = "pdfcraft-cli"
+name = "gdd-ai-pdf-cli"
 path = "src/main.rs"
 
 [lints]
@@ -29,10 +31,10 @@ craft = { workspace = true, features = ["automation", "atomic", "control-agents"
 craft-image-codecs = { workspace = true }
 
 [build-dependencies]
-# VERSIONINFO for pdfcraft-cli.exe; build.rs only uses it when targeting Windows.
+# VERSIONINFO for gdd-ai-pdf-cli.exe; build.rs only uses it when targeting Windows.
 winresource = "0.1"
 
 [features]
 default = ["mcp"]
-# The opt-in MCP server (`pdfcraft-cli mcp`). Build with --no-default-features to leave it out.
+# The opt-in MCP server (`gdd-ai-pdf-cli mcp`). Build with --no-default-features to leave it out.
 mcp = ["pdfcraft-automation/mcp"]
