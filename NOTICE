@@ -7,6 +7,14 @@ The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCr
 not open source and are not covered by the license above; their terms are in
 docs/brand/LICENSE-brand.txt.
 
+GDD application identity (LicenseRef-GDD-Brand)
+
+The official GDD mark belongs to 浙江工业大学工程设计集团有限公司. The project maintainer
+confirmed permission to use and redistribute it with the GDD 影像 and GDD 文档 public
+source repositories and Windows packages. The source code licenses do not grant rights
+to the GDD mark. All other rights in the official mark are reserved by its owner.
+The product-label outlines are set in Noto Sans CJK SC Medium (Sans2.004, SIL OFL 1.1).
+
 Third-party material
 
 - edit-session 0.1.0-alpha.2, Copyright (c) 2026 PerchAnton. See vendor/edit-session/LICENSE-MIT and vendor/edit-session/LICENSE-APACHE.

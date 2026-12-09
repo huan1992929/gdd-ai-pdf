@@ -4,7 +4,7 @@
   "channel": "nightly-v1",
   "source": {
     "master": "assets/app-icon/gdd-ai-pdf-1024.png",
-    "note": "Same GDD vector master as the stable application icon."
+    "note": "Render of the authorized GDD app icon with the product label."
   },
   "transform": {
     "summary": "No recolour and no badge. The nightly files are the stable mark."
@@ -16,5 +16,6 @@
     "gdd-ai-pdf-nightly.icns": "PNG icns entries for the macOS bundle"
   },
   "title": "GDD 文档 nightly app icons",
-  "author": "GDD project contributors"
+  "author": "浙江工业大学工程设计集团有限公司",
+  "license": "LicenseRef-GDD-Brand"
 }

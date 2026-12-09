@@ -8,7 +8,7 @@ PdfCraft is dual-licensed under the MIT License or the Apache License, Version 2
 
 ## GDD edition
 
-The `gdd-brand` branch contains GDD 文档, branded for 浙工大设计院. The app uses the GDD monogram documented in `assets/app-icon/README.md`. The Windows installer and portable package use `gdd-docs.exe` and `gdd-docs-cli.exe`, and the installer has an independent upgrade code and Windows shell registrations.
+The `gdd-brand` branch contains GDD 文档, branded for 浙工大设计院. The app uses the authorized official GDD mark with the label 文档, documented in `assets/app-icon/README.md`. The Windows installer and portable package use `gdd-docs.exe` and `gdd-docs-cli.exe`, and the installer has an independent upgrade code and Windows shell registrations.
 
 ## Main changes
 
@@ -21,7 +21,7 @@ The `gdd-brand` branch contains GDD 文档, branded for 浙工大设计院. The 
   - desktop shortcut: `1A380801-577C-4CDA-9F67-0580B42BCF90`
   - PDF Explorer menu: `A228ECAB-5A5C-41D9-A4D6-180BFA4D6FC9`
   - image Explorer menu: `A825FDAB-75CD-4E3E-8D61-8BAFA9EA50C3`
-- The app icon is the original GDD monogram shared by GDD 影像 and GDD 文档. Its source and rendered variants are documented in `assets/app-icon/README.md`.
+- The app icon pairs the official GDD mark with the product label 文档. See `assets/app-icon/README.md` for artwork credits.
 - The window, home screen, Help menu and About window do not offer Discord, community, website, GitHub, release, source or issue links.
 - Update checks use `huan1992929/gdd-ai-pdf` releases instead of `storytold/pdfcraft`, so this build cannot install an official PdfCraft update.
 - GitHub Actions no longer request the original authors' signing certificates or notify their release services. Workflow **Windows installer** builds an unsigned Windows x64 MSI and portable zip, and the same for Windows ARM64.

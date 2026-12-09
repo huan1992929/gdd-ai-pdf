@@ -41,6 +41,8 @@ pub const ALLOWED_LICENCES: &[&str] = &[
 /// not licensed for reuse by forks. Allowed only for `kind = "logo"` entries under `docs/brand/`
 /// (licences.md).
 pub const BRAND_LICENCE: &str = "LicenseRef-Storyteller-Trademark";
+/// The design group grants distribution of its application mark alongside the GDD editions.
+const GDD_BRAND_LICENCE: &str = "LicenseRef-GDD-Brand";
 
 pub const ADOBE_DATA_ALLOWED: &[(&str, &str)] = &[("hayro-cmap", "assets/cmaps.brotli"), ("hayro-interpret", "src/font/generated/metrics.rs")];
 
@@ -248,7 +250,11 @@ pub fn check(root: &Path, m: &Manifest, repo_files: &[String], lock: &BTreeSet<(
             problems.push(format!("{}: listed twice", a.path));
         }
         let brand = a.licence == BRAND_LICENCE && a.kind == "logo" && a.path.starts_with("docs/brand/");
-        if !brand {
+        let gdd_brand = a.licence == GDD_BRAND_LICENCE
+            && a.kind == "logo"
+            && a.path.starts_with("assets/app-icon/")
+            && a.licence_file == "NOTICE";
+        if !brand && !gdd_brand {
             licence_ok(&a.path, &a.licence, &mut problems);
         }
         if !root.join(&a.licence_file).is_file() {
@@ -568,11 +574,16 @@ mod tests {
     #[test]
     fn brand_licence_only_for_brand_logos() {
         let root = super::root();
-        for (path, kind, pass) in
-            [("docs/brand/example-mark.svg", "logo", true), ("docs/brand/example-mark.svg", "icon", false), ("assets/icons/mark.svg", "logo", false)]
-        {
-            let mut a = asset(path, "Storyteller", kind, BRAND_LICENCE);
-            a.licence_file = "docs/brand/LICENSE-brand.txt".into();
+        for (path, kind, licence, notice, pass) in [
+            ("docs/brand/example-mark.svg", "logo", BRAND_LICENCE, "docs/brand/LICENSE-brand.txt", true),
+            ("docs/brand/example-mark.svg", "icon", BRAND_LICENCE, "docs/brand/LICENSE-brand.txt", false),
+            ("assets/icons/mark.svg", "logo", BRAND_LICENCE, "docs/brand/LICENSE-brand.txt", false),
+            ("assets/app-icon/gdd-ai-pdf.svg", "logo", GDD_BRAND_LICENCE, "NOTICE", true),
+            ("assets/icons/mark.svg", "logo", GDD_BRAND_LICENCE, "NOTICE", false),
+            ("assets/app-icon/gdd-ai-pdf.svg", "logo", GDD_BRAND_LICENCE, "LICENSE-MIT", false),
+        ] {
+            let mut a = asset(path, "Brand owner", kind, licence);
+            a.licence_file = notice.into();
             let m = Manifest { asset: vec![a], ..Default::default() };
             let p = check(&root, &m, &[], &BTreeSet::new());
             assert_eq!(p.iter().all(|p| !p.contains("allowlist")), pass, "{path} {kind}: {p:?}");
