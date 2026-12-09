@@ -235,7 +235,7 @@ fn mcp_live(
     let mut server = pdfcraft_automation::mcp::McpServer::routed(LiveSessions::new(cfg, make)).with_compact(compact);
     let _ = writeln!(
         std::io::stderr().lock(),
-        "gdd-ai-pdf-cli: MCP server on stdio (protocol {}{}); the open gdd AI pdf window while AI agents may use it (gdd Launcher › Settings › AI agents), otherwise a session without a window; close stdin to stop",
+        "gdd-ai-pdf-cli: MCP server on stdio (protocol {}{}); the open 朝晖文档 window while AI agents may use it (gdd Launcher › Settings › AI agents), otherwise a session without a window; close stdin to stop",
         pdfcraft_automation::mcp::PROTOCOL_VERSIONS[0],
         if compact { ", compact tool list" } else { "" }
     );

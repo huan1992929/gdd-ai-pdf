@@ -7,10 +7,12 @@
 //! The catalogs live in [storytold/craft-i18n](https://github.com/storytold/craft-i18n)
 //! (`locales/<code>/common.tsv`, shared by the Crafting Apps, and `pdfcraft.tsv`), not in this
 //! repository. `build.rs` embeds them from `CRAFT_I18N_DIR` (CI and releases check out the commit
-//! in `craft-i18n.rev`); without it the build is English only. Lookup, fallback (gdd AI pdf's rows
-//! over shared ones), plural forms (CLDR) and language names are the `craft-i18n` crate's
+//! in `craft-i18n.rev`); without it the build is English only. The Simplified Chinese catalog is
+//! prepended with `i18n/zh-hans-overlay.tsv`, whose rows win, so keys this fork reworded (and
+//! strings the pinned catalog does not have yet) show in Chinese. Lookup, fallback (gdd AI pdf's
+//! rows over shared ones), plural forms (CLDR) and language names are the `craft-i18n` crate's
 //! (craft-libs). Which languages are offered, how the system locale picks one, right to left and
-//! `{name}` placeholders stay here.
+//! `{name}` placeholders stay here. A fresh install starts in [`DEFAULT_LANGUAGE`].
 //!
 //! # Adding or changing a translation
 //! In craft-i18n: add rows to `locales/<code>/pdfcraft.tsv` (its `docs/integration.md`). They show
@@ -106,6 +108,10 @@ pub fn english_name_for_code(code: &str) -> &str {
 
 /// The `language` preference value that follows the system locale.
 pub const AUTO: &str = "auto";
+
+/// The interface language a fresh install starts in. A saved preference replaces it.
+/// Simplified Chinese (`zh-hans`); English and the other catalogs stay available in Preferences.
+pub const DEFAULT_LANGUAGE: &str = "zh-hans";
 
 /// One UI language gdd AI pdf offers, when its catalogs are embedded: what the app needs beyond
 /// them. Its name and translations come from craft-i18n.

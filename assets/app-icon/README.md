@@ -1,55 +1,23 @@
-# gdd AI pdf app icon
+# 朝晖文档 app icon
 
-<img src="gdd-ai-pdf-small.svg" alt="gdd AI pdf app icon: an engraved lion's head on red" width="128">
+The mark is a rounded square that fades from ink blue through teal to warm orange, with a folded-corner document and a PDF label. There is no sun and no radiating halo. The wordmark 「朝晖文档」 is not part of the icon.
 
-**Creature:** a lion, in a frontal head-and-shoulders portrait, mane running off the bottom of the tile.
+**Source:** the project owner's selected artwork (`zhaohui-wendang-v2`). The icon files are that artwork with the wordmark cropped away and the white outside the rounded square made transparent, then scaled. An earlier sunrise drawing was not used.
 
-**Style:** an engraving (woodcut-weight line work) portrait in the Crafting Apps "owl template" framing:
-a full-bleed colour field, no frame or roundel, the animal looking at the viewer and filling the tile.
+**Tile:** full-bleed for Windows and Linux. macOS uses the same mark at 824 px, centred on a transparent 1024 px canvas.
 
-**Palette:** exactly three colours.
-
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | line work and the figure's contour |
-| Paper | `#efe9dc` | the figure (the lion's silhouette) |
-| gdd AI pdf red (app colour) | `#b70228` | the full-bleed field |
-
-**Tile:** `viewBox="0 0 512 512"`, a rounded square with `rx=112` that clips everything. Windows and Linux
-icons use the full-bleed tile. macOS icons put it on Apple's grid (an 824 px body centred on a transparent
-1024 px canvas).
-
-**Provenance:** the project owner's original drawing, made in gdd (2880 px, keyed to the palette), then
-vectorised (potrace; no filtering or warping).
-Licence: [LICENSE.txt](LICENSE.txt) (`MIT OR Apache-2.0`, like the repo).
+Licence: [LICENSE.txt](LICENSE.txt) (`MIT OR Apache-2.0`).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `gdd-ai-pdf.svg` | the master vector (traced at 2048 px); every PNG, `.ico` and `.icns` is rendered from it |
-| `gdd-ai-pdf-small.svg` | a lighter vector (traced at 1024 px) for places where size matters, such as this README |
-| `gdd-ai-pdf-1024.png` | 1024 px on Apple's grid; also the runtime Dock icon on macOS |
-| `gdd-ai-pdf.icns` | macOS icon (16–1024 px) |
-| `gdd-ai-pdf.ico` | Windows icon (16–256 px), embedded in `gdd-ai-pdf.exe` by `apps/pdfcraft/build.rs` |
-| `gdd-ai-pdf-document.svg` | Windows PDF file icon master: a Lucide document outline, red badge and outlined PDF lettering; no font dependency |
-| `gdd-ai-pdf-document.ico` | Windows PDF file icon (16–256 px), embedded as resource 2 in `gdd-ai-pdf.exe` |
-| `hicolor/<n>x<n>/apps/com.gdd.aipdf.png` | Linux hicolor theme, 16–512 px; the 256 px one is the runtime icon on Windows and Linux |
-| `hicolor/scalable/apps/com.gdd.aipdf.svg` | Linux scalable icon (copy of the master) |
+| `gdd-ai-pdf.svg` | Scalable copy of the 512 px mark |
+| `gdd-ai-pdf-small.svg` | The same mark at 256 px, for this page |
+| `gdd-ai-pdf-1024.png` | 1024 px on Apple's grid; the Dock icon on macOS |
+| `gdd-ai-pdf.icns` | macOS icon |
+| `gdd-ai-pdf.ico` | Windows icon (16–256 px), embedded in `gdd-ai-pdf.exe` |
+| `gdd-ai-pdf-document.svg` | Windows PDF file icon (unchanged) |
+| `hicolor/<n>x<n>/apps/com.gdd.aipdf.png` | Linux hicolor theme, 16–512 px |
 
-Where it shows: `apps/pdfcraft/src/main.rs` sets the window icon (Dock, taskbar, Alt-Tab, launcher) and the
-Wayland app id `com.gdd.aipdf`; `packaging/linux/com.gdd.aipdf.desktop` names the
-hicolor icon.
-
-Windows PDF files use resource 2 (`"gdd-ai-pdf.exe",-2`) when gdd AI pdf is chosen as the default
-reader; the app keeps resource 1. The document outline is adapted from Lucide `file-text`
-1.49.0 (ISC); its badge and outlined lettering are original (`MIT OR Apache-2.0`), covered by
-[LICENSE-document.txt](LICENSE-document.txt). Both icons are embedded, requiring no runtime
-sidecar. This provides a file type icon; first-page thumbnails still need a thumbnail provider.
-
-## Regenerate
-
-```sh
-packaging/icons.sh        # needs resvg and python3; iconutil (macOS) for the .icns
-cargo xtask assets        # then update the sha256 values in ATTRIBUTION.toml and run with --write
-```
+Nightly builds use the same mark, without a separate badge.

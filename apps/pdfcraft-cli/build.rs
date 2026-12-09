@@ -26,8 +26,8 @@ fn main() {
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
     let mut res = winresource::WindowsResource::new();
-    res.set("ProductName", "gdd AI pdf")
-        .set("FileDescription", "gdd AI pdf command-line tool")
+    res.set("ProductName", "朝晖文档")
+        .set("FileDescription", "朝晖文档 command-line tool")
         .set("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "gdd-ai-pdf-cli.exe")
         .set("InternalName", "gdd-ai-pdf-cli");

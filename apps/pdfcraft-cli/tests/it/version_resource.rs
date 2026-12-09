@@ -33,8 +33,8 @@ fn the_exe_has_version_info_with_the_package_version() {
     let start = find(&exe, &utf16("VS_VERSION_INFO")).expect("no version resource");
     let resource = &exe[start..];
     for (key, value) in [
-        ("ProductName", "gdd AI pdf"),
-        ("FileDescription", "gdd AI pdf command-line tool"),
+        ("ProductName", "朝晖文档"),
+        ("FileDescription", "朝晖文档 command-line tool"),
         ("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0."),
         ("OriginalFilename", "gdd-ai-pdf-cli.exe"),
         ("InternalName", "gdd-ai-pdf-cli"),

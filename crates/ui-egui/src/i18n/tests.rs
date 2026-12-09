@@ -249,11 +249,11 @@ fn the_languages_offered_are_the_embedded_ones_of_the_list() {
         return;
     }
     let listed: Vec<&str> = LANGUAGES.iter().map(|l| l.code).collect();
-    assert_eq!(all, listed, "every language gdd AI pdf lists has its catalog in craft-i18n");
+    assert_eq!(all, listed, "every language 朝晖文档 lists has its catalog in craft-i18n");
     assert!(Lang::from_code("pseudo").is_none(), "the pseudo locale is never a setting");
     // craft-i18n has catalogs gdd AI pdf doesn't offer (yet); they are never offered here.
     for code in CRAFT_I18N.iter().map(|(c, ..)| *c).filter(|c| !listed.contains(c)) {
-        assert_eq!(Lang::from_code(code), None, "{code} is not one of gdd AI pdf's languages");
+        assert_eq!(Lang::from_code(code), None, "{code} is not one of 朝晖文档's languages");
     }
 }
 
@@ -423,12 +423,14 @@ fn command_ids_and_undo_phrases_come_from_pdfcraft_s_own_rows() {
 fn language_persists_and_invalid_input_keeps_current_language() {
     let ctx = egui::Context::default();
     let mut app = crate::PdfCraftApp::for_unit_tests();
-    assert_eq!(app.language, AUTO);
+    // The harness pins English. A fresh window uses Simplified Chinese; see
+    // `fresh_install_starts_in_simplified_chinese_and_a_switch_is_restored`.
+    assert_eq!(app.language, "en");
     assert!(app.set_option(&ctx, "language", "xx").is_err());
-    // Settings written before the system-locale default (no key) follow the system.
+    // A settings file with no language key keeps whatever the app already has.
     let mut legacy = crate::PdfCraftApp::for_unit_tests();
     legacy.apply_settings(&crate::settings::import_json("{}").0);
-    assert_eq!(legacy.language, AUTO);
+    assert_eq!(legacy.language, "en");
     needs_catalogs!();
     app.set_option(&ctx, "language", "JA").unwrap();
     assert_eq!(app.language, "ja");
@@ -441,6 +443,63 @@ fn language_persists_and_invalid_input_keeps_current_language() {
     assert_eq!(restored.language, "ja");
     app.set_option(&ctx, "language", AUTO).unwrap();
     assert_eq!(app.language, AUTO);
+}
+
+/// A fresh install draws Simplified Chinese. Choosing English or Chinese in Preferences is
+/// stored and comes back on the next launch. The unit-test harness itself stays on English.
+#[test]
+fn fresh_install_starts_in_simplified_chinese_and_a_switch_is_restored() {
+    assert_eq!(DEFAULT_LANGUAGE, "zh-hans");
+    assert_eq!(normalize_pref(DEFAULT_LANGUAGE), Some("zh-hans"));
+    let ctx = egui::Context::default();
+    let mut app = crate::PdfCraftApp::for_unit_tests();
+    assert_eq!(app.language, "en", "the harness pins English");
+    app.language = DEFAULT_LANGUAGE.to_string();
+    assert_eq!(app.language, "zh-hans");
+    app.set_option(&ctx, "language", "en").unwrap();
+    assert_eq!(app.language, "en");
+    let mut restored = crate::PdfCraftApp::for_unit_tests();
+    restored.apply_settings(&app.settings_snapshot());
+    assert_eq!(restored.language, "en", "English is remembered");
+    restored.set_option(&ctx, "language", "zh-hans").unwrap();
+    assert_eq!(restored.language, "zh-hans");
+    let mut again = crate::PdfCraftApp::for_unit_tests();
+    again.apply_settings(&restored.settings_snapshot());
+    assert_eq!(again.language, "zh-hans", "Simplified Chinese is remembered");
+    again.set_option(&ctx, "language", "ZH-HANS").unwrap();
+    assert_eq!(again.language, "zh-hans");
+    if !needs_catalogs() {
+        assert_eq!(Lang::from_pref(DEFAULT_LANGUAGE), Lang::EN, "without catalogs the keys show in English");
+        return;
+    }
+    let zh = Lang::from_code("zh-hans").expect("zh-hans");
+    let previous = current();
+    set_current(zh);
+    assert_eq!(t("File"), "文件");
+    assert_eq!(t("Interface language"), "界面语言");
+    assert_eq!(t("Welcome to 朝晖文档"), "欢迎使用朝晖文档");
+    assert!(!t("About 朝晖文档").contains("PdfCraft"));
+    set_current(Lang::EN);
+    assert_eq!(t("Welcome to 朝晖文档"), "Welcome to 朝晖文档");
+    assert_eq!(t("File"), "File");
+    set_current(previous);
+}
+
+/// The fork's Simplified Chinese overlay keeps placeholders and the product name.
+#[test]
+fn simplified_chinese_overlay_keeps_placeholders_and_the_product_name() {
+    let text = include_str!("../../i18n/zh-hans-overlay.tsv");
+    let parsed = rows(text);
+    assert!(parsed.len() > 200, "the overlay covers the strings the pinned catalog misses");
+    for (context, source, translation) in &parsed {
+        assert!(!translation.contains("PdfCraft") && !translation.contains("ArtCraft"), "{source}");
+        if context == "@plural" {
+            let other = source.split('|').nth(1).unwrap_or(source);
+            assert!(same_shape(translation, other) || translation.contains('{'), "{source} -> {translation}");
+            continue;
+        }
+        assert!(same_shape(translation, source), "{source} -> {translation}");
+    }
 }
 
 /// `{}` would read as a sentence about nothing in particular.
@@ -519,7 +578,8 @@ fn arabic_catalog_stays_logical() {
     needs_catalogs!();
     let ar = arabic();
     assert_eq!(tr(ar, "Save as…"), "حفظ باسم…");
-    assert_eq!(tr(ar, "About gdd AI pdf"), "حول gdd AI pdf");
+    // The Arabic catalog still keys the old English wording, so the renamed label shows as written.
+    assert_eq!(tr(ar, "About 朝晖文档"), "About 朝晖文档");
     assert_eq!(tr(ar, "Name:"), "الاسم:");
     assert_eq!(tr(ar, "Issued by: "), "صادرة عن: ");
     // Placeholders survive in their logical positions.
@@ -565,7 +625,7 @@ fn unused_id_rows() -> String {
                 continue;
             }
             let Some(command) = pdfcraft_engine::commands::command(&id) else {
-                out.push(format!("{}: @id {id:?} names a command gdd AI pdf doesn't have", lang.code()));
+                out.push(format!("{}: @id {id:?} names a command 朝晖文档 doesn't have", lang.code()));
                 continue;
             };
             if !same_shape(&translation, command.label) {

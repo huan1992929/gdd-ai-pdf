@@ -1,12 +1,12 @@
-gdd AI pdf app icon (gdd-ai-pdf.svg, gdd-ai-pdf-small.svg and every file derived from them in this
-directory: gdd-ai-pdf-1024.png, gdd-ai-pdf.icns, gdd-ai-pdf.ico, hicolor/).
+朝晖文档 app icon (gdd-ai-pdf.svg, gdd-ai-pdf-small.svg and every file derived from the
+selected mark in this directory: gdd-ai-pdf-1024.png, gdd-ai-pdf.icns, gdd-ai-pdf.ico,
+the nightly copies, and hicolor/).
 
-Original artwork made for this project by the project owner, drawn in gdd and vectorised for
-gdd AI pdf (no third-party material). Licensed like the rest of gdd AI pdf, under either of
+The mark is the project owner's selected artwork: a blue-to-orange rounded square and a
+folded-corner document. The wordmark under that artwork is not part of these files.
+Licensed like the rest of this project, under either of
 
   * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
   * MIT license (https://opensource.org/licenses/MIT)
 
 at your option.
-
-Regenerate the derived files with packaging/icons.sh.

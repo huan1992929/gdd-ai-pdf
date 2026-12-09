@@ -1,5 +1,4 @@
-//! Community links: the About dialog shows the credits, and the home screen's community card
-//! closes for the run.
+//! The About dialog shows the credits. The home screen does not offer community or Discord links.
 
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -20,20 +19,13 @@ fn harness(setup: impl FnOnce(&mut PdfCraftApp) + 'static) -> Harness<'static, P
 }
 
 #[test]
-fn home_community_card_closes_for_this_run() {
-    let mut h = harness(|_| {});
-    let card = h.get_by_role_and_label(egui::accesskit::Role::Group, "Join the gdd community");
-    let close = card.get_by_label("Close");
-    let close_rect = close.rect();
-    let end_gap = card.rect().right() - close_rect.right();
-    assert!(end_gap >= 0.0 && end_gap < close_rect.width(), "Close sits just inside the card's trailing edge");
-    close.click();
-    h.run_steps(2);
-    assert!(h.state().community_card_closed);
-    assert!(h.query_by_label("Join the gdd community").is_none());
-    assert!(h.query_by_label("Join our Discord").is_none());
-    // Not remembered: a fresh app shows the card again.
-    assert!(!crate::control::new_app().community_card_closed);
+fn home_has_no_community_card_or_outbound_links() {
+    let h = harness(|_| {});
+    for label in
+        ["Join the gdd community", "Join our Discord", "Discord", "朝晖文档 releases", "朝晖文档 source", "朝晖文档 issues", "朝晖文档 on GitHub"]
+    {
+        assert!(h.query_by_label(label).is_none(), "{label} is not on the home screen");
+    }
 }
 
 /// Runs frames until the node labelled `label` exists and has stopped moving, then returns it. A table row is named by
@@ -79,8 +71,8 @@ fn embedded_mode_hides_community_links_and_discord_button() {
     });
     assert!(h.query_by_label("Join the gdd community").is_none());
     assert!(h.query_by_label("Join our Discord").is_none());
-    assert!(h.query_by_label("gdd AI pdf web page").is_none());
-    assert!(h.query_by_label("gdd AI pdf on GitHub").is_none());
+    assert!(h.query_by_label("朝晖文档 web page").is_none());
+    assert!(h.query_by_label("朝晖文档 on GitHub").is_none());
     assert!(h.query_by_label("gdd website").is_none());
     assert!(h.query_by_label("Discord").is_none());
 }

@@ -1,0 +1,497 @@
+# Simplified Chinese overlay for 朝晖文档.
+# Rows whose English key changed only by the product name are adapted from
+# storytold/craft-i18n locales/zh-hans/pdfcraft.tsv at the commit in craft-i18n.rev
+# (MIT OR Apache-2.0). Copyright 2026 ArtCraft Team and the craft-i18n contributors.
+# The product name in those sentences is replaced with 朝晖文档.
+# Every other row was written from the plain meaning of the English text.
+# No other product's localisation was copied.
+	1 line	1 行
+	A CMap maps a character code to a CID above 65535	CMap 把字符代码映射到大于 65535 的 CID
+	A document script couldn't run: {detail}	文档脚本无法运行：{detail}
+	A font isn't embedded	有字体未嵌入
+	A form field has text that can't be kept yet.	有表单字段包含尚无法保留的文本。
+	A graphics state has a halftone phase (HTP)	图形状态含有半色调相位（HTP）
+	A graphics state has a rendering intent that isn't a name	图形状态的渲染意图不是名称
+	A graphics state has a transfer function (TR)	图形状态含有传递函数（TR）
+	A graphics state has a transfer function (TR2) other than Default	图形状态的传递函数（TR2）不是 Default
+	A graphics state has the rendering intent {}, which isn't a standard one	图形状态的渲染意图是 {}，这不是标准意图
+	A graphics state uses the blend mode {}, which ISO 32000-1 doesn't define	图形状态使用了 ISO 32000-1 未定义的混合模式 {}
+	A halftone has a HalftoneName	半色调含有 HalftoneName
+	A halftone has a transfer function, which only a non-primary colorant's halftone may have	半色调含有传递函数，只有非主色料的半色调才可以有
+	A halftone has type {}: only types 1 and 5 are allowed	半色调类型为 {}：只允许类型 1 和 5
+	A halftone's HalftoneType is missing or isn't an integer	半色调的 HalftoneType 缺失或不是整数
+	A name is longer than 127 bytes	名称超过 127 字节
+	A real number is outside ±3.403 × 10³⁸, or nonzero but within ±1.175 × 10⁻³⁸	实数超出 ±3.403 × 10³⁸，或非零但落在 ±1.175 × 10⁻³⁸ 以内
+	A run numbers at most {n} files.	一次最多为 {n} 个文件编号。
+	A script edited here can be at most 256 KiB long; that change wasn't made.	在此处编辑的脚本最长 256 KiB；该更改未写入。
+	A string is longer than 32767 bytes	字符串超过 32767 字节
+	A {} action isn't allowed	不允许 {} 动作
+	A {} annotation has additional actions	{} 注释含有附加动作
+	A {} annotation has no appearance stream	{} 注释没有外观流
+	A {} annotation isn't set to print, or is hidden	{} 注释未设为打印，或处于隐藏
+	Accept or reject the OCR review of the other document before running OCR here	请先接受或拒绝另一文档的 OCR 校对，再在此处运行 OCR
+	Accessibility results	辅助功能结果
+	Action	动作
+	Action name	动作名称
+	Add 3D model	添加 3D 模型
+	Add Bates Numbering to Files	为文件添加贝茨编号
+	Add Bates numbering to files…	为文件添加贝茨编号…
+	Add tab to group	将标签页加入分组
+	Add tab to new group	将标签页加入新分组
+	Add the files to number.	添加要编号的文件。
+	Added text frame	已添加文本框
+	Agents use 朝晖文档 without a window. The gdd Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on.	智能体可在没有窗口时使用朝晖文档。套件的 AI-MCP 开关打开后，gdd 启动器的“设置 › AI 智能体”开关会允许它们进入当前窗口。
+	An integer is outside the 32-bit range	整数超出 32 位范围
+	Answer	回答
+	Are you Sure you want to delete these {n} pages?	确定要删除这 {n} 页吗？
+	Are you Sure you want to delete this page?	确定要删除此页吗？
+	At most (MB)	上限（MB）
+	Background removal	去除背景
+	Beside each original	放在每个原文件旁边
+	Black and white (binarize)	黑白（二值化）
+	Bold is determined by the selected document font	粗体由所选文档字体决定
+	Bookmark	书签
+	Bottom margin	下边距
+	Box edge marks: bleed has one tick, trim has two, and art has three.	框线标记：出血框一个刻度，裁切框两个，作品框三个。
+	Built-in	内置
+	By name at time, date	按名称、时间、日期
+	Calculation	计算
+	Calculation order links	计算顺序链接
+	Camera image	相机图像
+	Cancel re-read	取消重读
+	Card size	卡片大小
+	Category	类别
+	Certificate chain	证书链
+	Certificate details	证书详细信息
+	Change Author	更改作者
+	Change Keywords	更改关键字
+	Change Subject	更改主题
+	Change Title	更改标题
+	Change marked text	更改标记的文本
+	Check for updates when 朝晖文档 starts	朝晖文档启动时检查更新
+	Checking Options ({on} of {all} in all categories)	正在检查选项（全部类别中 {on}/{all}）
+	Choices	选项
+	Choose a folder for the numbered copies	为编号后的副本选择文件夹
+	Choose a photo	选择照片
+	Choose where the number goes.	选择编号的位置。
+	Cleaning up scans	正在整理扫描件
+	Cleans up the scanned pictures in place: recognized text, comments and links on the pages stay as they are.	就地整理扫描图片：已识别的文字、注释和链接保持不变。
+	Close group	关闭分组
+	Code set	代码集
+	Columns and rows must each be 1 to 99.	列数和行数都必须在 1 到 99 之间。
+	Comb characters:	梳状字符：
+	Combine engines	组合引擎
+	Comment under the pointer	指针下的注释
+	Comments of this kind have no tool to set defaults for	这类注释没有可设置默认值的工具
+	Copies beside the originals need a name ending, so they don't replace them.	放在原文件旁边的副本需要名称结尾，以免覆盖原文件。
+	Copy into Grid	复制到网格
+	Copy into Grid…	复制到网格…
+	Copy name ending	副本名称结尾
+	Corrected text	改正后的文本
+	Create PDF from Images	从图像创建 PDF
+	Create links	创建链接
+	Creep:	爬移：
+	Crop image	裁剪图像
+	Custom calculation script:	自定义计算脚本：
+	Custom properties	自定义属性
+	Custom scale	自定义比例
+	Custom stamp	自定义图章
+	Custom stamps	自定义图章
+	Custom text	自定义文本
+	Custom zoom (%)	自定义缩放（%）
+	DPI	DPI
+	Delete page?	删除页面？
+	Despeckle	去斑点
+	Detecting paper…	正在检测纸张…
+	DeviceCMYK is used, but the PDF/A output intent isn't a CMYK profile	使用了 DeviceCMYK，但 PDF/A 输出意图不是 CMYK 配置文件
+	DeviceRGB is used, but the PDF/A output intent isn't an RGB profile	使用了 DeviceRGB，但 PDF/A 输出意图不是 RGB 配置文件
+	Differences	差异
+	Digital IDs	数字标识
+	Document view	文档视图
+	Downloaded measurements.	已下载测量数据。
+	Drop to add the files	拖放以添加文件
+	Drop to open the files	拖放以打开文件
+	Duplicate tab	复制标签页
+	Edge shadow removal	去除边缘阴影
+	Edit attachment description	编辑附件说明
+	Edit description	编辑说明
+	Edit toolbar	编辑工具栏
+	Engine	引擎
+	Enhance	增强
+	Enhance Scanned File	增强扫描文件
+	Enhance scanned file…	增强扫描文件…
+	Enhancing scans… image {d} of {t}	正在增强扫描件…第 {d}/{t} 张图像
+	Enter valid page numbers	请输入有效的页码
+	Esc leaves full screen	按 Esc 退出全屏
+	Evens out the paper so a grey or yellowed background turns white, and darkens faint strokes. 0 is off.	把纸张铺平，使发灰或发黄的背景变为白色，并加深淡笔画。0 表示关闭。
+	Exporting	正在导出
+	Field "{}" on page {p} has no description (tooltip)	第 {p} 页的字段“{}”没有说明（工具提示）
+	Figure	图
+	Files, numbered in this order	文件，按此顺序编号
+	Filters	滤镜
+	Flatten Fill & Sign	拼合填写与签名
+	Font (unnamed) on page {p} doesn't map its characters to Unicode	第 {p} 页的字体（未命名）没有把字符映射到 Unicode
+	Font {} on page {p} doesn't map its characters to Unicode	第 {p} 页的字体 {} 没有把字符映射到 Unicode
+	Form field on page {p} isn't tagged	第 {p} 页的表单字段未标记
+	Form mode	表单模式
+	Freehand-Highlight	手绘高亮
+	From page	起始页
+	Full screen fills the screen with one page at a time	全屏每次铺满屏幕显示一页
+	Full screen mode with menu bar	带菜单栏的全屏模式
+	General & Interface	常规与界面
+	Group name	分组名称
+	Header and footer text	页眉和页脚文本
+	Held for a capture	等待捕获
+	Highlight Style	高亮样式
+	Horizontal offset from centre	距中心的水平偏移
+	H{n} follows an H{d}; headings should not skip levels	H{n} 接在 H{d} 之后；标题不应跳级
+	Image resolution	图像分辨率
+	Import bookmarks	导入书签
+	In a bar at the top	在顶部栏中
+	In a folder I choose	在我选择的文件夹中
+	In the rail	在导轨中
+	Inherit Zoom	继承缩放
+	Invert middle-button drag	反转中键拖动
+	Italic is determined by the selected document font	斜体由所选文档字体决定
+	Its certificate chains to {} in the trust list “{}”.	其证书链到信任列表“{}”中的 {}。
+	Its {standard} identification couldn't be kept, so the file no longer says it conforms to {standard}.	无法保留其 {standard} 标识，因此文件不再声明符合 {standard}。
+	Its {standard} identification was written back on its own.	其 {standard} 标识已单独写回。
+	Join the gdd Discord	加入 gdd Discord
+	Join the gdd community	加入 gdd 社区
+	Left margin	左边距
+	Level {n}	级别 {n}
+	Lightens shadows along the edges of the scan, such as a book's gutter or a copier's dark border	减轻扫描件边缘的阴影，例如书本装订处或复印机的深色边框
+	Limit characters:	限制字符数：
+	Line Style	线条样式
+	Line Thickness	线条粗细
+	Line ending {n}	线端 {n}
+	Link Type	链接类型
+	Look	外观
+	Mark differences	标记差异
+	Mark the selected text instead	改为标记所选文本
+	Marked content	标记内容
+	Measure diameter	测量直径
+	Measure radius	测量半径
+	Measuring…	正在测量…
+	Metadata stream {object} writes the namespace {namespace} with the prefix {written}, not {prefix}	元数据流 {object} 用前缀 {written} 而不是 {prefix} 写入命名空间 {namespace}
+	Metadata stream {object} writes the namespace {namespace} without a prefix, not with {prefix}	元数据流 {object} 写入命名空间 {namespace} 时没有前缀，而不是使用 {prefix}
+	Modes	模式
+	Move to another group	移到另一分组
+	Moves each sheet's pages toward the fold by this much more than the sheet outside it, so the margins match once the booklet is folded and trimmed.	每一帖的页面比外面一帖多向折缝移动这么多，折好并裁切后边距才能对齐。
+	My stamps	我的图章
+	Navigation rail side	导航栏所在侧
+	New bookmarks from text styles	从文本样式新建书签
+	New bookmarks from text styles…	从文本样式新建书签…
+	New group	新建分组
+	New tab in group	在分组中新建标签页
+	No document language is set	未设置文档语言
+	No free file name for {name}	{name} 没有可用的文件名
+	No page has text: the document appears to be images of pages	没有页面含有文本：文档看起来是页面的图像
+	No scanned pages were cleaned up.	没有扫描页被整理。
+	Nothing was numbered: {reason}	没有编号：{reason}
+	Numbered copies are written; the original files are not changed.	已写入编号后的副本；原文件未更改。
+	OCR options	OCR 选项
+	Only text fields and check boxes with one export value can be copied into a grid	只有具有一个导出值的文本字段和复选框可以复制到网格中
+	Only web (http, https) and email addresses open, and 朝晖文档 asks first, as for other links.	只会打开网页（http、https）和电子邮件地址，并且朝晖文档会像其他链接一样先询问。
+	Open web and email addresses written in the page text	打开写在页面文字中的网页和电子邮件地址
+	Operation:	操作：
+	Optimizing	正在优化
+	Optimizing… reading page {d} of {t}	正在优化…正在读取第 {d}/{t} 页
+	Optimizing… reading the pages	正在优化…正在读取页面
+	Original: {n} pages. Replacement: pages {a} to {b} of {m}.	原文档：{n} 页。替换内容：第 {a} 到 {b} 页，共 {m} 页。
+	Overlay text source	覆盖文本来源
+	PDF/A and PDF/UA	PDF/A 和 PDF/UA
+	PDF/A problems	PDF/A 问题
+	Page Properties	页面属性
+	Page Setup…	页面设置…
+	Page actions	页面动作
+	Page content	页面内容
+	Page length	页面长度
+	Page navigation controls	页面导航控件
+	Page navigation controls moved to the rail	页面导航控件已移到导轨
+	Page navigation controls moved to the top bar	页面导航控件已移到顶部栏
+	Page number format	页码格式
+	Page properties…	页面属性…
+	Page setup dialog is not available on this system.	此系统上没有页面设置对话框。
+	Page {pages}	第 {pages} 页
+	Page {page}: {reading} {label}	第 {page} 页：{reading} {label}
+	Page {page}: {reason}	第 {page} 页：{reason}
+	Page {page}: {what}.	第 {page} 页：{what}。
+	Page {p} doesn't tab in structure order	第 {p} 页的 Tab 顺序不是结构顺序
+	Page {p}: {n} untagged content item	第 {p} 页：{n} 个未标记内容项
+	Page {p}: {n} untagged content items	第 {p} 页：{n} 个未标记内容项
+	Page {} has a boundary smaller than 3 or larger than 14400 units	页面 {} 的边界小于 3 或大于 14400 个单位
+	Page {} has additional actions	页面 {} 含有附加动作
+	Page {} has transparency but no device-independent blending colour space or PDF/A output intent	页面 {} 有透明度，但没有与设备无关的混合色彩空间或 PDF/A 输出意图
+	Pages to read	要读取的页面
+	Pages {pages}	第 {pages} 页
+	Panning or auto-scrolling with the middle (wheel) button moves the page the other way.	用中键（滚轮）平移或自动滚动时，页面会朝相反方向移动。
+	Picture	图片
+	Pictures	图片
+	Pin tab	固定标签页
+	Prepare grouped text	准备分组文本
+	Re-reading the page…	正在重读此页…
+	Re-reading the region…	正在重读此区域…
+	Reading the drawing for snapping…	正在读取图形以便对齐…
+	Real distance	实际距离
+	Recognizing text	正在识别文本
+	Redacted area	密文区域
+	Remove from group	移出分组
+	Remove scan speckle	去除扫描斑点
+	Remove {standard} identification	移除 {standard} 标识
+	Removes isolated dark specks such as dust and scanner noise. The only filter black and white scans take.	去除灰尘和扫描仪噪声这类孤立的深色斑点。这是黑白扫描件唯一可用的滤镜。
+	Replace it	替换它
+	Replaces this header and footer, and no other.	只替换此页眉和页脚，不替换其他的。
+	Reset side panels	重置侧边面板
+	Right margin	右边距
+	Rules	规则
+	Run form script	运行表单脚本
+	Save as {level}	另存为 {level}
+	Save changes to “{name}” before quitting?	退出前保存对“{name}”的更改？
+	Save copies	保存副本
+	Saved measurements: {n}	已保存的测量：{n}
+	Saved signatures	已保存的签名
+	Search for	查找
+	Search results	搜索结果
+	Select one field to copy it into a grid	选择一个字段以复制到网格
+	Select the text it should mark first	请先选择它应标记的文本
+	Selected link	所选链接
+	Selected object	所选对象
+	Selected objects	所选对象
+	Selects paper size and orientation from the printer driver. For paper tray, print quality or other driver defaults, use Properties…	从打印机驱动程序选择纸张大小和方向。纸盒、打印质量或其他驱动程序默认值请使用属性…
+	Separation colour spaces named {} differ in their alternate space or tint transform	名为 {} 的分色色彩空间在替代空间或色调变换上不一致
+	Show or hide the Tools panel	显示或隐藏工具面板
+	Show or hide the side panel	显示或隐藏侧边面板
+	Show tab numbers	显示标签页编号
+	Signature actions	签名动作
+	Signature is invalid	签名无效
+	Signature is valid	签名有效
+	Signature photo	签名照片
+	Signature preview	签名预览
+	Signature validity is unknown	签名有效性未知
+	Signing time is from the clock on the signer's computer.	签名时间来自签名者计算机上的时钟。
+	Skip	跳过
+	Snapshot area	快照区域
+	Some content could not be read for device colour	部分内容无法按设备颜色读取
+	Special:	特殊：
+	Split by	拆分依据
+	Split view documents	拆分视图中的文档
+	Start number	起始编号
+	Step to add	递增量
+	Straighten pages scanned sideways or upside down	把横放或倒置扫描的页面转正
+	Straighten skewed text lines	拉直倾斜的文本行
+	Strategy	策略
+	Suffix	后缀
+	Supported files	支持的文件
+	Switch to List view to change the pages it takes	切换到列表视图以更改它所取的页面
+	Tab Order	Tab 顺序
+	Tab group	标签页分组
+	Table cells	表格单元格
+	Tag properties	标记属性
+	Tesseract	Tesseract
+	Text box actions	文本框动作
+	The ECDSA signature is not in canonical DER (trailing bytes, padding or a missing sign byte); it was read anyway.	ECDSA 签名不是规范 DER（有尾随字节、填充或缺少符号字节）；仍已读取。
+	The ECDSA signature is the raw r and s values instead of a DER sequence; it was read anyway.	ECDSA 签名是原始的 r 和 s 值，而不是 DER 序列；仍已读取。
+	The RSA signature value does not have the length of the key's modulus (leading zero bytes dropped or added); it was read anyway.	RSA 签名值的长度与密钥模数不一致（前导零字节被去掉或加上）；仍已读取。
+	The RSA signature's DigestInfo has no NULL parameter (older signers write it so); it was read anyway.	RSA 签名的 DigestInfo 没有 NULL 参数（较旧的签名者会这样写）；仍已读取。
+	The XMP extension schema container in metadata stream {object} holds no rdf:Bag	元数据流 {object} 中的 XMP 扩展架构容器没有 rdf:Bag
+	The XMP extension schema container in metadata stream {object} holds {found}, not one rdf:Bag	元数据流 {object} 中的 XMP 扩展架构容器包含的是 {found}，而不是一个 rdf:Bag
+	The XMP extension schema {schema} in metadata stream {object} describes {item} with an empty {entry} entry	元数据流 {object} 中的 XMP 扩展架构 {schema} 用空的 {entry} 项描述 {item}
+	The XMP extension schema {schema} in metadata stream {object} describes {item} without a {entry} entry	元数据流 {object} 中的 XMP 扩展架构 {schema} 描述 {item} 时没有 {entry} 项
+	The XMP extension schema {schema} in metadata stream {object} has an empty {entry} entry	元数据流 {object} 中的 XMP 扩展架构 {schema} 有一个空的 {entry} 项
+	The XMP extension schema {schema} in metadata stream {object} has no {entry} entry	元数据流 {object} 中的 XMP 扩展架构 {schema} 没有 {entry} 项
+	The XMP property {property} in metadata stream {object} should have the value type {type}	元数据流 {object} 中的 XMP 属性 {property} 的值类型应为 {type}
+	The XMP property {property} in metadata stream {object}, written {written}, should have the value type {type}	元数据流 {object} 中的 XMP 属性 {property}（写为 {written}）的值类型应为 {type}
+	The browser's print dialog decides copies, two-sided printing and colour.	份数、双面打印和颜色由浏览器的打印对话框决定。
+	The certificate of {} does not allow this many CA certificates below it (path length), so it is not used to vouch for {}.	{} 的证书不允许其下有这么多 CA 证书（路径长度），因此不用于为 {} 担保。
+	The certificate of {} has critical extensions 朝晖文档 does not recognize, so it is not used to vouch for {}.	{} 的证书含有朝晖文档无法识别的关键扩展，因此不用于为 {} 担保。
+	The certificate of {} is not a CA certificate that may issue certificates, so it is not used to vouch for {}.	{} 的证书不是可以签发证书的 CA 证书，因此不用于为 {} 担保。
+	The certificate of {} was not valid at the time of signing, so it is not used to vouch for {}.	{} 的证书在签名时无效，因此不用于为 {} 担保。
+	The creep moves the innermost sheet's pages too far for this many pages. Reduce Creep.	爬移使最内侧一帖的页面移动得太远。请减小爬移。
+	The date language can't be used.	无法使用该日期语言。
+	The date pattern can't be used.	无法使用该日期格式。
+	The dock does not allow that change to this panel	停靠栏不允许对这个面板做该更改
+	The document changed. Reopen Document Properties to edit the current version.	文档已更改。请重新打开文档属性以编辑当前版本。
+	The document has been altered or corrupted since the signature was applied.	自应用此签名以来，文档已被篡改或损坏。
+	The document has been altered or corrupted since the timestamp was applied.	自应用此时戳以来，文档已被篡改或损坏。
+	The document has been altered since this signature was applied in ways it does not permit ({}).	自应用此签名以来，文档发生了它不允许的更改（{}）。
+	The document has been altered since this timestamp was applied in ways it does not permit ({}).	自应用此时戳以来，文档发生了它不允许的更改（{}）。
+	The document has been modified since this signature was applied, but the changes are permitted ({}).	自应用此签名以来文档已被修改，但这些更改是允许的（{}）。
+	The document has been modified since this timestamp was applied, but the changes are permitted ({}).	自应用此时戳以来文档已被修改，但这些更改是允许的（{}）。
+	The document has no tags (structure tree)	文档没有标记（结构树）
+	The document has no title	文档没有标题
+	The document isn't marked as tagged (MarkInfo Marked)	文档未标记为已标记（MarkInfo Marked）
+	The document isn't tagged, so none of its content is	文档未加标记，因此其内容都没有标记
+	The document refused these properties. Correct them and try again.	文档拒绝了这些属性。请改正后重试。
+	The document's XMP metadata held the redacted text and was removed.	文档的 XMP 元数据中含有被密文处理的文本，已将其移除。
+	The document's embedded revocation information shows that the signer's certificate has not been revoked.	文档中嵌入的吊销信息表明签名者的证书未被吊销。
+	The embedded timestamp token is valid and its authority is trusted; trusted time is {}.	嵌入的时间戳令牌有效，其机构受信任；可信时间是 {}。
+	The field table could not be added.	无法添加字段表。
+	The file doesn't start with a %PDF-1.0 to %PDF-1.7 header line	文件开头不是 %PDF-1.0 到 %PDF-1.7 的标题行
+	The file header isn't followed by a comment of four bytes above 127	文件标题后没有四个高于 127 的字节组成的注释
+	The file identifier (ID) in the trailer isn't two non-empty strings	尾部的文件标识符（ID）不是两个非空字符串
+	The first page is numbered {label}.	第一页的编号是 {label}。
+	The font {} isn't embedded	字体 {} 未嵌入
+	The halftone for the colorant {} has no transfer function	色料 {} 的半色调没有传递函数
+	The metadata doesn't identify the file as {}	元数据没有把文件标识为 {}
+	The name ending can't contain / \\ : * ? " < > |	名称结尾不能包含 / \\ : * ? " < > |
+	The number of digits must be from 1 to 12.	位数必须在 1 到 12 之间。
+	The page can't be previewed	无法预览此页
+	The photo could not be read.	无法读取这张照片。
+	The prefix and suffix can have at most 128 characters, and no # or >>.	前缀和后缀最多 128 个字符，且不能包含 # 或 >>。
+	The printer's paper sizes are still being read	仍在读取打印机的纸张尺寸
+	The re-read was cancelled; the words are unchanged	已取消重读；词语未更改
+	The security settings don't allow screen readers to read the text	安全设置不允许屏幕阅读器阅读文本
+	The signature algorithm and the SignerInfo's digest algorithm name different hashes; the signature was made with the SignerInfo's.	签名算法与 SignerInfo 的摘要算法使用了不同的散列；签名是用 SignerInfo 的算法生成的。
+	The signature carries an unverified timestamp ({}): the timestamp authority is not in your list of trusted certificates, so the signing time claimed by the signer is used instead.	签名带有未验证的时间戳（{}）：时间戳机构不在你的受信任证书列表中，因此改用签名者声称的签名时间。
+	The signature contents are not hexadecimal.	签名内容不是十六进制。
+	The signature could not be checked ({}).	无法检查签名（{}）。
+	The signature could not be read ({}).	无法读取签名（{}）。
+	The signature could not be verified ({}).	无法验证签名（{}）。
+	The signature has no valid byte range.	签名没有有效的字节范围。
+	The signature includes an embedded timestamp.	签名包含嵌入的时间戳。
+	The signature is BER-encoded (indefinite lengths) rather than DER; it was read leniently.	签名是 BER 编码（不定长度）而不是 DER；已宽松读取。
+	The signature uses the legacy adbe.x509.rsa_sha1 format.	签名使用旧式 adbe.x509.rsa_sha1 格式。
+	The signature value does not match the signer's certificate: the signature is corrupt.	签名值与签名者的证书不符：签名已损坏。
+	The signature's byte range does not exclude exactly its contents.	签名的字节范围没有恰好排除其内容。
+	The signature's byte range does not match the file.	签名的字节范围与文件不符。
+	The signature's signed attributes have no content type, which CMS requires; it was read anyway.	签名的已签名属性没有 CMS 要求的内容类型；仍已读取。
+	The signature's signed attributes have no message digest, so the signature does not cover the document.	签名的已签名属性没有消息摘要，因此签名没有覆盖文档。
+	The signature's signed attributes name a content type other than data, so it is not a signature of the document.	签名的已签名属性指定的内容类型不是 data，因此它不是文档的签名。
+	The signature's timestamp token could not be verified ({}).	无法验证签名的时间戳令牌（{}）。
+	The signature's timestamp token does not cover the signature value.	签名的时间戳令牌没有覆盖签名值。
+	The signed content is a constructed (segmented) OCTET STRING, as BER allows; it was read anyway.	已签名内容是 BER 允许的构造型（分段）OCTET STRING；仍已读取。
+	The signer's certificate does not allow digital signatures (its key usage has neither digital signature nor non-repudiation).	签名者的证书不允许数字签名（其密钥用法既没有数字签名也没有不可否认）。
+	The signer's certificate has been revoked ({}).	签名者的证书已被吊销（{}）。
+	The signer's certificate has critical extensions 朝晖文档 does not recognize ({}).	签名者的证书含有朝晖文档无法识别的关键扩展（{}）。
+	The signer's certificate is not in the signature.	签名中没有签名者的证书。
+	The signer's certificate is not issued for signing documents (its extended key usage has no document-signing purpose).	签名者的证书不是用于签署文档的（其扩展密钥用法没有文档签名用途）。
+	The signer's certificate was not valid at the time of signing.	签名者的证书在签名时无效。
+	The signer's identity is unknown because it has not been included in your list of trusted certificates and none of its parent certificates are trusted certificates.	签名者的身份未知，因为你的受信任证书列表中没有它，其上级证书也都不是受信任证书。
+	The signer's identity is valid.	签名者的身份有效。
+	The spot colour {} of a DeviceN colour space isn't in its Colorants dictionary	DeviceN 色彩空间的专色 {} 不在其 Colorants 字典中
+	The start number must be at least 1.	起始编号必须至少为 1。
+	The timestamp authority's certificate is not issued for time stamping.	时间戳机构的证书不是用于时间戳的。
+	The timestamp authority's certificate was not valid at the time of timestamping.	时间戳机构的证书在加盖时间戳时无效。
+	The timestamp contents are not hexadecimal.	时间戳内容不是十六进制。
+	The timestamp has no valid byte range.	时间戳没有有效的字节范围。
+	The timestamp token could not be read ({}).	无法读取时间戳令牌（{}）。
+	The timestamp token is valid and its authority is trusted.	时间戳令牌有效，其机构受信任。
+	The timestamp token is valid, but the timestamp authority is not in your list of trusted certificates.	时间戳令牌有效，但时间戳机构不在你的受信任证书列表中。
+	The timestamp's byte range does not exclude exactly its contents.	时间戳的字节范围没有恰好排除其内容。
+	The timestamp's byte range does not match the file.	时间戳的字节范围与文件不符。
+	The trailer has no file identifier (ID)	尾部没有文件标识符（ID）
+	The window shows the file name, not the title (Initial View > Show)	窗口显示的是文件名，不是标题（初始视图 > 显示）
+	There is no document to print.	没有可打印的文档。
+	This document has no text to make bookmarks from.	此文档没有可用于生成书签的文本。
+	This document has not been modified since this signature was applied.	自应用此签名以来，此文档未被修改。
+	This document has not been modified since this timestamp was applied.	自应用此时戳以来，此文档未被修改。
+	This document lists no layers to show.	此文档没有可显示的图层。
+	This field is read-only, so it can't be signed.	此字段为只读，因此无法签名。
+	This form has too many fields, or a field name too long, for 朝晖文档 to read them all. Any signature among the rest is not listed, so the document is treated as signed.	此表单的字段太多，或某个字段名太长，朝晖文档无法全部读取。其余部分中的任何签名都不会列出，因此该文档被视为已签名。
+	This script is too long to edit here ({kib} KiB); its start is shown. It is kept as it is.	此脚本太长，无法在此编辑（{kib} KiB）；显示的是开头。脚本保持原样。
+	This signature carries certification permissions, but the document does not name it as its certification, so it is checked as an approval signature.	此签名带有认证权限，但文档没有把它指定为认证签名，因此按批准签名检查。
+	This signature uses RIPEMD-160, a legacy 160-bit hash algorithm that is no longer recommended for signatures. It still validates, but it should not be relied on.	此签名使用 RIPEMD-160，这是不再建议用于签名的旧式 160 位散列算法。它仍能验证，但不应依赖它。
+	This signature uses SHA-1, a weak hash algorithm: collisions in it have been demonstrated. It still validates because many documents signed years ago use it, but it should not be relied on.	此签名使用 SHA-1，这是一种弱散列算法：已有人演示过它的碰撞。因为许多多年前签署的文档仍使用它，所以它仍能验证，但不应依赖它。
+	This signature uses an RSA key shorter than 2048 bits, which is no longer considered strong enough for signatures. It still validates, but it should not be relied on.	此签名使用短于 2048 位的 RSA 密钥，这已不再被认为足以用于签名。它仍能验证，但不应依赖它。
+	To page	结束页
+	Toolbar	工具栏
+	Top margin	上边距
+	Turn off so that only Ctrl+L (⌘L on macOS) leaves full screen, as for a kiosk display.	关闭后，只有 Ctrl+L（macOS 上为 ⌘L）能退出全屏，适合信息亭显示。
+	Turn off to keep the page display, such as continuous scrolling, in full screen.	关闭后，全屏时保留页面显示方式，例如连续滚动。
+	Unpin tab	取消固定标签页
+	Unsigned signature field	未签名的签名字段
+	Unspecified	未指定
+	Unsupported measurements: {n}	不支持的测量：{n}
+	Use Column Order	使用列顺序
+	Use Document Structure	使用文档结构
+	Use Row Order	使用行顺序
+	Validation	验证
+	Vertical offset from centre	距中心的垂直偏移
+	Which header and footer:	哪个页眉和页脚：
+	Working	正在处理
+	X	X
+	Y	Y
+	a Type 3 font has no widths, so its glyphs are spaced by their procedures	Type 3 字体没有宽度，因此字形按其过程间距排列
+	a colour couldn't be computed, so part of the page is painted in a fallback colour	无法计算某种颜色，因此页面的一部分用后备颜色绘制
+	alternate text hides an annotation inside it	替代文本把其中的注释藏了起来
+	alternate text on an element with no page content	没有页面内容的元素上有替代文本
+	an image's colour table is malformed, so it may be drawn wrongly or not at all	图像的颜色表格式不正确，因此可能绘制错误或完全不绘制
+	an older header and footer (replaced with all others on those pages)	较旧的页眉和页脚（与这些页面上的其他项一起被替换）
+	bold	粗体
+	couldn't number {name}: {e}	无法为 {name} 编号：{e}
+	couldn't open {name}: {e}	无法打开 {name}：{e}
+	couldn't read {name}: {e}	无法读取 {name}：{e}
+	italic	斜体
+	its alternate text is inside another element's and will never be read	它的替代文本位于另一个元素的替代文本之内，永远不会被读到
+	no alternate text	没有替代文本
+	no header cells (TH)	没有表头单元格（TH）
+	no summary	没有摘要
+	not in a TR	不在 TR 中
+	not in a Table, THead, TBody or TFoot	不在 Table、THead、TBody 或 TFoot 中
+	not in an L (list)	不在 L（列表）中
+	not in an LI (list item)	不在 LI（列表项）中
+	page {n} is out of range (1–{count})	第 {n} 页超出范围（1–{count}）
+	part of the content isn't drawn	部分内容没有绘制
+	pt	磅
+	rows have between {min} and {max} columns	各行的列数在 {min} 到 {max} 之间
+	the copy {name} would replace an original	副本 {name} 会覆盖一个原文件
+	the file has no content	文件没有内容
+	the file says {size}	文件标明的大小是 {size}
+	the files come to more than {n} MB at {name}	到 {name} 时文件合计超过 {n} MB
+	the first heading is an H{n}; headings should not skip levels	第一个标题是 H{n}；标题不应跳级
+	the new document could not be opened	无法打开新文档
+	the numbers run out at {name}	编号在 {name} 处用完
+	the range selects more than {limit} pages	该范围选择的页面超过 {limit} 页
+	to (of {n})	至（共 {n}）
+	two copies would be named {name}	两个副本都会命名为 {name}
+	{font}, {size} pt	{font}，{size} 磅
+	{list} and {last}	{list}和{last}
+	{name} (pinned)	{name}（已固定）
+	{name} already exists	{name} 已存在
+	{name} has no pages	{name} 没有页面
+	{name} is password-protected	{name} 受密码保护
+	{name} is signed, and numbering it would break the signature	{name} 已签名，为其编号会破坏签名
+	{name}: Click to collapse, right-click to edit	{name}：单击可折叠，右键单击可编辑
+	{name}: Click to expand	{name}：单击可展开
+	{n} lines	{n} 行
+	{n} pages and no bookmarks	{n} 页，没有书签
+	{n} pages have render warnings, page {page} first: {what}.	有 {n} 页有渲染警告，最先是第 {page} 页：{what}。
+	{page} is not a page number or label	{page} 不是页码或页标签
+	{ty} element on page {p}: {what}	第 {p} 页的 {ty} 元素：{what}
+	{ty} element: {what}	{ty} 元素：{what}
+	{} annotation on page {p} isn't tagged	第 {p} 页的 {} 注释未标记
+	{} annotations aren't allowed	不允许 {} 注释
+	朝晖文档 can't check this signature yet: {}.	朝晖文档还不能检查此签名：{}。
+	朝晖文档 issues	朝晖文档问题
+	朝晖文档 releases	朝晖文档发布页
+	朝晖文档 source	朝晖文档源代码
+	朝晖文档's checks found no problems for {level}. This is not a validator result.	朝晖文档对 {level} 的检查没有发现问题。这不是验证器的结果。
+	朝晖文档's checks now find no problems for {level}. This is not a validator result. Save to keep the changes.	朝晖文档对 {level} 的检查现在没有发现问题。这不是验证器的结果。请保存以保留更改。
+	About 朝晖文档	关于朝晖文档
+	Files you open in 朝晖文档 appear here. Drop a PDF anywhere to open it.	在朝晖文档中打开的文件会显示在这里。将 PDF 拖放到任意位置即可打开。
+	Page {page} holds more content than 朝晖文档 can read: part of it isn't drawn, and only part of its text can be found or copied.	第 {page} 页的内容超过朝晖文档能读取的量：其中一部分没有绘制，文字也只有部分能搜索或复制。
+	Reopen the files that were open when 朝晖文档 last closed	重新打开上次关闭朝晖文档时打开的文件
+	Sign a sheet of white paper and take a photo of it in bright, even light (use the flash). Choose the photo or drop it here: 朝晖文档 finds the signature and removes the paper.	在白纸上签名，并在明亮、均匀的光线下拍照（使用闪光灯）。选择照片或将其拖放到此处：朝晖文档会找到签名并去除纸张背景。
+	Text recognition isn't installed: its model files are missing. Reinstall 朝晖文档, or set PDFCRAFT_MODELS to the folder that holds them.	未安装文本识别：缺少模型文件。请重新安装朝晖文档，或将 PDFCRAFT_MODELS 设置为包含这些文件的文件夹。
+	The fonts 朝晖文档 writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	朝晖文档写入时使用的字体无法显示“{c}”（{code}），因此它在所有 PDF 阅读器中都会显示为 ?。文本已保存。
+	The key is in the Windows certificate store, which may ask to allow 朝晖文档 to use it.	密钥位于 Windows 证书存储中，系统可能会询问是否允许朝晖文档使用它。
+	The key is in the macOS Keychain, which may ask to allow 朝晖文档 to use it.	密钥位于 macOS 钥匙串中，系统可能会询问是否允许朝晖文档使用它。
+	This field's font can't draw “{c}” ({code}), so 朝晖文档 shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	此字段的字体无法显示“{c}”（{code}），朝晖文档会在该处显示 ?。值已保存，其他 PDF 阅读器会根据该值重新绘制此字段。
+	This is a dynamic XFA form, which 朝晖文档 can't display yet. What you see is the file's placeholder page.	这是动态 XFA 表单，朝晖文档暂无法显示。您看到的是文件的占位页面。
+	This request comes from the document, not 朝晖文档. Only enter a password if you trust this document.	此请求来自文档，而非朝晖文档。仅在您信任此文档时才输入密码。
+	Welcome to 朝晖文档	欢迎使用朝晖文档
+	{n} pages hold more content than 朝晖文档 can read, page {page} first: parts of them aren't drawn, and only part of their text can be found or copied.	有 {n} 页的内容超过朝晖文档能读取的量（最先是第 {page} 页）：其中部分没有绘制，文字也只有部分能搜索或复制。
+	朝晖文档 on GitHub	GitHub 上的朝晖文档
+	朝晖文档 works offline. No telemetry, no account, and no cloud processing unless you add a provider.	朝晖文档可离线工作。无遥测、无账号，除非您自行添加服务商，否则无云端处理。
+@plural	Delete {n} field|Delete {n} fields	删除 {n} 个字段
+@plural	{n} byte|{n} bytes	{n} 字节
+@plural	{n} pasted bookmark points past the last page of this document and has no destination.|{n} pasted bookmarks point past the last page of this document and have no destination.	有 {n} 个粘贴的书签指向超出本文档末页的位置，没有目标。
+@plural	Cleaned up the scan on {n} page.|Cleaned up the scans on {n} pages.	已整理 {n} 页扫描件。
+@plural	{n} page is not a scan.|{n} pages are not scans.	有 {n} 页不是扫描件。
+@plural	{n} image was left as it was (page {p}: {why}).|{n} images were left as they were (page {p}: {why}, …).	有 {n} 张图像保持原样（第 {p} 页：{why}，…）。
+@plural	{n} pixel|{n} pixels	{n} 像素
+@plural	{n} image optimized|{n} images optimized	已优化 {n} 张图像
+@plural	{n} item discarded|{n} items discarded	已丢弃 {n} 项
+@plural	{n} more message from the form's scripts was left out.|{n} more messages from the form's scripts were left out.	还有 {n} 条来自表单脚本的消息未显示。
+@plural	then {n} more action|then {n} more actions	然后还有 {n} 个动作

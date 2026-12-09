@@ -213,7 +213,7 @@ mod tests {
 
     /// An app whose background jobs wait on `jobs` until the test runs them.
     fn app_on(jobs: Arc<ManualJobs>) -> PdfCraftApp {
-        let info = craft::host::AppInfo { id: "com.gdd.aipdf", name: "gdd AI pdf", version: env!("CARGO_PKG_VERSION") };
+        let info = craft::host::AppInfo { id: "com.gdd.aipdf", name: "朝晖文档", version: env!("CARGO_PKG_VERSION") };
         let host = craft::host::Host::builder(info).jobs(jobs).build();
         let (intake, _) = craft::platform::open::FileIntake::new(Wake::none());
         let clipboard = craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::EventClipboard::new(|| 0, |_| Ok(0)));

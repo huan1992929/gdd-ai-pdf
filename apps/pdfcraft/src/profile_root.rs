@@ -22,7 +22,7 @@ const PROFILE_FOLDERS: [&str; 5] = [AUTOSAVE, "logs", "single-instance", "dictio
 pub fn spec() -> AppProfileSpec {
     AppProfileSpec {
         app_id: "com.gdd.aipdf",
-        display_name: "gdd AI pdf",
+        display_name: "朝晖文档",
         stable_dir_names: &STABLE_DIR_NAMES,
         stable_package_id: STABLE_APP_ID,
         nightly_package_id: NIGHTLY_FLATPAK_ID,
@@ -111,7 +111,7 @@ mod tests {
     fn spec_preserves_pdfcraft_isolation_contract() {
         let spec = spec();
         assert_eq!(spec.app_id, "com.gdd.aipdf");
-        assert_eq!(spec.display_name, "gdd AI pdf");
+        assert_eq!(spec.display_name, "朝晖文档");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
         assert_eq!(spec.stable_package_id, "com.gdd.aipdf");
         assert_eq!(spec.nightly_package_id, NIGHTLY_FLATPAK_ID);
