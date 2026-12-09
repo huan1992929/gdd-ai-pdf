@@ -1515,7 +1515,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Master artwork; every other app-icon file is rendered from it (packaging/icons.sh)"
-sha256 = "f198f929c3f32da950dfd43a7729191f04928b2caf2ece581f6b45e1c180aba3"
+sha256 = "29ec72d4deae13c00154427f9291221d448195bcee3120cf2f2f89e57b8adeec"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf-small.svg"
@@ -1526,7 +1526,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "README header and assets/app-icon/README.md"
-sha256 = "f198f929c3f32da950dfd43a7729191f04928b2caf2ece581f6b45e1c180aba3"
+sha256 = "29ec72d4deae13c00154427f9291221d448195bcee3120cf2f2f89e57b8adeec"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf-1024.png"
@@ -1537,7 +1537,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Runtime window/Dock icon on macOS (apps/pdfcraft/src/main.rs)"
-sha256 = "c45d3c7e5b198644f6966ddd40d00e6193cce99f334f6700fe3e37bea13cd54d"
+sha256 = "041ba1380f76027e3ca9fa5fb741305cebe1b386fea4a1b021cca733bf5aed8c"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf.icns"
@@ -1548,7 +1548,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "macOS app bundle icon"
-sha256 = "1f0e0d5cf1d21c614d2052494e1576efabd2d7b9cbe57c9de3731503917274da"
+sha256 = "54e9a809c341c4bd0d7478b64ebb6ecf1a78a04a82d448d966785482c4c4c366"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf.ico"
@@ -1559,7 +1559,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Embedded in gdd-ai-pdf.exe by apps/pdfcraft/build.rs (Explorer, taskbar, Start menu, Alt-Tab)"
-sha256 = "6774b459eb4410bd98feb7fbbe73ddf1ce9d9c2822e03baa5e429bcc954f4370"
+sha256 = "be232bab148cb40ef434ec92a07896f24c8c86505d1acd1a478ede6eca2029c3"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf-nightly-1024.png"
@@ -1570,7 +1570,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Runtime window/Dock icon for 安道文档 Nightly on macOS (apps/pdfcraft/src/main.rs)"
-sha256 = "c45d3c7e5b198644f6966ddd40d00e6193cce99f334f6700fe3e37bea13cd54d"
+sha256 = "041ba1380f76027e3ca9fa5fb741305cebe1b386fea4a1b021cca733bf5aed8c"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf-nightly.icns"
@@ -1581,7 +1581,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "macOS 安道文档 Nightly app bundle icon (packaging/macos/nightly.sh)"
-sha256 = "1f0e0d5cf1d21c614d2052494e1576efabd2d7b9cbe57c9de3731503917274da"
+sha256 = "54e9a809c341c4bd0d7478b64ebb6ecf1a78a04a82d448d966785482c4c4c366"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf-nightly.ico"
@@ -1592,7 +1592,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Embedded in Nightly gdd-ai-pdf.exe by apps/pdfcraft/build.rs"
-sha256 = "6774b459eb4410bd98feb7fbbe73ddf1ce9d9c2822e03baa5e429bcc954f4370"
+sha256 = "be232bab148cb40ef434ec92a07896f24c8c86505d1acd1a478ede6eca2029c3"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf-nightly.png"
@@ -1603,7 +1603,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Runtime window icon and Linux/AppImage/Flatpak icon for 安道文档 Nightly"
-sha256 = "9629057b3dc566f6e90e2adaeb211053b1595493727da37d7b58e70884052cc8"
+sha256 = "d1fc4c46a49887a7a84ac37cce2501eed6589d5c8865ffd12d1ec5670229d61d"
 
 [[asset]]
 path = "assets/app-icon/gdd-ai-pdf-document.svg"
@@ -1636,7 +1636,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "49c0b472cb904e223318265e4bf78b28c380c2bbc2ccf20efb2ddd2f7fc85b38"
+sha256 = "8d0c63b43eb5c338dd915b8e29a30936f7cf9764147f4a2b5672a39fe2659e13"
 
 [[asset]]
 path = "assets/app-icon/hicolor/24x24/apps/com.antao.docs.png"
@@ -1647,7 +1647,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "6d39cb1a1b722172b68f5ff3af6f669bb7d388d6cb54751d4a410b54a60038b5"
+sha256 = "5b63b1ad6eacb4bbf4902b199f53ded507e7ad03413b9110cb675566a3d6da68"
 
 [[asset]]
 path = "assets/app-icon/hicolor/32x32/apps/com.antao.docs.png"
@@ -1658,7 +1658,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "a20a80d97d9b4efe3ed3360458f757ade6dc2cea514a5214df686680bf2ea93a"
+sha256 = "14cf1a66c5e7a5e5d3fa0446935561cffc39a17247fdec607b31daa73e7d3b2c"
 
 [[asset]]
 path = "assets/app-icon/hicolor/48x48/apps/com.antao.docs.png"
@@ -1669,7 +1669,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "63b5e06d502472f6391ce0e24e3ebefc3ae44624e523bd92192b59d029da1813"
+sha256 = "c5bd7e8df5267dd209cf216d960e0445e7533c0b1677988ceeeaf74383eb6181"
 
 [[asset]]
 path = "assets/app-icon/hicolor/64x64/apps/com.antao.docs.png"
@@ -1680,7 +1680,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "99d7e406681847ac44181b49610eb9af90b265b25e726850b750393a61f6e7b5"
+sha256 = "69f321f213798dd1c4b125cd5ad4a736d2daa93f5550542caa12a2192e228610"
 
 [[asset]]
 path = "assets/app-icon/hicolor/128x128/apps/com.antao.docs.png"
@@ -1691,7 +1691,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "610469d36941af64ed6a9078ae17c674242c3d7caa33440a669ef1f16a2682f1"
+sha256 = "96bc1af9a03f775cac3cd757a3a34651d304e5934660cb701e95a4a6848bac79"
 
 [[asset]]
 path = "assets/app-icon/hicolor/256x256/apps/com.antao.docs.png"
@@ -1702,7 +1702,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop); runtime window icon on Windows and Linux (apps/pdfcraft/src/main.rs)"
-sha256 = "9629057b3dc566f6e90e2adaeb211053b1595493727da37d7b58e70884052cc8"
+sha256 = "d1fc4c46a49887a7a84ac37cce2501eed6589d5c8865ffd12d1ec5670229d61d"
 
 [[asset]]
 path = "assets/app-icon/hicolor/512x512/apps/com.antao.docs.png"
@@ -1713,7 +1713,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "f8ce42314569e25fd4215b983be474baab7a88e2fd0e5e55f12bdd7342d64630"
+sha256 = "d758d5c161f39583b4c7f55fa6d607a03bea4a753633d584bd33adb6bc5744e8"
 
 [[asset]]
 path = "assets/app-icon/hicolor/scalable/apps/com.antao.docs.svg"
@@ -1724,7 +1724,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Linux hicolor theme icon (packaging/linux/com.antao.docs.desktop)"
-sha256 = "f198f929c3f32da950dfd43a7729191f04928b2caf2ece581f6b45e1c180aba3"
+sha256 = "29ec72d4deae13c00154427f9291221d448195bcee3120cf2f2f89e57b8adeec"
 
 [[asset]]
 path = "docs/images/gdd-ai-pdf-bookmarks.png"
@@ -2117,7 +2117,7 @@ licence = "LicenseRef-Antao-App-Icon"
 licence_file = "NOTICE"
 kind = "logo"
 usage = "Nightly application icon"
-sha256 = "f198f929c3f32da950dfd43a7729191f04928b2caf2ece581f6b45e1c180aba3"
+sha256 = "29ec72d4deae13c00154427f9291221d448195bcee3120cf2f2f89e57b8adeec"
 
 [[asset]]
 path = "crates/ui-egui/i18n/zh-hans-overlay.tsv"
