@@ -466,10 +466,6 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("prepress.hairlines", "Fix hairlines…", None, None, Modification, "minus"),
     c("page.properties", "Page properties…", PAGES, None, Modification, "info"),
     c("help.shortcuts", "Keyboard shortcuts", HELP, None, Nothing, "circle-help"),
-    c("help.discord", "朝晖文档 on GitHub", HELP, None, Nothing, "messages-square"),
-    c("help.app_page", "朝晖文档 releases", HELP, None, Nothing, "globe"),
-    c("help.github", "朝晖文档 source", HELP, None, Nothing, "code-xml"),
-    c("help.website", "朝晖文档 issues", HELP, None, Nothing, "open"),
     c("help.check_updates", "Check for updates…", HELP, None, Nothing, "cloud"),
     c("help.about", "About 朝晖文档", HELP, None, Nothing, "info"),
 ];

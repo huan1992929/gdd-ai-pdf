@@ -1,7 +1,6 @@
 //! Help ▸ About: the framework's hosted About dialog over the app's info and the baked credits.
 
-use craft::behavior::IconId;
-use craft::ui::patterns::form_dialogs::{AboutImage, AboutInfo, AboutLink, AboutTab, HostedAbout};
+use craft::ui::patterns::form_dialogs::{AboutImage, AboutInfo, AboutTab, HostedAbout};
 
 use crate::PdfCraftApp;
 
@@ -12,17 +11,16 @@ const LOGO: &[u8] = include_bytes!("../../../../assets/app-icon/gdd-ai-pdf.svg")
 /// The gdd wordmark for a dark theme, which the light one would not read on.
 const LOGO_WHITE: &[u8] = include_bytes!("../../../../assets/app-icon/gdd-ai-pdf.svg");
 
-/// What the About tab shows: gdd AI pdf's name, blurb and version, the gdd brand, and the community links.
+/// What the About tab shows: the name, blurb and version, and the mark. No outbound links.
 fn info() -> AboutInfo {
-    let info = AboutInfo::new(
+    AboutInfo::new(
         "朝晖文档",
         tl!("A clean-room, open-source PDF application written in Rust. MIT OR Apache-2.0."),
         pdfcraft_engine::build_info::version(),
     )
     .mark(AboutImage::svg("gdd", MARK))
     .part_of(AboutImage::svg("gdd", LOGO).dark(LOGO_WHITE))
-    .built_with("Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)");
-    info.links(pdfcraft_engine::links::LINKS.iter().map(|l| AboutLink::new(tl!(l.label).to_string(), l.url).icon(IconId::new(l.icon))))
+    .built_with("Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)")
 }
 
 impl PdfCraftApp {
@@ -43,12 +41,7 @@ impl PdfCraftApp {
 #[cfg(test)]
 mod tests {
     #[test]
-    fn about_community_links_keep_their_icons_and_destinations() {
-        let info = super::info();
-        assert_eq!(info.links.len(), pdfcraft_engine::links::LINKS.len());
-        for (shown, expected) in info.links.iter().zip(pdfcraft_engine::links::LINKS) {
-            assert_eq!(shown.url, expected.url);
-            assert_eq!(shown.icon, Some(craft::behavior::IconId::new(expected.icon)));
-        }
+    fn about_offers_no_outbound_links() {
+        assert!(super::info().links.is_empty());
     }
 }

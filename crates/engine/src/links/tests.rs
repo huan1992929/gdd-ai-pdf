@@ -117,10 +117,7 @@ fn urls_point_at_this_fork() {
     assert_eq!(super::GITHUB, home);
     assert_eq!(super::WEBSITE, home);
     assert_eq!(super::DISCORD, home);
-    for l in super::LINKS {
-        assert!(l.url.starts_with("https://"), "{}", l.url);
-        assert!(crate::commands::command(l.command).is_some(), "{} is a registered command", l.command);
-    }
+    assert!(super::LINKS.is_empty(), "the interface does not offer Discord, community, release, source or issue links");
 }
 
 #[test]
