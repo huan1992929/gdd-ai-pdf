@@ -86,7 +86,7 @@ fn app_id() -> &'static str {
 }
 
 fn app_title() -> &'static str {
-    if is_nightly() { "朝晖文档 Nightly" } else { "朝晖文档" }
+    if is_nightly() { "GDD 文档 Nightly" } else { "GDD 文档" }
 }
 
 fn app_icon_png() -> &'static [u8] {
@@ -98,7 +98,7 @@ fn built_version() -> &'static str {
 }
 
 fn nightly_version_line() -> String {
-    format!("朝晖文档 {} (nightly-v1)", built_version())
+    format!("GDD 文档 {} (nightly-v1)", built_version())
 }
 
 fn initialize_nightly_process_identity() -> Result<(), String> {
@@ -110,17 +110,17 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 }
 
 fn report_launch_profile_error(error: &str) {
-    let _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("朝晖文档 launch profile: {error}\n"));
+    let _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("GDD 文档 launch profile: {error}\n"));
     let desktop_session = cfg!(windows)
         || cfg!(target_os = "macos")
         || (cfg!(target_os = "linux") && ["DISPLAY", "WAYLAND_DISPLAY"].into_iter().any(|key| std::env::var_os(key).is_some_and(|v| !v.is_empty())));
     if refusal_dialog(build_flavor::COMPILED, desktop_session, cfg!(target_os = "macos")) {
         if let Err(err) = initialize_nightly_process_identity() {
-            let _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("朝晖文档 launch profile: {err}\n"));
+            let _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("GDD 文档 launch profile: {err}\n"));
             return;
         }
         let _ = rfd::MessageDialog::new()
-            .set_title("朝晖文档 Nightly")
+            .set_title("GDD 文档 Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -162,13 +162,13 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
 const USAGE: &str = "\
 Usage: gdd-ai-pdf [options] [files…]
 
-Opens the files in the 朝晖文档 desktop app.
+Opens the files in the GDD 文档 desktop app.
 
 Options:
   --two-paged                 open command-line PDFs in noncontinuous two-page view
-  --new-window                open a window of its own instead of passing the files to a running 朝晖文档
+  --new-window                open a window of its own instead of passing the files to a running GDD 文档
   --create-images [images…]   put the images in one PDF and ask for the page DPI
-  --combine files…            add the files to the Combine files tab, of a running 朝晖文档 if there is one
+  --combine files…            add the files to the Combine files tab, of a running GDD 文档 if there is one
   --control <PORT>            enable the UI control channel on 127.0.0.1:<PORT> (0: a free port)
   --control-token-file <FILE> the control channel's token, from FILE (or --control-token <TOKEN>)
   --page N, --zoom 150, --layout continuous, --theme dark, …
@@ -188,7 +188,7 @@ fn print_and_exit(text: &str) -> eframe::Result {
 
 // PLAN: assumed pdfcraft_ui_egui::settings::{resolution() -> &'static craft::settings::Resolved (the portable_dir() resolution), open() -> Store, dictionary_dir() -> Option<PathBuf>} (pdf-shell-w9).
 /// The preferences folder (`app.ron`, docs/development.md), as the settings resolution chose it:
-/// `gdd-ai-pdf-data` beside the executable in portable mode (#157), else the platform's folder.
+/// `gdd-docs-data` beside the executable in portable mode (#157), else the platform's folder.
 fn settings_dir() -> Option<std::path::PathBuf> {
     pdfcraft_ui_egui::settings::resolution().dir.clone()
 }
@@ -224,7 +224,7 @@ fn agents_link(ctx: &egui::Context, dir: std::path::PathBuf, launched: Option<Op
         });
         Ok(guard)
     });
-    let version = format!("朝晖文档 {}", env!("CARGO_PKG_VERSION"));
+    let version = format!("GDD 文档 {}", env!("CARGO_PKG_VERSION"));
     let agents = Agents::new(dir.clone(), version, switch, read_settings(&dir), save, guard_for);
     match launched {
         Some(port) => agents.launched_with_control(port),
@@ -235,35 +235,6 @@ fn agents_link(ctx: &egui::Context, dir: std::path::PathBuf, launched: Option<Op
 /// Whether settings, logs and recovery live beside the executable (#157).
 fn portable() -> bool {
     pdfcraft_ui_egui::settings::resolution().rule == craft::settings::Rule::Portable
-}
-
-/// Move the settings and crash-recovery folders of the app's former name, PrintCraft, to the new
-/// name once, so an upgrade keeps recent files, preferences and unsaved work. Best effort: a
-/// folder is left alone when the new one already exists or the move fails. A portable copy leaves
-/// the per-user folders alone.
-fn migrate_legacy_folders() {
-    if is_nightly() || portable() {
-        return;
-    }
-    let mut moves = vec![(eframe::storage_dir("PrintCraft"), eframe::storage_dir("gdd AI pdf"))];
-    // Recovery lives in the settings folder except on Windows, where it is under %LOCALAPPDATA%.
-    if cfg!(windows) {
-        let local = std::env::var_os("LOCALAPPDATA").filter(|v| !v.is_empty()).map(std::path::PathBuf::from);
-        moves.push((local.as_ref().map(|d| d.join("PrintCraft")), local.map(|d| d.join("gdd AI pdf"))));
-    }
-    for (old, new) in moves {
-        let (Some(old), Some(new)) = (old, new) else { continue };
-        if !old.is_dir() || new.exists() {
-            continue;
-        }
-        if let Some(parent) = new.parent() {
-            let _ = std::fs::create_dir_all(parent);
-        }
-        match std::fs::rename(&old, &new) {
-            Ok(()) => log::info!("moved {} to {}", old.display(), new.display()),
-            Err(e) => log::warn!("moving {} to {}: {e}", old.display(), new.display()),
-        }
-    }
 }
 
 /// Some programs start the PDF reader with the path unquoted (`gdd-ai-pdf.exe P:\Docs\01 Contract.PDF`),
@@ -315,7 +286,7 @@ fn main() -> eframe::Result {
     let logger = craft::platform::logs::install(craft::platform::logs::LogNames::new("gdd-ai-pdf"));
     if let Some(value) = pdfcraft_platform::crypto_env::dropped() {
         let name = pdfcraft_platform::crypto_env::IA32CAP;
-        log::warn!("{name} was set to {value}; 朝晖文档 started again without it (aws-lc stops on a CPU feature the processor lacks)");
+        log::warn!("{name} was set to {value}; GDD 文档 started again without it (aws-lc stops on a CPU feature the processor lacks)");
     }
     // Last-resort guard (app-agents.md rule 13): commands, edits, opens and saves catch panics and report
     // them; this hook logs every panic, caught or not, with a backtrace when RUST_BACKTRACE is set.
@@ -354,16 +325,15 @@ fn main() -> eframe::Result {
             Err(message) => usage_error(&message),
         }
     };
-    migrate_legacy_folders();
     // The log file stays in the data folder; opened after the arguments (so `--version` leaves
-    // no file behind) and after the PrintCraft migration (which a fresh folder would block).
+    // no file behind).
     // Records logged until now are written to it first.
     let data_dir = if let Some(root) = launch_profile::current().root() {
         Some(root.to_path_buf())
     } else if portable() {
         settings_dir()
     } else {
-        eframe::storage_dir("gdd AI pdf")
+        eframe::storage_dir("GDD 文档")
     };
     if let (Some(logger), Some(dir)) = (logger, data_dir) {
         match logger.attach_dir(&dir.join("logs")) {
@@ -390,7 +360,7 @@ fn main() -> eframe::Result {
         match nightly_session::Session::begin_with_health(launch_profile::current().root(), built_version(), option_env!("PDFCRAFT_BUILD_SHA")) {
             Ok((watch, unavailable)) => {
                 if unavailable {
-                    log::warn!("another 朝晖文档 Nightly holds this profile's session lease; this window keeps no health record");
+                    log::warn!("another GDD 文档 Nightly holds this profile's session lease; this window keeps no health record");
                 }
                 let unclean = watch.as_ref().is_some_and(nightly_session::Session::previous_unclean);
                 (std::sync::Arc::new(std::sync::Mutex::new(watch)), unclean)
@@ -401,7 +371,7 @@ fn main() -> eframe::Result {
             }
         };
     if previous_unclean {
-        log::warn!("the previous 朝晖文档 Nightly ended without finishing its session record");
+        log::warn!("the previous GDD 文档 Nightly ended without finishing its session record");
     }
     // Who draws the window frame: the platform and Preferences ▸ Use system title bar decide,
     // unless `PDFCRAFT_TITLEBAR` overrides them. The store is read here and opened again by the
@@ -820,7 +790,7 @@ fn app_creator<'a>(
 /// `unsafe` calls.
 fn notify_software_renderer(app: &mut PdfCraftApp, device_type: eframe::wgpu::DeviceType) {
     if device_type == eframe::wgpu::DeviceType::Cpu {
-        app.notify_tr("朝晖文档 is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.");
+        app.notify_tr("GDD 文档 is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.");
     }
 }
 
@@ -1123,10 +1093,10 @@ mod nightly_bootstrap_tests {
     fn stable_defaults_and_nightly_version_line() {
         assert!(!is_nightly());
         assert_eq!(app_id(), APP_ID);
-        assert_eq!(app_title(), "朝晖文档");
+        assert_eq!(app_title(), "GDD 文档");
         assert_eq!(app_icon_png(), APP_ICON_PNG);
         assert!(!built_version().is_empty());
-        assert_eq!(nightly_version_line(), format!("朝晖文档 {} (nightly-v1)", built_version()));
+        assert_eq!(nightly_version_line(), format!("GDD 文档 {} (nightly-v1)", built_version()));
         assert!(initialize_nightly_process_identity().is_ok());
     }
 

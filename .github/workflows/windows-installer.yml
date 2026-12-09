@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - gdd-brand
 
 permissions:
   contents: read
@@ -77,7 +78,7 @@ jobs:
       - name: Upload installer and portable zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: gdd-ai-pdf-windows-${{ matrix.arch }}
+          name: gdd-docs-windows-${{ matrix.arch }}
           path: |
             dist/release/*.msi
             dist/release/*-portable.zip

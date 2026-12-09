@@ -18,14 +18,8 @@ trap 'rm -rf "$TMP"' EXIT
 
 command -v resvg >/dev/null || { echo "error: resvg not found (brew install resvg)" >&2; exit 1; }
 
-# The master is a full-bleed 512 tile (rx=112): right for Windows and Linux. macOS icons follow
-# Apple's grid instead: an 824 px body centred on a transparent 1024 canvas.
-MAC="$TMP/macos.svg"
-{
-  echo '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">'
-  echo '<image x="100" y="100" width="824" height="824" xlink:href="'"$SVG"'"/>'
-  echo '</svg>'
-} >"$MAC"
+# The GDD vector master includes its own transparent margin.
+MAC="$SVG"
 
 render() {
   local src="$1" size="$2" out="$3"
@@ -45,7 +39,7 @@ cp "$SVG" "$DIR/hicolor/scalable/apps/$ID.svg"
 
 # Windows .ico: PNG-compressed entries, 16-256 px. The document icon has its own resource
 # in gdd-ai-pdf.exe; the app icon remains the first/default icon.
-for name in pdfcraft pdfcraft-document; do
+for name in gdd-ai-pdf gdd-ai-pdf-document; do
   ICO_PNGS=()
   for s in 16 20 24 32 40 48 64 128 256; do
     render "$DIR/$name.svg" "$s" "$TMP/$name-$s.png"

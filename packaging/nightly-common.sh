@@ -51,7 +51,7 @@ nightly_compile_gui() {
 nightly_build_gui() {
   nightly_compile_gui
   local actual expected query_root
-  expected="朝晖文档 $VERSION (nightly-v1)"
+  expected="GDD 文档 $VERSION (nightly-v1)"
   actual="$("$NIGHTLY_GUI" --version)" || nightly_die 'side-effect-free nightly version verification failed'
   [[ "$actual" == "$expected" ]] || nightly_die "the built identity is not the prepared nightly: $actual"
   query_root="$NIGHTLY_WORK/launcher-query-profile"

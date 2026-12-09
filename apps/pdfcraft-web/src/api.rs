@@ -74,7 +74,7 @@ mod web {
             Box::pin(wait(replies, dispatch))
         });
         if let Err(e) = Rc::new(PageApi::new(APP, methods(), request)).install() {
-            eframe::web_sys::console::warn_1(&format!("朝晖文档: couldn't install window.{APP}: {e:?}").into());
+            eframe::web_sys::console::warn_1(&format!("GDD 文档: couldn't install window.{APP}: {e:?}").into());
         }
     }
 

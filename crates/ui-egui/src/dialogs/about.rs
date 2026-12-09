@@ -14,7 +14,7 @@ const LOGO_WHITE: &[u8] = include_bytes!("../../../../assets/app-icon/gdd-ai-pdf
 /// What the About tab shows: the name, blurb and version, and the mark. No outbound links.
 fn info() -> AboutInfo {
     AboutInfo::new(
-        "朝晖文档",
+        "GDD 文档",
         tl!("A clean-room, open-source PDF application written in Rust. MIT OR Apache-2.0."),
         pdfcraft_engine::build_info::version(),
     )

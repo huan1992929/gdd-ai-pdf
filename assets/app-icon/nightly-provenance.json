@@ -4,7 +4,7 @@
   "channel": "nightly-v1",
   "source": {
     "master": "assets/app-icon/gdd-ai-pdf-1024.png",
-    "note": "Nightly uses the same selected mark as the stable icon (ink blue to warm orange, folded document, no sun). The wordmark is not included."
+    "note": "Same GDD vector master as the stable application icon."
   },
   "transform": {
     "summary": "No recolour and no badge. The nightly files are the stable mark."
@@ -14,5 +14,7 @@
     "gdd-ai-pdf-nightly-1024.png": "the padded 1024 master the icns is generated from",
     "gdd-ai-pdf-nightly.ico": "16, 24, 32, 48, 64, 128 and 256 px PNG entries",
     "gdd-ai-pdf-nightly.icns": "PNG icns entries for the macOS bundle"
-  }
+  },
+  "title": "GDD 文档 nightly app icons",
+  "author": "GDD project contributors"
 }

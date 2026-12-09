@@ -26,8 +26,8 @@ use crate::PdfCraftApp;
 pub const AUTOSAVE_SECS: f64 = 60.0;
 
 /// The folder an earlier gdd AI pdf kept its recovery entries in (the portable data folder's
-/// `Recovery`, else `~/Library/Application Support/gdd AI pdf/Recovery` on macOS,
-/// `%LOCALAPPDATA%\gdd AI pdf\Recovery` on Windows, `$XDG_DATA_HOME/gdd-ai-pdf/recovery` elsewhere).
+/// `Recovery`, else `~/Library/Application Support/朝晖文档/Recovery` on macOS,
+/// `%LOCALAPPDATA%\GDD 文档\Recovery` on Windows, `$XDG_DATA_HOME/gdd-docs/recovery` elsewhere).
 /// What a crash left there is adopted into the current folder.
 pub fn default_dir() -> Option<PathBuf> {
     if let Some(root) = crate::settings::nightly_profile_root() {
@@ -38,11 +38,11 @@ pub fn default_dir() -> Option<PathBuf> {
     }
     let env = |k: &str| std::env::var_os(k).filter(|v| !v.is_empty()).map(PathBuf::from);
     if cfg!(target_os = "macos") {
-        env("HOME").map(|h| h.join("Library/Application Support/gdd AI pdf/Recovery"))
+        env("HOME").map(|h| h.join("Library/Application Support/GDD 文档/Recovery"))
     } else if cfg!(windows) {
-        env("LOCALAPPDATA").map(|d| d.join("gdd AI pdf").join("Recovery"))
+        env("LOCALAPPDATA").map(|d| d.join("GDD 文档").join("Recovery"))
     } else {
-        env("XDG_DATA_HOME").or_else(|| env("HOME").map(|h| h.join(".local/share"))).map(|d| d.join("gdd-ai-pdf/recovery"))
+        env("XDG_DATA_HOME").or_else(|| env("HOME").map(|h| h.join(".local/share"))).map(|d| d.join("gdd-docs/recovery"))
     }
 }
 
@@ -55,7 +55,7 @@ pub(crate) fn prepare_platform_recovery_dir() -> Option<PathBuf> {
     }
     let portable = crate::settings::portable_dir();
     let mode = if portable.is_some() { SettingsMode::SelfContained } else { SettingsMode::Platform };
-    let dir = recovery_dir("gdd AI pdf", "gdd-ai-pdf", portable.as_deref(), mode, |k| std::env::var_os(k))?;
+    let dir = recovery_dir("GDD 文档", "gdd-docs", portable.as_deref(), mode, |k| std::env::var_os(k))?;
     if let Some(legacy) = default_dir() {
         let _ = adopt_legacy_recovery(&legacy, &dir);
     }
@@ -75,11 +75,11 @@ pub fn default_dictionary_dir() -> Option<PathBuf> {
     }
     let env = |k: &str| std::env::var_os(k).filter(|v| !v.is_empty()).map(PathBuf::from);
     if cfg!(target_os = "macos") {
-        env("HOME").map(|h| h.join("Library/Application Support/gdd AI pdf/Dictionary"))
+        env("HOME").map(|h| h.join("Library/Application Support/GDD 文档/Dictionary"))
     } else if cfg!(windows) {
-        env("LOCALAPPDATA").map(|d| d.join("gdd AI pdf").join("Dictionary"))
+        env("LOCALAPPDATA").map(|d| d.join("GDD 文档").join("Dictionary"))
     } else {
-        env("XDG_DATA_HOME").or_else(|| env("HOME").map(|h| h.join(".local/share"))).map(|d| d.join("gdd-ai-pdf/dictionary"))
+        env("XDG_DATA_HOME").or_else(|| env("HOME").map(|h| h.join(".local/share"))).map(|d| d.join("gdd-docs/dictionary"))
     }
 }
 
@@ -351,7 +351,7 @@ mod idle_tests {
     pub(super) fn app_in(recovery: Option<&Path>) -> (PdfCraftApp, Arc<ScriptedFiles>, Arc<ManualJobs>) {
         let files = Arc::new(ScriptedFiles::new());
         let jobs = Arc::new(ManualJobs::new());
-        let info = AppInfo { id: "com.gdd.aipdf", name: "朝晖文档", version: env!("CARGO_PKG_VERSION") };
+        let info = AppInfo { id: "com.gdd.aipdf", name: "GDD 文档", version: env!("CARGO_PKG_VERSION") };
         let host = Host::builder(info).jobs(jobs.clone()).files(files.clone()).build();
         let wake = craft::host::Wake::none();
         let clipboard = craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::SystemClipboard::new());

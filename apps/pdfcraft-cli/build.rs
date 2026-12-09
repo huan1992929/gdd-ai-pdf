@@ -26,10 +26,10 @@ fn main() {
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
     let mut res = winresource::WindowsResource::new();
-    res.set("ProductName", "朝晖文档")
-        .set("FileDescription", "朝晖文档 command-line tool")
+    res.set("ProductName", "GDD 文档")
+        .set("FileDescription", "GDD 文档 command-line tool")
         .set("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "gdd-ai-pdf-cli.exe")
+        .set("OriginalFilename", "gdd-docs-cli.exe")
         .set("InternalName", "gdd-ai-pdf-cli");
     if let Err(e) = res.compile() {
         if std::env::var_os("PDFCRAFT_REQUIRE_WINRES").is_some() {

@@ -646,7 +646,7 @@ fn unread_fields() -> SignatureInfo {
         modification: Modification::None,
         verdict_shown: false,
         details: vec![Detail::plain(
-            "This form has too many fields, or a field name too long, for 朝晖文档 to read them all. Any signature among the rest is not listed, so the document is treated as signed.",
+            "This form has too many fields, or a field name too long, for GDD 文档 to read them all. Any signature among the rest is not listed, so the document is treated as signed.",
         )],
     }
 }

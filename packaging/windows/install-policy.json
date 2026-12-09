@@ -1,7 +1,7 @@
 {
   "id": "pdfcraft",
-  "name": "朝晖文档",
-  "upgradeCode": "7C4E9A21-6B38-4F0D-9E15-2A6D8C0F4B73",
+  "name": "GDD 文档",
+  "upgradeCode": "8A045BE2-6AF3-4114-B160-C4059CD1301A",
   "sources": [
     "gdd-ai-pdf.wxs",
     "installer-ui.wxs"
@@ -14,315 +14,315 @@
     "LICENSE-MIT",
     "LICENSE-document.txt",
     "NOTICE",
-    "gdd-ai-pdf-cli.exe",
-    "gdd-ai-pdf.exe"
+    "gdd-docs-cli.exe",
+    "gdd-docs.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\gdd-ai-pdf.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\gdd-docs.exe",
       "",
-      "[#GddAiPdfExe]"
+      "[#GddDocsExe]"
     ],
     [
       "-1",
-      "Software\\Classes\\GddAiPdf.Document",
+      "Software\\Classes\\GddDocs.Document",
       "",
       "PDF Document"
     ],
     [
       "-1",
-      "Software\\Classes\\GddAiPdf.Document\\DefaultIcon",
+      "Software\\Classes\\GddDocs.Document\\DefaultIcon",
       "",
-      "\"[#GddAiPdfExe]\",-2"
+      "\"[#GddDocsExe]\",-2"
     ],
     [
       "-1",
-      "Software\\Classes\\GddAiPdf.Document\\shell\\open\\command",
+      "Software\\Classes\\GddDocs.Document\\shell\\open\\command",
       "",
-      "\"[#GddAiPdfExe]\" \"%1\""
+      "\"[#GddDocsExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\GddAiPdf.Document",
+      "Software\\Classes\\GddDocs.Document",
       "TypeOverlay",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.pdf\\OpenWithProgids",
-      "GddAiPdf.Document",
+      "GddDocs.Document",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-pdf.exe",
+      "Software\\Classes\\Applications\\gdd-docs.exe",
       "FriendlyAppName",
-      "朝晖文档"
+      "GDD 文档"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-pdf.exe\\DefaultIcon",
+      "Software\\Classes\\Applications\\gdd-docs.exe\\DefaultIcon",
       "",
-      "\"[#GddAiPdfExe]\",-2"
+      "\"[#GddDocsExe]\",-2"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-pdf.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\gdd-docs.exe\\SupportedTypes",
       ".pdf",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-ai-pdf.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\gdd-docs.exe\\shell\\open\\command",
       "",
-      "\"[#GddAiPdfExe]\" \"%1\""
+      "\"[#GddDocsExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\gdd AI pdf\\Capabilities",
+      "Software\\GDD 文档\\Capabilities",
       "ApplicationName",
-      "朝晖文档"
+      "GDD 文档"
     ],
     [
       "-1",
-      "Software\\gdd AI pdf\\Capabilities",
+      "Software\\GDD 文档\\Capabilities",
       "ApplicationDescription",
       "Open-source PDF workbench"
     ],
     [
       "-1",
-      "Software\\gdd AI pdf\\Capabilities",
+      "Software\\GDD 文档\\Capabilities",
       "ApplicationIcon",
-      "[#GddAiPdfExe],0"
+      "[#GddDocsExe],0"
     ],
     [
       "-1",
-      "Software\\gdd AI pdf\\Capabilities\\FileAssociations",
+      "Software\\GDD 文档\\Capabilities\\FileAssociations",
       ".pdf",
-      "GddAiPdf.Document"
+      "GddDocs.Document"
     ],
     [
       "-1",
       "Software\\RegisteredApplications",
-      "朝晖文档",
-      "Software\\gdd AI pdf\\Capabilities"
+      "GDD 文档",
+      "Software\\GDD 文档\\Capabilities"
     ],
     [
       "-1",
-      "Software\\gdd AI pdf\\Shortcuts",
+      "Software\\GDD 文档\\Shortcuts",
       "StartMenu",
       "#1"
     ],
     [
       "-1",
-      "Software\\gdd AI pdf\\Shortcuts",
+      "Software\\GDD 文档\\Shortcuts",
       "Desktop",
       "#1"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddAiPdf.Edit",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit",
       "",
-      "用朝晖文档编辑"
+      "用GDD 文档编辑"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddAiPdf.Edit",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit",
       "Icon",
-      "\"[#GddAiPdfExe]\",0"
+      "\"[#GddDocsExe]\",0"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddAiPdf.Edit",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit",
       "MultiSelectModel",
       "Document"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddAiPdf.Edit\\command",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit\\command",
       "",
-      "\"[#GddAiPdfExe]\" \"%1\""
+      "\"[#GddDocsExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddDocs.CreatePdf",
       "",
-      "用朝晖文档创建 PDF…"
+      "用GDD 文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddAiPdf.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddAiPdf.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddDocs.CreatePdf\\command",
       "",
-      "\"[#GddAiPdfExe]\" --create-images \"%1\""
+      "\"[#GddDocsExe]\" --create-images \"%1\""
     ]
   ],
   "mode": "dualScope"

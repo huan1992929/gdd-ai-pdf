@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-  Build, sign and package gdd AI pdf for Windows.
+  Build, sign and package GDD 文档 for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
-    gdd-ai-pdf-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
-    gdd-ai-pdf-<version>-windows-<arch>-portable.zip   gdd-ai-pdf.exe + gdd-ai-pdf-cli.exe + models\ + portable.txt
+    gdd-docs-<version>-windows-<arch>.msi            installer (WiX v5, per-user by default, per-machine optional)
+    gdd-docs-<version>-windows-<arch>-portable.zip   gdd-docs.exe + gdd-docs-cli.exe + models\ + portable.txt
 
   The binaries link the C runtime statically (+crt-static), so neither the MSI nor the portable
   zip needs the Visual C++ redistributable. Signing is delegated to sign.ps1 (skipped with a
@@ -70,7 +70,7 @@ New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 if (-not $env:PDFCRAFT_BUILD_SHA) { $env:PDFCRAFT_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
 if (-not $env:PDFCRAFT_BUILD_DATE) { $env:PDFCRAFT_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
 
-Write-Output "gdd AI pdf $Version for Windows $Arch ($Target)"
+Write-Output "GDD 文档 $Version for Windows $Arch ($Target)"
 
 # A nightly build is a separate channel: it delegates to nightly.ps1 before any stable packaging.
 if ($Nightly) {
@@ -110,7 +110,8 @@ foreach ($check in @(@('gdd-ai-pdf.exe', 2), @('gdd-ai-pdf-cli.exe', 3))) {
 $Stage = Join-Path $TargetDir "windows-package\$Arch"
 Remove-Item -Recurse -Force $Stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Stage | Out-Null
-Copy-Item (Join-Path $Bin 'gdd-ai-pdf.exe'), (Join-Path $Bin 'gdd-ai-pdf-cli.exe') $Stage
+Copy-Item (Join-Path $Bin 'gdd-ai-pdf.exe') (Join-Path $Stage 'gdd-docs.exe')
+Copy-Item (Join-Path $Bin 'gdd-ai-pdf-cli.exe') (Join-Path $Stage 'gdd-docs-cli.exe')
 # The document icon embeds Lucide artwork: carry its ISC notice and the project licences
 # beside the binaries in both distributions.
 foreach ($f in 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE') {
@@ -118,9 +119,9 @@ foreach ($f in 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE') {
 }
 Copy-Item (Join-Path $Root 'assets\app-icon\LICENSE-document.txt') $Stage
 
-& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'gdd-ai-pdf.exe') (Join-Path $Stage 'gdd-ai-pdf-cli.exe')
+& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'gdd-docs.exe') (Join-Path $Stage 'gdd-docs-cli.exe')
 
-# OCR models (#103): the app looks in models\ beside gdd-ai-pdf.exe. `cargo xtask models` fetches every
+# OCR models (#103): the app looks in models\ beside gdd-docs.exe. `cargo xtask models` fetches every
 # ATTRIBUTION.toml `kind = "model"` file (verified by SHA-256) with its licence and ATTRIBUTION.txt;
 # the MSI and the portable zip take the whole folder, so new models ship without naming them here.
 $Models = Join-Path $Stage 'models'
@@ -150,7 +151,7 @@ if ($env:CRAFT_FONTS_DIR) {
 # ---- end font notices for the MSI --------------------------------------------------------------
 
 # ---- MSI ---------------------------------------------------------------------------------------
-$Msi = Join-Path $Dist "gdd-ai-pdf-$Version-windows-$Arch.msi"
+$Msi = Join-Path $Dist "gdd-docs-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {
   wix build (Join-Path $PSScriptRoot 'gdd-ai-pdf.wxs') -arch $Arch `
     (Join-Path $PSScriptRoot 'installer-ui.wxs') `
@@ -171,10 +172,10 @@ Remove-Item -Force -ErrorAction SilentlyContinue ([IO.Path]::ChangeExtension($Ms
 & (Join-Path $PSScriptRoot 'sign.ps1') $Msi
 
 # ---- portable zip ------------------------------------------------------------------------------
-$Portable = Join-Path $TargetDir "windows-package\gdd-ai-pdf-$Version-windows-$Arch-portable"
+$Portable = Join-Path $TargetDir "windows-package\gdd-docs-$Version-windows-$Arch-portable"
 Remove-Item -Recurse -Force $Portable -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Portable | Out-Null
-Copy-Item (Join-Path $Stage '*.exe') $Portable
+Copy-Item (Join-Path $Stage 'gdd-docs.exe'), (Join-Path $Stage 'gdd-docs-cli.exe') $Portable
 foreach ($f in 'NOTICE', 'LICENSE-document.txt') {
   Copy-Item (Join-Path $Stage $f) $Portable
 }
@@ -188,11 +189,11 @@ foreach ($f in 'README.md', 'LICENSE', 'LICENSE-MIT', 'LICENSE-APACHE') {
 if ($HasCraftFontLicences -eq 1) {
   Copy-Item (Join-Path $Docs 'OFL-*.txt') $Portable
 }
-# portable.txt beside gdd-ai-pdf.exe switches on portable mode: settings, logs, recovery files and new
-# digital IDs go to gdd-ai-pdf-data\ next to the exe instead of %APPDATA% (#157; see
+# portable.txt beside gdd-docs.exe switches on portable mode: settings, logs, recovery files and new
+# digital IDs go to gdd-docs-data\ next to the exe instead of %APPDATA% (#157; see
 # crates/ui-egui/src/portable.rs).
 Copy-Item (Join-Path $PSScriptRoot 'portable.txt') $Portable
-$Zip = Join-Path $Dist "gdd-ai-pdf-$Version-windows-$Arch-portable.zip"
+$Zip = Join-Path $Dist "gdd-docs-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Portable -DestinationPath $Zip
 
@@ -200,7 +201,7 @@ Compress-Archive -Path $Portable -DestinationPath $Zip
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
 $HostArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
 if ($Arch -ne 'arm64' -or $HostArch -eq 'arm64') {
-  Invoke-Native 'gdd-ai-pdf-cli --version' { & (Join-Path $Stage 'gdd-ai-pdf-cli.exe') --version }
+  Invoke-Native 'gdd-docs-cli --version' { & (Join-Path $Stage 'gdd-docs-cli.exe') --version }
 } else {
   Write-Output "skipping gdd-ai-pdf-cli --version: an $Arch build doesn't run on this $HostArch machine"
 }

@@ -965,7 +965,7 @@ mod review_state_tests {
             ("m3", Some("c"), "Carol", Some("Marked")),
             ("n", None, "Alice", None),
             ("n1", Some("n"), "Bob", Some("Completed")),
-            ("n2", Some("n"), "Bob", Some("None")), // unchained, as 朝晖文档 wrote it before
+            ("n2", Some("n"), "Bob", Some("None")), // unchained, as GDD 文档 wrote it before
             // A loop of state replies belongs to nothing.
             ("x", Some("y"), "Eve", Some("Accepted")),
             ("y", Some("x"), "Eve", Some("Accepted")),

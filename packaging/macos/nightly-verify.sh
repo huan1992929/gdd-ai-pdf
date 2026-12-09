@@ -66,7 +66,7 @@ query() {
     /usr/bin/perl -e 'alarm 15; exec @ARGV or die' "$APP/Contents/MacOS/gdd AI pdf" "$@" 2>"$WORK/stderr")" \
     || mac_nightly_die "the version query ($*) failed or did not finish within 15 s"
   [[ ! -s "$WORK/stderr" ]] || mac_nightly_die "the version query ($*) wrote to standard error: $(head -c 2000 "$WORK/stderr")"
-  [[ "$out" == "朝晖文档 $VERSION (nightly-v1)" ]] || mac_nightly_die "the version query ($*) reports '$out', not 朝晖文档 $VERSION (nightly-v1)"
+  [[ "$out" == "GDD 文档 $VERSION (nightly-v1)" ]] || mac_nightly_die "the version query ($*) reports '$out', not GDD 文档 $VERSION (nightly-v1)"
 }
 mkdir -m 700 "$WORK/home" "$WORK/tmp" "$WORK/profile"
 query --version

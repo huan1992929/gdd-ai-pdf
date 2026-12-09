@@ -71,10 +71,10 @@ fn main() {
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
         .set_manifest(windows_manifest::WINDOWS_MANIFEST)
-        .set("ProductName", if nightly { "朝晖文档 Nightly" } else { "朝晖文档" })
-        .set("FileDescription", if nightly { "朝晖文档 Nightly PDF workbench" } else { "朝晖文档 PDF workbench" })
+        .set("ProductName", if nightly { "GDD 文档 Nightly" } else { "GDD 文档" })
+        .set("FileDescription", if nightly { "GDD 文档 Nightly PDF workbench" } else { "GDD 文档 PDF workbench" })
         .set("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "gdd-ai-pdf.exe")
+        .set("OriginalFilename", "gdd-docs.exe")
         .set("InternalName", "gdd-ai-pdf");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.

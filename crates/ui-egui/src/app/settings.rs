@@ -261,11 +261,11 @@ pub struct PdfCraftSettings {
 }
 
 impl Settings for PdfCraftSettings {
-    const APP_ID: &'static str = "gdd-ai-pdf";
-    const FOLDER_NAME: &'static str = "gdd AI pdf";
+    const APP_ID: &'static str = "gdd-docs";
+    const FOLDER_NAME: &'static str = "GDD 文档";
     const SCHEMA_VERSION: u32 = 1;
-    const PORTABLE_MARKERS: &'static [&'static str] = &["portable.txt", "gdd-ai-pdf.portable"];
-    const PORTABLE_DIR: &'static str = "gdd-ai-pdf-data";
+    const PORTABLE_MARKERS: &'static [&'static str] = &["portable.txt", "gdd-docs.portable"];
+    const PORTABLE_DIR: &'static str = "gdd-docs-data";
 }
 
 /// The settings store the app reads its preferences from and writes them to.
@@ -372,9 +372,9 @@ fn legacy_folders(resolved: &craft::settings::Resolved) -> Vec<PathBuf> {
             .filter(|d| !d.is_empty())
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")));
-        folders.extend(config.map(|c| c.join("gdd-ai-pdf")));
+        folders.extend(config.map(|c| c.join("gdd-docs")));
     }
-    folders.extend(eframe::storage_dir("gdd AI pdf"));
+    folders.extend(eframe::storage_dir("GDD 文档"));
     folders.extend(eframe::storage_dir("PrintCraft"));
     folders
 }
@@ -395,7 +395,7 @@ pub fn legacy_files() -> Vec<LegacyFile<PdfCraftSettings>> {
 #[test]
 fn legacy_search_respects_the_selected_profile() {
     use craft::settings::{Resolved, Rule};
-    let profile = PathBuf::from("gdd-ai-pdf-data");
+    let profile = PathBuf::from("gdd-docs-data");
     let resolve = |rule, dir| legacy_folders(&Resolved { dir, rule, warning: None });
     for rule in [Rule::Portable, Rule::Override, Rule::EnvVar("PDFCRAFT_CONFIG_DIR".into())] {
         assert_eq!(resolve(rule, Some(profile.clone())), vec![profile.clone()]);
