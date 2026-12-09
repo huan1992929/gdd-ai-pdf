@@ -244,7 +244,7 @@ impl Session {
     pub const KEY: &'static str = "session";
 }
 
-/// Everything gdd AI pdf keeps for the user.
+/// Everything 安道文档 keeps for the user.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PdfCraftSettings {
@@ -261,11 +261,11 @@ pub struct PdfCraftSettings {
 }
 
 impl Settings for PdfCraftSettings {
-    const APP_ID: &'static str = "gdd-docs";
-    const FOLDER_NAME: &'static str = "GDD 文档";
+    const APP_ID: &'static str = "antao-docs";
+    const FOLDER_NAME: &'static str = "安道文档";
     const SCHEMA_VERSION: u32 = 1;
-    const PORTABLE_MARKERS: &'static [&'static str] = &["portable.txt", "gdd-docs.portable"];
-    const PORTABLE_DIR: &'static str = "gdd-docs-data";
+    const PORTABLE_MARKERS: &'static [&'static str] = &["portable.txt", "antao-docs.portable"];
+    const PORTABLE_DIR: &'static str = "antao-docs-data";
 }
 
 /// The settings store the app reads its preferences from and writes them to.
@@ -372,10 +372,9 @@ fn legacy_folders(resolved: &craft::settings::Resolved) -> Vec<PathBuf> {
             .filter(|d| !d.is_empty())
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")));
-        folders.extend(config.map(|c| c.join("gdd-docs")));
+        folders.extend(config.map(|c| c.join("antao-docs")));
     }
-    folders.extend(eframe::storage_dir("GDD 文档"));
-    folders.extend(eframe::storage_dir("PrintCraft"));
+    folders.extend(eframe::storage_dir("安道文档"));
     folders
 }
 
@@ -395,7 +394,7 @@ pub fn legacy_files() -> Vec<LegacyFile<PdfCraftSettings>> {
 #[test]
 fn legacy_search_respects_the_selected_profile() {
     use craft::settings::{Resolved, Rule};
-    let profile = PathBuf::from("gdd-docs-data");
+    let profile = PathBuf::from("antao-docs-data");
     let resolve = |rule, dir| legacy_folders(&Resolved { dir, rule, warning: None });
     for rule in [Rule::Portable, Rule::Override, Rule::EnvVar("PDFCRAFT_CONFIG_DIR".into())] {
         assert_eq!(resolve(rule, Some(profile.clone())), vec![profile.clone()]);
@@ -404,7 +403,7 @@ fn legacy_search_respects_the_selected_profile() {
     assert_eq!(resolve(Rule::Platform, Some(profile.clone())).first(), Some(&profile));
 }
 
-/// The `app.ron` of each folder, a gdd AI pdf entry then a PrintCraft entry, in folder order.
+/// The `app.ron` of each folder, a 安道文档 entry then a PrintCraft entry, in folder order.
 pub fn legacy_files_in(folders: &[PathBuf]) -> Vec<LegacyFile<PdfCraftSettings>> {
     folders
         .iter()
@@ -417,12 +416,12 @@ pub fn legacy_files_in(folders: &[PathBuf]) -> Vec<LegacyFile<PdfCraftSettings>>
 
 type Parsed = Result<(PdfCraftSettings, Vec<SectionError>), String>;
 
-/// An `app.ron` written by gdd AI pdf: the JSON string under `pdfcraft`.
+/// An `app.ron` written by 安道文档: the JSON string under `pdfcraft`.
 fn parse_app_ron_pdfcraft(bytes: &[u8]) -> Parsed {
     parse_app_ron(bytes, "pdfcraft")
 }
 
-/// An `app.ron` written by PrintCraft, gdd AI pdf's former name: the JSON string under `printcraft`.
+/// An `app.ron` written by PrintCraft, 安道文档's former name: the JSON string under `printcraft`.
 fn parse_app_ron_printcraft(bytes: &[u8]) -> Parsed {
     parse_app_ron(bytes, "printcraft")
 }

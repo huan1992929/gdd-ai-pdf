@@ -33,11 +33,11 @@ fn the_exe_has_version_info_with_the_package_version() {
     let start = find(&exe, &utf16("VS_VERSION_INFO")).expect("no version resource");
     let resource = &exe[start..];
     for (key, value) in [
-        ("ProductName", "GDD 文档"),
-        ("FileDescription", "GDD 文档 command-line tool"),
+        ("ProductName", "安道文档"),
+        ("FileDescription", "安道文档 command-line tool"),
         ("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0."),
-        ("OriginalFilename", "gdd-ai-pdf-cli.exe"),
-        ("InternalName", "gdd-ai-pdf-cli"),
+        ("OriginalFilename", "antao-docs-cli.exe"),
+        ("InternalName", "antao-docs-cli"),
         ("FileVersion", env!("CARGO_PKG_VERSION")),
         ("ProductVersion", env!("CARGO_PKG_VERSION")),
     ] {

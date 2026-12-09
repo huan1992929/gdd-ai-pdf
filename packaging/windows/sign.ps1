@@ -17,7 +17,7 @@
   timestamp server, ...). Optional overrides: WINDOWS_TIMESTAMP_URL, SIGNTOOL (path to signtool.exe).
 
 .EXAMPLE
-  pwsh packaging/windows/sign.ps1 dist/gdd-ai-pdf.exe dist/gdd AI pdf.msi
+  pwsh packaging/windows/sign.ps1 dist/gdd-ai-pdf.exe dist/安道文档.msi
 #>
 param(
   [Parameter(Position = 0, ValueFromRemainingArguments = $true)]
@@ -84,7 +84,7 @@ if (-not $haveCert -and -not $haveAzure) {
 }
 
 $script:SignTool = Find-SignTool
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'GDD 文档', '/du', 'https://github.com/huan1992929/gdd-ai-pdf')
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', '安道文档', '/du', 'https://github.com/huan1992929/gdd-ai-pdf')
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "pdfcraft-sign-$PID"
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 

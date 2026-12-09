@@ -1,8 +1,8 @@
-# Simplified Chinese overlay for GDD 文档.
+# Simplified Chinese overlay for 安道文档.
 # Rows whose English key changed only by the product name are adapted from
 # storytold/craft-i18n locales/zh-hans/pdfcraft.tsv at the commit in craft-i18n.rev
 # (MIT OR Apache-2.0). Copyright 2026 ArtCraft Team and the craft-i18n contributors.
-# The product name in those sentences is replaced with GDD 文档.
+# The product name in those sentences is replaced with 安道文档.
 # Every other row was written from the plain meaning of the English text.
 # No other product's localisation was copied.
 	1 line	1 行
@@ -40,7 +40,7 @@
 	Add tab to new group	将标签页加入新分组
 	Add the files to number.	添加要编号的文件。
 	Added text frame	已添加文本框
-	Agents use GDD 文档 without a window. The gdd Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on.	智能体可在没有窗口时使用GDD 文档。套件的 AI-MCP 开关打开后，gdd 启动器的“设置 › AI 智能体”开关会允许它们进入当前窗口。
+	Agents use 安道文档 without a window. The gdd Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on.	智能体可在没有窗口时使用安道文档。套件的 AI-MCP 开关打开后，gdd 启动器的“设置 › AI 智能体”开关会允许它们进入当前窗口。
 	An integer is outside the 32-bit range	整数超出 32 位范围
 	Answer	回答
 	Are you Sure you want to delete these {n} pages?	确定要删除这 {n} 页吗？
@@ -68,7 +68,7 @@
 	Change Subject	更改主题
 	Change Title	更改标题
 	Change marked text	更改标记的文本
-	Check for updates when GDD 文档 starts	GDD 文档启动时检查更新
+	Check for updates when 安道文档 starts	安道文档启动时检查更新
 	Checking Options ({on} of {all} in all categories)	正在检查选项（全部类别中 {on}/{all}）
 	Choices	选项
 	Choose a folder for the numbered copies	为编号后的副本选择文件夹
@@ -192,7 +192,7 @@
 	Numbered copies are written; the original files are not changed.	已写入编号后的副本；原文件未更改。
 	OCR options	OCR 选项
 	Only text fields and check boxes with one export value can be copied into a grid	只有具有一个导出值的文本字段和复选框可以复制到网格中
-	Only web (http, https) and email addresses open, and GDD 文档 asks first, as for other links.	只会打开网页（http、https）和电子邮件地址，并且GDD 文档会像其他链接一样先询问。
+	Only web (http, https) and email addresses open, and 安道文档 asks first, as for other links.	只会打开网页（http、https）和电子邮件地址，并且安道文档会像其他链接一样先询问。
 	Open web and email addresses written in the page text	打开写在页面文字中的网页和电子邮件地址
 	Operation:	操作：
 	Optimizing	正在优化
@@ -304,7 +304,7 @@
 	The XMP property {property} in metadata stream {object}, written {written}, should have the value type {type}	元数据流 {object} 中的 XMP 属性 {property}（写为 {written}）的值类型应为 {type}
 	The browser's print dialog decides copies, two-sided printing and colour.	份数、双面打印和颜色由浏览器的打印对话框决定。
 	The certificate of {} does not allow this many CA certificates below it (path length), so it is not used to vouch for {}.	{} 的证书不允许其下有这么多 CA 证书（路径长度），因此不用于为 {} 担保。
-	The certificate of {} has critical extensions GDD 文档 does not recognize, so it is not used to vouch for {}.	{} 的证书含有GDD 文档无法识别的关键扩展，因此不用于为 {} 担保。
+	The certificate of {} has critical extensions 安道文档 does not recognize, so it is not used to vouch for {}.	{} 的证书含有安道文档无法识别的关键扩展，因此不用于为 {} 担保。
 	The certificate of {} is not a CA certificate that may issue certificates, so it is not used to vouch for {}.	{} 的证书不是可以签发证书的 CA 证书，因此不用于为 {} 担保。
 	The certificate of {} was not valid at the time of signing, so it is not used to vouch for {}.	{} 的证书在签名时无效，因此不用于为 {} 担保。
 	The creep moves the innermost sheet's pages too far for this many pages. Reduce Creep.	爬移使最内侧一帖的页面移动得太远。请减小爬移。
@@ -363,7 +363,7 @@
 	The signed content is a constructed (segmented) OCTET STRING, as BER allows; it was read anyway.	已签名内容是 BER 允许的构造型（分段）OCTET STRING；仍已读取。
 	The signer's certificate does not allow digital signatures (its key usage has neither digital signature nor non-repudiation).	签名者的证书不允许数字签名（其密钥用法既没有数字签名也没有不可否认）。
 	The signer's certificate has been revoked ({}).	签名者的证书已被吊销（{}）。
-	The signer's certificate has critical extensions GDD 文档 does not recognize ({}).	签名者的证书含有GDD 文档无法识别的关键扩展（{}）。
+	The signer's certificate has critical extensions 安道文档 does not recognize ({}).	签名者的证书含有安道文档无法识别的关键扩展（{}）。
 	The signer's certificate is not in the signature.	签名中没有签名者的证书。
 	The signer's certificate is not issued for signing documents (its extended key usage has no document-signing purpose).	签名者的证书不是用于签署文档的（其扩展密钥用法没有文档签名用途）。
 	The signer's certificate was not valid at the time of signing.	签名者的证书在签名时无效。
@@ -388,7 +388,7 @@
 	This document has not been modified since this timestamp was applied.	自应用此时戳以来，此文档未被修改。
 	This document lists no layers to show.	此文档没有可显示的图层。
 	This field is read-only, so it can't be signed.	此字段为只读，因此无法签名。
-	This form has too many fields, or a field name too long, for GDD 文档 to read them all. Any signature among the rest is not listed, so the document is treated as signed.	此表单的字段太多，或某个字段名太长，GDD 文档无法全部读取。其余部分中的任何签名都不会列出，因此该文档被视为已签名。
+	This form has too many fields, or a field name too long, for 安道文档 to read them all. Any signature among the rest is not listed, so the document is treated as signed.	此表单的字段太多，或某个字段名太长，安道文档无法全部读取。其余部分中的任何签名都不会列出，因此该文档被视为已签名。
 	This script is too long to edit here ({kib} KiB); its start is shown. It is kept as it is.	此脚本太长，无法在此编辑（{kib} KiB）；显示的是开头。脚本保持原样。
 	This signature carries certification permissions, but the document does not name it as its certification, so it is checked as an approval signature.	此签名带有认证权限，但文档没有把它指定为认证签名，因此按批准签名检查。
 	This signature uses RIPEMD-160, a legacy 160-bit hash algorithm that is no longer recommended for signatures. It still validates, but it should not be relied on.	此签名使用 RIPEMD-160，这是不再建议用于签名的旧式 160 位散列算法。它仍能验证，但不应依赖它。
@@ -462,28 +462,28 @@
 	{ty} element: {what}	{ty} 元素：{what}
 	{} annotation on page {p} isn't tagged	第 {p} 页的 {} 注释未标记
 	{} annotations aren't allowed	不允许 {} 注释
-	GDD 文档 can't check this signature yet: {}.	GDD 文档还不能检查此签名：{}。
-	GDD 文档 issues	GDD 文档问题
-	GDD 文档 releases	GDD 文档发布页
-	GDD 文档 source	GDD 文档源代码
-	GDD 文档's checks found no problems for {level}. This is not a validator result.	GDD 文档对 {level} 的检查没有发现问题。这不是验证器的结果。
-	GDD 文档's checks now find no problems for {level}. This is not a validator result. Save to keep the changes.	GDD 文档对 {level} 的检查现在没有发现问题。这不是验证器的结果。请保存以保留更改。
-	About GDD 文档	关于GDD 文档
-	Files you open in GDD 文档 appear here. Drop a PDF anywhere to open it.	在GDD 文档中打开的文件会显示在这里。将 PDF 拖放到任意位置即可打开。
-	Page {page} holds more content than GDD 文档 can read: part of it isn't drawn, and only part of its text can be found or copied.	第 {page} 页的内容超过GDD 文档能读取的量：其中一部分没有绘制，文字也只有部分能搜索或复制。
-	Reopen the files that were open when GDD 文档 last closed	重新打开上次关闭GDD 文档时打开的文件
-	Sign a sheet of white paper and take a photo of it in bright, even light (use the flash). Choose the photo or drop it here: GDD 文档 finds the signature and removes the paper.	在白纸上签名，并在明亮、均匀的光线下拍照（使用闪光灯）。选择照片或将其拖放到此处：GDD 文档会找到签名并去除纸张背景。
-	Text recognition isn't installed: its model files are missing. Reinstall GDD 文档, or set PDFCRAFT_MODELS to the folder that holds them.	未安装文本识别：缺少模型文件。请重新安装GDD 文档，或将 PDFCRAFT_MODELS 设置为包含这些文件的文件夹。
-	The fonts GDD 文档 writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	GDD 文档写入时使用的字体无法显示“{c}”（{code}），因此它在所有 PDF 阅读器中都会显示为 ?。文本已保存。
-	The key is in the Windows certificate store, which may ask to allow GDD 文档 to use it.	密钥位于 Windows 证书存储中，系统可能会询问是否允许GDD 文档使用它。
-	The key is in the macOS Keychain, which may ask to allow GDD 文档 to use it.	密钥位于 macOS 钥匙串中，系统可能会询问是否允许GDD 文档使用它。
-	This field's font can't draw “{c}” ({code}), so GDD 文档 shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	此字段的字体无法显示“{c}”（{code}），GDD 文档会在该处显示 ?。值已保存，其他 PDF 阅读器会根据该值重新绘制此字段。
-	This is a dynamic XFA form, which GDD 文档 can't display yet. What you see is the file's placeholder page.	这是动态 XFA 表单，GDD 文档暂无法显示。您看到的是文件的占位页面。
-	This request comes from the document, not GDD 文档. Only enter a password if you trust this document.	此请求来自文档，而非GDD 文档。仅在您信任此文档时才输入密码。
-	Welcome to GDD 文档	欢迎使用GDD 文档
-	{n} pages hold more content than GDD 文档 can read, page {page} first: parts of them aren't drawn, and only part of their text can be found or copied.	有 {n} 页的内容超过GDD 文档能读取的量（最先是第 {page} 页）：其中部分没有绘制，文字也只有部分能搜索或复制。
-	GDD 文档 on GitHub	GitHub 上的GDD 文档
-	GDD 文档 works offline. No telemetry, no account, and no cloud processing unless you add a provider.	GDD 文档可离线工作。无遥测、无账号，除非您自行添加服务商，否则无云端处理。
+	安道文档 can't check this signature yet: {}.	安道文档还不能检查此签名：{}。
+	安道文档 issues	安道文档问题
+	安道文档 releases	安道文档发布页
+	安道文档 source	安道文档源代码
+	安道文档's checks found no problems for {level}. This is not a validator result.	安道文档对 {level} 的检查没有发现问题。这不是验证器的结果。
+	安道文档's checks now find no problems for {level}. This is not a validator result. Save to keep the changes.	安道文档对 {level} 的检查现在没有发现问题。这不是验证器的结果。请保存以保留更改。
+	About 安道文档	关于安道文档
+	Files you open in 安道文档 appear here. Drop a PDF anywhere to open it.	在安道文档中打开的文件会显示在这里。将 PDF 拖放到任意位置即可打开。
+	Page {page} holds more content than 安道文档 can read: part of it isn't drawn, and only part of its text can be found or copied.	第 {page} 页的内容超过安道文档能读取的量：其中一部分没有绘制，文字也只有部分能搜索或复制。
+	Reopen the files that were open when 安道文档 last closed	重新打开上次关闭安道文档时打开的文件
+	Sign a sheet of white paper and take a photo of it in bright, even light (use the flash). Choose the photo or drop it here: 安道文档 finds the signature and removes the paper.	在白纸上签名，并在明亮、均匀的光线下拍照（使用闪光灯）。选择照片或将其拖放到此处：安道文档会找到签名并去除纸张背景。
+	Text recognition isn't installed: its model files are missing. Reinstall 安道文档, or set PDFCRAFT_MODELS to the folder that holds them.	未安装文本识别：缺少模型文件。请重新安装安道文档，或将 PDFCRAFT_MODELS 设置为包含这些文件的文件夹。
+	The fonts 安道文档 writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	安道文档写入时使用的字体无法显示“{c}”（{code}），因此它在所有 PDF 阅读器中都会显示为 ?。文本已保存。
+	The key is in the Windows certificate store, which may ask to allow 安道文档 to use it.	密钥位于 Windows 证书存储中，系统可能会询问是否允许安道文档使用它。
+	The key is in the macOS Keychain, which may ask to allow 安道文档 to use it.	密钥位于 macOS 钥匙串中，系统可能会询问是否允许安道文档使用它。
+	This field's font can't draw “{c}” ({code}), so 安道文档 shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	此字段的字体无法显示“{c}”（{code}），安道文档会在该处显示 ?。值已保存，其他 PDF 阅读器会根据该值重新绘制此字段。
+	This is a dynamic XFA form, which 安道文档 can't display yet. What you see is the file's placeholder page.	这是动态 XFA 表单，安道文档暂无法显示。您看到的是文件的占位页面。
+	This request comes from the document, not 安道文档. Only enter a password if you trust this document.	此请求来自文档，而非安道文档。仅在您信任此文档时才输入密码。
+	Welcome to 安道文档	欢迎使用安道文档
+	{n} pages hold more content than 安道文档 can read, page {page} first: parts of them aren't drawn, and only part of their text can be found or copied.	有 {n} 页的内容超过安道文档能读取的量（最先是第 {page} 页）：其中部分没有绘制，文字也只有部分能搜索或复制。
+	安道文档 on GitHub	GitHub 上的安道文档
+	安道文档 works offline. No telemetry, no account, and no cloud processing unless you add a provider.	安道文档可离线工作。无遥测、无账号，除非您自行添加服务商，否则无云端处理。
 @plural	Delete {n} field|Delete {n} fields	删除 {n} 个字段
 @plural	{n} byte|{n} bytes	{n} 字节
 @plural	{n} pasted bookmark points past the last page of this document and has no destination.|{n} pasted bookmarks point past the last page of this document and have no destination.	有 {n} 个粘贴的书签指向超出本文档末页的位置，没有目标。

@@ -25,7 +25,7 @@ pub use crate::agent_settings::{SETTINGS_FILE, read_settings};
 /// The id the gdd Launcher's app list names gdd AI pdf by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "gdd-ai-pdf";
 /// The app's name in messages and its default agent folder (`Documents/gdd/Agents/gdd AI pdf`).
-pub const APP_NAME: &str = "GDD 文档";
+pub const APP_NAME: &str = "安道文档";
 /// The id of the Preferences page of the agent settings, and the key they sit under in its draft.
 pub const PAGE: &str = "integrations";
 /// The page's title in Preferences, as the other Craft apps name it.
@@ -221,7 +221,7 @@ pub(crate) fn bound_request(app: &PdfCraftApp, params: &Value) -> Result<(String
     let held = app.agent_folders.as_ref().is_some_and(|now| same(&read, &now.read) && same(&write, &now.write));
     if !held {
         return Err(
-            "the agent folders in GDD 文档's Preferences › AI Integrations changed; nothing was done: check agent_folders and try again".into()
+            "the agent folders in 安道文档's Preferences › AI Integrations changed; nothing was done: check agent_folders and try again".into()
         );
     }
     Ok((method.to_owned(), params.get("params").cloned().unwrap_or_else(|| json!({}))))

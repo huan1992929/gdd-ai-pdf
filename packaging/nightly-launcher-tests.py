@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 LINUX = HERE / "linux"
 PROFILE = "gdd-ai-pdf-nightly"
 # The tar launcher is the canonical template, so its profile folder is the nightly package identity.
-TEMPLATE_IDENTITY = "com.gdd.aipdf.nightly"
+TEMPLATE_IDENTITY = "com.antao.docs.nightly"
 RECORDER = '#!/bin/sh\nfor arg in "$@"; do printf "<%s>\\n" "$arg"; done\n'
 CONFIG_RECORDER = (
     '#!/bin/sh\nprintf "config=%s\\n" "${PDFCRAFT_CONFIG_DIR+<$PDFCRAFT_CONFIG_DIR>}"\n'
@@ -90,7 +90,7 @@ class Launcher(unittest.TestCase):
 
     # -- the flat tar: the canonical shared launcher template -----------------------------------
     def template(self):
-        """The tar's launcher as the shared template renders it for this app: gdd AI pdf Nightly's
+        """The tar's launcher as the shared template renders it for this app: 安道文档 Nightly's
         package identity is its profile folder, and `pdfcraft-bin` sits beside the script."""
         (self.root / "pdfcraft-bin").write_text(RECORDER, encoding="utf-8")
         (self.root / "pdfcraft-bin").chmod(0o755)
@@ -105,7 +105,7 @@ class Launcher(unittest.TestCase):
                       launcher.read_text(encoding="utf-8"))
         self.assertIn('target="$dir/pdfcraft-bin"', launcher.read_text(encoding="utf-8"))
         self.assertIn('  --launch-profile) exec "$target" "$@" ;;', launcher.read_text(encoding="utf-8"))
-        self.assertIn('}/com.gdd.aipdf.nightly"', launcher.read_text(encoding="utf-8"))
+        self.assertIn('}/com.antao.docs.nightly"', launcher.read_text(encoding="utf-8"))
 
     def test_the_plain_tar_launcher_starts_the_profile(self):
         command = self.template()
@@ -229,9 +229,9 @@ class Launcher(unittest.TestCase):
     def test_the_flatpak_wrapper_starts_the_profile(self):
         generated = self.generated(LINUX / "flatpak-bundle.sh", "WRAPPER", "/app/libexec/pdfcraft", self.real)
         # Inside the bundle XDG_DATA_HOME is the nightly app's own sandbox folder.
-        sandbox = self.home / ".var/app/com.gdd.aipdf.nightly/data"
+        sandbox = self.home / ".var/app/com.antao.docs.nightly/data"
         self.assert_starts_the_profile(generated, {"XDG_DATA_HOME": str(sandbox)})
-        self.assert_starts_the_profile(generated, fallback=(".var", "app", "com.gdd.aipdf.nightly", "data"))
+        self.assert_starts_the_profile(generated, fallback=(".var", "app", "com.antao.docs.nightly", "data"))
 
 
 if __name__ == "__main__":

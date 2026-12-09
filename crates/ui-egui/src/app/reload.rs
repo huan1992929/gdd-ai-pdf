@@ -222,7 +222,7 @@ mod tests {
     impl Rig {
         fn new(path: &str) -> Self {
             let jobs = Arc::new(ManualJobs::new());
-            let info = AppInfo { id: "com.gdd.aipdf", name: "GDD 文档", version: env!("CARGO_PKG_VERSION") };
+            let info = AppInfo { id: "com.antao.docs", name: "安道文档", version: env!("CARGO_PKG_VERSION") };
             let host = Arc::new(Host::builder(info).jobs(jobs.clone()).files(Arc::new(NoPickFiles::default())).build());
             let (intake, _) = craft::platform::open::FileIntake::new(Wake::none());
             let clipboard = craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::EventClipboard::new(|| 0, |_| Ok(0)));

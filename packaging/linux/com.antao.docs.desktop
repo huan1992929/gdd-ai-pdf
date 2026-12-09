@@ -1,14 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name=GDD 文档
+Name=安道文档
 GenericName=PDF Editor
 Comment=Read, organize, combine, split and secure PDFs
 Exec=pdfcraft %U
 TryExec=pdfcraft
-Icon=com.gdd.aipdf
+Icon=com.antao.docs
 Terminal=false
 StartupNotify=true
-StartupWMClass=com.gdd.aipdf
+StartupWMClass=com.antao.docs
 Categories=Office;Viewer;
 Keywords=pdf;viewer;editor;annotate;sign;forms;merge;split;
 MimeType=application/pdf;

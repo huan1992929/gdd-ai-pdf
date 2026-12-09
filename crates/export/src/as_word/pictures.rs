@@ -227,7 +227,7 @@ mod tests {
             })
             .sum();
         assert_eq!(count, 2);
-        let rtf = craft_rtf::doc::export_with_generator(&doc, "GDD 文档");
+        let rtf = craft_rtf::doc::export_with_generator(&doc, "安道文档");
         assert_eq!(rtf.matches("\\pngblip").count(), 2);
     }
 

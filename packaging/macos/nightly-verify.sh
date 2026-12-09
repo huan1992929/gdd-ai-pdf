@@ -11,7 +11,7 @@
 # notarized. `unsigned` (nightly.sh's compile output, e.g. pull-request CI) checks no signature.
 # Last, the bundle's GUI answers its version query with an empty environment, both plainly and in the
 # Launcher's form `--launch-profile nightly-v1 --profile-root <fresh dir> --version` (the shared producer
-# smoke): each must exit 0 within 15 seconds, print exactly `gdd AI pdf <version> (nightly-v1)` and
+# smoke): each must exit 0 within 15 seconds, print exactly `安道文档 <version> (nightly-v1)` and
 # write nothing to standard error.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -63,12 +63,12 @@ fi
 query() {
   local out
   out="$(env -i HOME="$WORK/home" TMPDIR="$WORK/tmp/" PATH=/usr/bin:/bin \
-    /usr/bin/perl -e 'alarm 15; exec @ARGV or die' "$APP/Contents/MacOS/gdd AI pdf" "$@" 2>"$WORK/stderr")" \
+    /usr/bin/perl -e 'alarm 15; exec @ARGV or die' "$APP/Contents/MacOS/安道文档" "$@" 2>"$WORK/stderr")" \
     || mac_nightly_die "the version query ($*) failed or did not finish within 15 s"
   [[ ! -s "$WORK/stderr" ]] || mac_nightly_die "the version query ($*) wrote to standard error: $(head -c 2000 "$WORK/stderr")"
-  [[ "$out" == "GDD 文档 $VERSION (nightly-v1)" ]] || mac_nightly_die "the version query ($*) reports '$out', not GDD 文档 $VERSION (nightly-v1)"
+  [[ "$out" == "安道文档 $VERSION (nightly-v1)" ]] || mac_nightly_die "the version query ($*) reports '$out', not 安道文档 $VERSION (nightly-v1)"
 }
 mkdir -m 700 "$WORK/home" "$WORK/tmp" "$WORK/profile"
 query --version
 query --launch-profile nightly-v1 --profile-root "$WORK/profile" --version
-echo "==> verified ($EXPECT): gdd AI pdf $VERSION (nightly-v1), plain and in the Launcher's profile form"
+echo "==> verified ($EXPECT): 安道文档 $VERSION (nightly-v1), plain and in the Launcher's profile form"

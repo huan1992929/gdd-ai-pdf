@@ -63,7 +63,7 @@ KEYCHAIN="$(sed -n 's/^MACOS_KEYCHAIN=//p' <<<"$imported")"
   || mac_nightly_die 'import-cert.sh did not import a signing identity'
 mac_nightly_identity_is_team "$(security find-identity -v -p codesigning "$KEYCHAIN" | grep -F " $IDENTITY " || true)" "$IDENTITY" "$APPLE_TEAM_ID" \
   || mac_nightly_die "the imported identity is not a Developer ID Application of team $APPLE_TEAM_ID"
-echo "==> gdd AI pdf Nightly $VERSION for macOS (aarch64), identity: $IDENTITY"
+echo "==> 安道文档 Nightly $VERSION for macOS (aarch64), identity: $IDENTITY"
 
 # ---- the unsigned bundle ---------------------------------------------------------------------------
 mac_nightly_check_zip_entries "$INPUT"
@@ -112,7 +112,7 @@ staple() {
 }
 
 # Inside-out: the executable, then the bundle (no --deep on the final signature).
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/gdd AI pdf"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/安道文档"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 ditto -c -k --keepParent "$APP" "$WORK/notarize.zip"

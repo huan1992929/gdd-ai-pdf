@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stage the gdd AI pdf Nightly-only handoff for the Arch packager.
+# Stage the 安道文档 Nightly-only handoff for the Arch packager.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -16,7 +16,7 @@ mv "$stage/bin/pdfcraft" "$stage/bin/.gdd-ai-pdf-nightly/pdfcraft"
 cp "$here/nightly-arch-launch.sh" "$stage/bin/pdfcraft"
 chmod 755 "$stage/bin/pdfcraft"
 # Keep OCR models under share/gdd-ai-pdf-nightly so the Arch nightly package can install
-# side-by-side with stable com.gdd.aipdf without file conflicts on /usr/share/gdd-ai-pdf.
+# side-by-side with stable com.antao.docs without file conflicts on /usr/share/gdd-ai-pdf.
 if [[ -d "$stage/share/gdd-ai-pdf" ]]; then
   mv "$stage/share/gdd-ai-pdf" "$stage/share/gdd-ai-pdf-nightly"
 fi

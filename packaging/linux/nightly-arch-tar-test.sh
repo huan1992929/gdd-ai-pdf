@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate the staged Arch launcher without building or opening gdd AI pdf.
+# Validate the staged Arch launcher without building or opening 安道文档.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"

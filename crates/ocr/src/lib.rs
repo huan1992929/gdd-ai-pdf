@@ -49,7 +49,7 @@ pub const MAX_PIXELS: u32 = 64_000_000;
 
 #[derive(Debug, thiserror::Error)]
 pub enum OcrError {
-    #[error("the text recognition models are not installed (reinstall GDD 文档, or set PDFCRAFT_MODELS to the folder that holds them)")]
+    #[error("the text recognition models are not installed (reinstall 安道文档, or set PDFCRAFT_MODELS to the folder that holds them)")]
     NoModels,
     #[error("loading {0}: {1}")]
     Load(String, String),
@@ -813,8 +813,8 @@ mod tests {
     fn finds_the_models_in_every_release_package_layout() {
         let base = std::env::temp_dir().join(format!("pdfcraft-ocr-layouts-{}", std::process::id()));
         let layouts = [
-            ("windows", "gdd AI pdf", "gdd AI pdf/models"),
-            ("macos", "gdd AI pdf.app/Contents/MacOS", "gdd AI pdf.app/Contents/Resources/models"),
+            ("windows", "安道文档", "安道文档/models"),
+            ("macos", "安道文档.app/Contents/MacOS", "安道文档.app/Contents/Resources/models"),
             ("linux-deb-rpm", "usr/bin", "usr/share/gdd-ai-pdf/models"),
             ("linux-tar", "pdfcraft-1.0.0-linux-x86_64/bin", "pdfcraft-1.0.0-linux-x86_64/share/gdd-ai-pdf/models"),
             ("appimage", "gdd-ai-pdf.AppDir/usr/bin", "gdd-ai-pdf.AppDir/usr/share/gdd-ai-pdf/models"),

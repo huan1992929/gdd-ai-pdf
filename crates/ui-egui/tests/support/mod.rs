@@ -5,7 +5,7 @@ pub fn new_app() -> pdfcraft_ui_egui::PdfCraftApp {
     use craft::platform::clipboard::{Clipboard, SystemClipboard};
     use craft::platform::open::FileIntake;
     use craft::platform::watch::FileWatch;
-    let host = Host::builder(AppInfo { id: "com.gdd.aipdf", name: "GDD 文档", version: "test" }).build();
+    let host = Host::builder(AppInfo { id: "com.antao.docs", name: "安道文档", version: "test" }).build();
     let services = pdfcraft_ui_egui::AppServices::new(
         Wake::none(),
         Clipboard::new(SystemClipboard::new()),

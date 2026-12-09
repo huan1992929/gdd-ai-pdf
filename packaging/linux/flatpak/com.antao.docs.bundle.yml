@@ -9,9 +9,9 @@
 # at runtime; the freedesktop runtime has all of them, and the GPU driver comes from its
 # org.freedesktop.Platform.GL extension.
 #
-# com.gdd.aipdf.yml (same directory) is the from-source manifest for Flathub. Keep
+# com.antao.docs.yml (same directory) is the from-source manifest for Flathub. Keep
 # runtime-version and finish-args identical in both (packaging-lint checks this).
-id: com.gdd.aipdf
+id: com.antao.docs
 runtime: org.freedesktop.Platform
 runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
@@ -113,10 +113,10 @@ modules:
     build-commands:
       - install -Dm755 bin/pdfcraft /app/bin/pdfcraft
       - install -Dm755 bin/pdfcraft-cli /app/bin/pdfcraft-cli
-      - install -Dm644 share/applications/com.gdd.aipdf.desktop /app/share/applications/com.gdd.aipdf.desktop
-      - install -Dm644 share/mime/packages/com.gdd.aipdf.xml /app/share/mime/packages/com.gdd.aipdf.xml
+      - install -Dm644 share/applications/com.antao.docs.desktop /app/share/applications/com.antao.docs.desktop
+      - install -Dm644 share/mime/packages/com.antao.docs.xml /app/share/mime/packages/com.antao.docs.xml
       # Already has the release's version and date substituted by package.sh.
-      - install -Dm644 share/metainfo/com.gdd.aipdf.metainfo.xml /app/share/metainfo/com.gdd.aipdf.metainfo.xml
+      - install -Dm644 share/metainfo/com.antao.docs.metainfo.xml /app/share/metainfo/com.antao.docs.metainfo.xml
       # OCR models (with their licences), found at /app/bin/../share/gdd-ai-pdf/models.
       - mkdir -p /app/share/gdd-ai-pdf && cp -R share/gdd-ai-pdf/models /app/share/gdd-ai-pdf/
       # Licences, including the embedded craft-fonts' OFL texts.

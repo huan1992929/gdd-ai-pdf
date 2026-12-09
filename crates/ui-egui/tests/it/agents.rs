@@ -58,7 +58,7 @@ fn window(dir: &Path, folder: &Path, switch: Arc<AtomicBool>) -> Harness<'static
         settings.read_root = folder.to_string_lossy().into_owned();
         settings.write_root = folder.to_string_lossy().into_owned();
         let save = Box::new(|_: &AgentSettings| Ok(()));
-        app.with_agents(Agents::new(dir, "GDD 文档 test".into(), switch, settings, save, prefix_guards()));
+        app.with_agents(Agents::new(dir, "安道文档 test".into(), switch, settings, save, prefix_guards()));
         app
     })
 }

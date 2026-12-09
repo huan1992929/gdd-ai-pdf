@@ -42,7 +42,7 @@ pub const ALLOWED_LICENCES: &[&str] = &[
 /// (licences.md).
 pub const BRAND_LICENCE: &str = "LicenseRef-Storyteller-Trademark";
 /// The design group grants distribution of its application mark alongside the GDD editions.
-const GDD_BRAND_LICENCE: &str = "LicenseRef-GDD-Brand";
+const ANTAO_ICON_LICENCE: &str = "LicenseRef-Antao-App-Icon";
 
 pub const ADOBE_DATA_ALLOWED: &[(&str, &str)] = &[("hayro-cmap", "assets/cmaps.brotli"), ("hayro-interpret", "src/font/generated/metrics.rs")];
 
@@ -250,11 +250,11 @@ pub fn check(root: &Path, m: &Manifest, repo_files: &[String], lock: &BTreeSet<(
             problems.push(format!("{}: listed twice", a.path));
         }
         let brand = a.licence == BRAND_LICENCE && a.kind == "logo" && a.path.starts_with("docs/brand/");
-        let gdd_brand = a.licence == GDD_BRAND_LICENCE
+        let antao_icon = a.licence == ANTAO_ICON_LICENCE
             && a.kind == "logo"
             && a.path.starts_with("assets/app-icon/")
             && a.licence_file == "NOTICE";
-        if !brand && !gdd_brand {
+        if !brand && !antao_icon {
             licence_ok(&a.path, &a.licence, &mut problems);
         }
         if !root.join(&a.licence_file).is_file() {
@@ -372,7 +372,7 @@ pub fn models(args: &[String]) -> Result<()> {
 
 /// The credits shipped beside the models (their licences require attribution).
 fn models_attribution(m: &Manifest) -> String {
-    let mut s = String::from("GDD 文档's text recognition (Scan & OCR) uses these models, unmodified.\n");
+    let mut s = String::from("安道文档's text recognition (Scan & OCR) uses these models, unmodified.\n");
     for f in m.fetched.iter().filter(|f| f.kind == "model") {
         let _ = write!(
             s,
@@ -388,7 +388,7 @@ pub fn render_markdown(m: &Manifest) -> String {
     let mut s = String::new();
     s.push_str("# Attribution\n\n");
     s.push_str("<!-- Generated from ATTRIBUTION.toml by `cargo xtask assets --write`. Do not edit by hand. -->\n\n");
-    s.push_str("Every asset GDD 文档 includes, bundles or uses to build its published material, with its author, source and licence. ");
+    s.push_str("Every asset 安道文档 includes, bundles or uses to build its published material, with its author, source and licence. ");
     s.push_str(
         "The policy is in [AGENTS.md](AGENTS.md) §1. The machine-readable list, with the SHA-256 of every asset, is [ATTRIBUTION.toml](ATTRIBUTION.toml). ",
     );
@@ -578,9 +578,9 @@ mod tests {
             ("docs/brand/example-mark.svg", "logo", BRAND_LICENCE, "docs/brand/LICENSE-brand.txt", true),
             ("docs/brand/example-mark.svg", "icon", BRAND_LICENCE, "docs/brand/LICENSE-brand.txt", false),
             ("assets/icons/mark.svg", "logo", BRAND_LICENCE, "docs/brand/LICENSE-brand.txt", false),
-            ("assets/app-icon/gdd-ai-pdf.svg", "logo", GDD_BRAND_LICENCE, "NOTICE", true),
-            ("assets/icons/mark.svg", "logo", GDD_BRAND_LICENCE, "NOTICE", false),
-            ("assets/app-icon/gdd-ai-pdf.svg", "logo", GDD_BRAND_LICENCE, "LICENSE-MIT", false),
+            ("assets/app-icon/gdd-ai-pdf.svg", "logo", ANTAO_ICON_LICENCE, "NOTICE", true),
+            ("assets/icons/mark.svg", "logo", ANTAO_ICON_LICENCE, "NOTICE", false),
+            ("assets/app-icon/gdd-ai-pdf.svg", "logo", ANTAO_ICON_LICENCE, "LICENSE-MIT", false),
         ] {
             let mut a = asset(path, "Brand owner", kind, licence);
             a.licence_file = notice.into();

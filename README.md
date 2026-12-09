@@ -1,8 +1,8 @@
-# GDD 文档
+# 安道文档
 
-浙工大设计院品牌版在 `gdd-brand` 分支维护。
+安道版在 `antao-brand` 分支维护；`main` 为朝晖文档，`gdd-brand` 为 GDD 文档。
 
-GDD 文档 is a modified version of [PdfCraft](https://github.com/storytold/pdfcraft), an open-source PDF viewer and editor by the ArtCraft / storytold team.
+安道文档 is a modified version of [PdfCraft](https://github.com/storytold/pdfcraft), an open-source PDF viewer and editor by the ArtCraft / storytold team.
 
 This fork changes the user-facing name, icons, installer identity, and update target. The PDF engine is the upstream code. Internal Rust crate names stay `pdfcraft-*` so the build still matches the upstream layout.
 
@@ -31,7 +31,7 @@ cargo build -p pdfcraft -p pdfcraft-cli
 
 The package names stay `pdfcraft` and `pdfcraft-cli`. The programs they produce are `gdd-ai-pdf` and `gdd-ai-pdf-cli`.
 
-The Windows package contains `gdd-docs.exe` and `gdd-docs-cli.exe`. Windows installers (MSI and portable zip) are built with `packaging/windows/package.ps1`. GitHub Actions workflow **Windows installer** can build the x64 and ARM64 packages. Those builds are unsigned.
+The Windows package contains `antao-docs.exe` and `antao-docs-cli.exe`. Windows installers (MSI and portable zip) are built with `packaging/windows/package.ps1`. GitHub Actions workflow **Windows installer** can build the x64 and ARM64 packages. Those builds are unsigned.
 
 ## Upstream
 

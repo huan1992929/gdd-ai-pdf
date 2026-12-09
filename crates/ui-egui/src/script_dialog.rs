@@ -207,7 +207,7 @@ impl StackDialog for ScriptPromptDialog {
             if *password {
                 prompt = prompt.tone(
                     Tone::Warn,
-                    tl!("This request comes from the document, not GDD 文档. Only enter a password if you trust this document.").to_string(),
+                    tl!("This request comes from the document, not 安道文档. Only enter a password if you trust this document.").to_string(),
                 );
             }
             if !title.is_empty() {
@@ -518,7 +518,7 @@ mod review13_ui_tests {
 
     /// Create a native app over `files` with a visible synthetic blank document and no renderer.
     fn app_over(ctx: &egui::Context, files: Arc<ScriptedFiles>) -> (PdfCraftApp, DocId) {
-        let host = Host::builder(AppInfo { id: "com.gdd.aipdf", name: "GDD 文档", version: "0" }).files(files).build();
+        let host = Host::builder(AppInfo { id: "com.antao.docs", name: "安道文档", version: "0" }).files(files).build();
         let (intake, _) = FileIntake::new(Wake::none());
         let clipboard = Clipboard::new(EventClipboard::new(|| 0, |_| Ok(0)));
         let services = crate::AppServices::new(Wake::none(), clipboard, None, None, intake, FileWatch::new(Wake::none()).inline());

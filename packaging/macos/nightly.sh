@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # App-owned GUI-only Nightly for Apple silicon, compile step only (no signing material):
 #
-#   $DIST/pdfcraft-<version>-macos-aarch64-nightly.zip   gdd AI pdf Nightly.app, unsigned
+#   $DIST/pdfcraft-<version>-macos-aarch64-nightly.zip   安道文档 Nightly.app, unsigned
 #
 # Usage: packaging/macos/nightly.sh --arch aarch64
 #
@@ -34,8 +34,8 @@ nightly_compile_gui
 
 APP="$NIGHTLY_WORK/stage/$MAC_NIGHTLY_APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/docs"
-cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/gdd AI pdf"
-chmod 755 "$APP/Contents/MacOS/gdd AI pdf"
+cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/安道文档"
+chmod 755 "$APP/Contents/MacOS/安道文档"
 cp "$ROOT/assets/app-icon/gdd-ai-pdf-nightly.icns" "$APP/Contents/Resources/gdd-ai-pdf-nightly.icns"
 # Launcher admits notices under Resources/docs, not beside the icon.
 nightly_copy_notices "$APP/Contents/Resources/docs"

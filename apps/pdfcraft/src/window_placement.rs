@@ -123,11 +123,11 @@ fn with_hwnd(window: &winit::window::Window, mut action: impl FnMut(&HWND) -> wi
         if hwnd.ptr() as isize == raw.hwnd.get()
             && let Err(error) = action(&hwnd)
         {
-            log::warn!("could not apply the GDD 文档 window placement: {error}");
+            log::warn!("could not apply the 安道文档 window placement: {error}");
         }
         true
     }) {
-        log::warn!("could not read the GDD 文档 window placement: {error}");
+        log::warn!("could not read the 安道文档 window placement: {error}");
     }
 }
 

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Record the facts behind a scanner detection of gdd AI pdf Windows files: SHA-256, Authenticode
+  Record the facts behind a scanner detection of 安道文档 Windows files: SHA-256, Authenticode
   status and, with -YaraExe and -YaraRule, the matched strings and offsets of an external YARA rule.
 
 .DESCRIPTION

@@ -4,7 +4,7 @@
   "channel": "nightly-v1",
   "source": {
     "master": "assets/app-icon/gdd-ai-pdf-1024.png",
-    "note": "Render of the authorized GDD app icon with the product label."
+    "note": "Render of the original Antao Docs application icon."
   },
   "transform": {
     "summary": "No recolour and no badge. The nightly files are the stable mark."
@@ -15,7 +15,7 @@
     "gdd-ai-pdf-nightly.ico": "16, 24, 32, 48, 64, 128 and 256 px PNG entries",
     "gdd-ai-pdf-nightly.icns": "PNG icns entries for the macOS bundle"
   },
-  "title": "GDD 文档 nightly app icons",
+  "title": "安道文档 nightly app icons",
   "author": "浙江工业大学工程设计集团有限公司",
-  "license": "LicenseRef-GDD-Brand"
+  "license": "LicenseRef-Antao-App-Icon"
 }

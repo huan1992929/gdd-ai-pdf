@@ -5,24 +5,24 @@ use std::path::PathBuf;
 use craft_nightly::AppProfileSpec;
 
 /// The app id of the nightly Flatpak bundle (`packaging/linux/flatpak-bundle.sh`).
-pub const NIGHTLY_FLATPAK_ID: &str = "com.gdd.aipdf.nightly";
+pub const NIGHTLY_FLATPAK_ID: &str = "com.antao.docs.nightly";
 
 /// The app id eframe derives stable's storage folder from.
-const STABLE_APP_ID: &str = "com.gdd.aipdf";
+const STABLE_APP_ID: &str = "com.antao.docs";
 
 /// The subfolder autosave and recovery write inside a nightly profile.
 pub const AUTOSAVE: &str = "autosave";
 
-const STABLE_DIR_NAMES: [&str; 3] = ["pdfcraft", "gdd AI pdf", "PrintCraft"];
+const STABLE_DIR_NAMES: [&str; 3] = ["pdfcraft", "安道文档", "PrintCraft"];
 const FORBIDDEN_ENV_VARS: [&str; 1] = ["PDFCRAFT_CONFIG_DIR"];
-const PORTABLE_MARKERS: [&str; 3] = ["portable.txt", "gdd-ai-pdf.portable", "gdd-ai-pdf-data"];
+const PORTABLE_MARKERS: [&str; 3] = ["portable.txt", "antao-docs.portable", "antao-docs-data"];
 const PROFILE_FOLDERS: [&str; 5] = [AUTOSAVE, "logs", "single-instance", "dictionary", "Digital IDs"];
 
 /// Builds PDFCraft's [`AppProfileSpec`] for `craft_nightly` validation.
 pub fn spec() -> AppProfileSpec {
     AppProfileSpec {
-        app_id: "com.gdd.aipdf",
-        display_name: "GDD 文档",
+        app_id: "com.antao.docs",
+        display_name: "安道文档",
         stable_dir_names: &STABLE_DIR_NAMES,
         stable_package_id: STABLE_APP_ID,
         nightly_package_id: NIGHTLY_FLATPAK_ID,
@@ -41,7 +41,7 @@ fn extra_forbidden_roots() -> Vec<PathBuf> {
     {
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs_env(key) {
-                roots.push(base.join("gdd").join("gdd AI pdf"));
+                roots.push(base.join("antao").join("安道文档"));
             }
         }
     }
@@ -50,18 +50,18 @@ fn extra_forbidden_roots() -> Vec<PathBuf> {
     {
         roots.extend(["/usr/bin/pdfcraft", "/usr/local/bin/pdfcraft", "/opt/pdfcraft"].map(PathBuf::from));
         if let Some(home) = non_empty_abs_env("HOME") {
-            roots.push(home.join(".var/app/com.gdd.aipdf"));
+            roots.push(home.join(".var/app/com.antao.docs"));
         }
     }
 
     #[cfg(target_os = "macos")]
     {
-        roots.push(PathBuf::from("/Applications/gdd AI pdf.app"));
+        roots.push(PathBuf::from("/Applications/安道文档.app"));
         if let Some(home) = non_empty_abs_env("HOME") {
             let library = home.join("Library");
-            roots.push(library.join("Preferences/com.gdd.aipdf.plist"));
-            roots.push(library.join("Saved Application State/com.gdd.aipdf.savedState"));
-            roots.push(home.join("Applications/gdd AI pdf.app"));
+            roots.push(library.join("Preferences/com.antao.docs.plist"));
+            roots.push(library.join("Saved Application State/com.antao.docs.savedState"));
+            roots.push(home.join("Applications/安道文档.app"));
         }
     }
 
@@ -110,10 +110,10 @@ mod tests {
     #[test]
     fn spec_preserves_pdfcraft_isolation_contract() {
         let spec = spec();
-        assert_eq!(spec.app_id, "com.gdd.aipdf");
-        assert_eq!(spec.display_name, "GDD 文档");
+        assert_eq!(spec.app_id, "com.antao.docs");
+        assert_eq!(spec.display_name, "安道文档");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
-        assert_eq!(spec.stable_package_id, "com.gdd.aipdf");
+        assert_eq!(spec.stable_package_id, "com.antao.docs");
         assert_eq!(spec.nightly_package_id, NIGHTLY_FLATPAK_ID);
         assert_eq!(nightly_flatpak_id(spec.app_id), NIGHTLY_FLATPAK_ID);
         assert_eq!(spec.profile_root_env, None);

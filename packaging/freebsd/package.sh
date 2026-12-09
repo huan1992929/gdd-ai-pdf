@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build gdd AI pdf for FreeBSD and package it:
+# Build 安道文档 for FreeBSD and package it:
 #   $DIST/pdfcraft-<version>-freebsd-<arch>.tar.gz   a /usr/local-style tree (bin/, share/)
 #
 # Extract it into /usr/local (or anywhere, and run bin/pdfcraft from there). The desktop entry,
@@ -11,7 +11,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 LINUX="$ROOT/packaging/linux"
-APP_ID=com.gdd.aipdf
+APP_ID=com.antao.docs
 
 SKIP_BUILD=0
 while [[ $# -gt 0 ]]; do
@@ -48,7 +48,7 @@ if [[ -n "${CARGO_BUILD_TARGET:-}" ]] && [[ "$(uname -s)" != FreeBSD ]]; then
 fi
 BASENAME="gdd-ai-pdf-$VERSION-freebsd-$ARCH"
 
-echo "==> gdd AI pdf $VERSION for FreeBSD $ARCH"
+echo "==> 安道文档 $VERSION for FreeBSD $ARCH"
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
   (cd "$ROOT" && cargo build --release --locked ${CARGO_BUILD_TARGET:+--target "$CARGO_BUILD_TARGET"} -p pdfcraft -p pdfcraft-cli)

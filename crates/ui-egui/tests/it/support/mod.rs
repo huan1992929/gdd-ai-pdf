@@ -106,7 +106,7 @@ pub fn services(clipboard: RecordingClipboard) -> AppServices {
 }
 
 fn app_info() -> AppInfo {
-    AppInfo { id: "com.gdd.aipdf", name: "GDD 文档", version: "0" }
+    AppInfo { id: "com.antao.docs", name: "安道文档", version: "0" }
 }
 
 /// A host whose threads run its jobs and whose pickers answer Cancelled.

@@ -15,7 +15,7 @@ release: ${RELEASE}
 section: graphics
 priority: optional
 maintainer: ${PDFCRAFT_MAINTAINER}
-vendor: Learning Machines LLC
+vendor: Antao Docs Project
 homepage: https://github.com/huan1992929/gdd-ai-pdf
 license: MIT OR Apache-2.0
 description: |-

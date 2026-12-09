@@ -1,7 +1,7 @@
 {
   "id": "pdfcraft",
-  "name": "GDD 文档",
-  "upgradeCode": "8A045BE2-6AF3-4114-B160-C4059CD1301A",
+  "name": "安道文档",
+  "upgradeCode": "F085BD26-BD3C-4E78-AB6F-6147197D8A00",
   "sources": [
     "gdd-ai-pdf.wxs",
     "installer-ui.wxs"
@@ -14,315 +14,315 @@
     "LICENSE-MIT",
     "LICENSE-document.txt",
     "NOTICE",
-    "gdd-docs-cli.exe",
-    "gdd-docs.exe"
+    "antao-docs-cli.exe",
+    "antao-docs.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\gdd-docs.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\antao-docs.exe",
       "",
-      "[#GddDocsExe]"
+      "[#AntaoDocsExe]"
     ],
     [
       "-1",
-      "Software\\Classes\\GddDocs.Document",
+      "Software\\Classes\\AntaoDocs.Document",
       "",
       "PDF Document"
     ],
     [
       "-1",
-      "Software\\Classes\\GddDocs.Document\\DefaultIcon",
+      "Software\\Classes\\AntaoDocs.Document\\DefaultIcon",
       "",
-      "\"[#GddDocsExe]\",-2"
+      "\"[#AntaoDocsExe]\",-2"
     ],
     [
       "-1",
-      "Software\\Classes\\GddDocs.Document\\shell\\open\\command",
+      "Software\\Classes\\AntaoDocs.Document\\shell\\open\\command",
       "",
-      "\"[#GddDocsExe]\" \"%1\""
+      "\"[#AntaoDocsExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\GddDocs.Document",
+      "Software\\Classes\\AntaoDocs.Document",
       "TypeOverlay",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.pdf\\OpenWithProgids",
-      "GddDocs.Document",
+      "AntaoDocs.Document",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-docs.exe",
+      "Software\\Classes\\Applications\\antao-docs.exe",
       "FriendlyAppName",
-      "GDD 文档"
+      "安道文档"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-docs.exe\\DefaultIcon",
+      "Software\\Classes\\Applications\\antao-docs.exe\\DefaultIcon",
       "",
-      "\"[#GddDocsExe]\",-2"
+      "\"[#AntaoDocsExe]\",-2"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-docs.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\antao-docs.exe\\SupportedTypes",
       ".pdf",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\gdd-docs.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\antao-docs.exe\\shell\\open\\command",
       "",
-      "\"[#GddDocsExe]\" \"%1\""
+      "\"[#AntaoDocsExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\GDD 文档\\Capabilities",
+      "Software\\安道文档\\Capabilities",
       "ApplicationName",
-      "GDD 文档"
+      "安道文档"
     ],
     [
       "-1",
-      "Software\\GDD 文档\\Capabilities",
+      "Software\\安道文档\\Capabilities",
       "ApplicationDescription",
       "Open-source PDF workbench"
     ],
     [
       "-1",
-      "Software\\GDD 文档\\Capabilities",
+      "Software\\安道文档\\Capabilities",
       "ApplicationIcon",
-      "[#GddDocsExe],0"
+      "[#AntaoDocsExe],0"
     ],
     [
       "-1",
-      "Software\\GDD 文档\\Capabilities\\FileAssociations",
+      "Software\\安道文档\\Capabilities\\FileAssociations",
       ".pdf",
-      "GddDocs.Document"
+      "AntaoDocs.Document"
     ],
     [
       "-1",
       "Software\\RegisteredApplications",
-      "GDD 文档",
-      "Software\\GDD 文档\\Capabilities"
+      "安道文档",
+      "Software\\安道文档\\Capabilities"
     ],
     [
       "-1",
-      "Software\\GDD 文档\\Shortcuts",
+      "Software\\安道文档\\Shortcuts",
       "StartMenu",
       "#1"
     ],
     [
       "-1",
-      "Software\\GDD 文档\\Shortcuts",
+      "Software\\安道文档\\Shortcuts",
       "Desktop",
       "#1"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\AntaoDocs.Edit",
       "",
-      "用GDD 文档编辑"
+      "用安道文档编辑"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\AntaoDocs.Edit",
       "Icon",
-      "\"[#GddDocsExe]\",0"
+      "\"[#AntaoDocsExe]\",0"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\AntaoDocs.Edit",
       "MultiSelectModel",
       "Document"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\GddDocs.Edit\\command",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\AntaoDocs.Edit\\command",
       "",
-      "\"[#GddDocsExe]\" \"%1\""
+      "\"[#AntaoDocsExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\AntaoDocs.CreatePdf",
       "",
-      "用GDD 文档创建 PDF…"
+      "用安道文档创建 PDF…"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddDocs.CreatePdf",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\AntaoDocs.CreatePdf",
       "MultiSelectModel",
       "Single"
     ],
     [
       "-1",
-      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\GddDocs.CreatePdf\\command",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\AntaoDocs.CreatePdf\\command",
       "",
-      "\"[#GddDocsExe]\" --create-images \"%1\""
+      "\"[#AntaoDocsExe]\" --create-images \"%1\""
     ]
   ],
   "mode": "dualScope"

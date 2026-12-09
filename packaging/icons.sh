@@ -12,13 +12,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIR="$ROOT/assets/app-icon"
 SVG="$DIR/gdd-ai-pdf.svg"
-ID="com.gdd.aipdf"
+ID="com.antao.docs"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 command -v resvg >/dev/null || { echo "error: resvg not found (brew install resvg)" >&2; exit 1; }
 
-# The GDD vector master includes its own transparent margin.
+# The Antao vector master includes its own transparent margin.
 MAC="$SVG"
 
 render() {
@@ -36,6 +36,10 @@ for s in 16 24 32 48 64 128 256 512; do
 done
 mkdir -p "$DIR/hicolor/scalable/apps"
 cp "$SVG" "$DIR/hicolor/scalable/apps/$ID.svg"
+cp "$SVG" "$DIR/gdd-ai-pdf-small.svg"
+cp "$SVG" "$DIR/gdd-ai-pdf-nightly.svg"
+cp "$DIR/gdd-ai-pdf-1024.png" "$DIR/gdd-ai-pdf-nightly-1024.png"
+cp "$DIR/hicolor/256x256/apps/$ID.png" "$DIR/gdd-ai-pdf-nightly.png"
 
 # Windows .ico: PNG-compressed entries, 16-256 px. The document icon has its own resource
 # in gdd-ai-pdf.exe; the app icon remains the first/default icon.
@@ -60,6 +64,8 @@ open(out, "wb").write(head + entries + data)
 PY
 done
 
+cp "$DIR/gdd-ai-pdf.ico" "$DIR/gdd-ai-pdf-nightly.ico"
+
 # macOS .icns.
 if command -v iconutil >/dev/null; then
   SET="$TMP/gdd-ai-pdf.iconset"
@@ -69,6 +75,7 @@ if command -v iconutil >/dev/null; then
     render "$MAC" $((s * 2)) "$SET/icon_${s}x${s}@2x.png"
   done
   iconutil -c icns -o "$DIR/gdd-ai-pdf.icns" "$SET"
+  cp "$DIR/gdd-ai-pdf.icns" "$DIR/gdd-ai-pdf-nightly.icns"
 else
   echo "warning: iconutil not found (macOS only); gdd-ai-pdf.icns not regenerated" >&2
 fi

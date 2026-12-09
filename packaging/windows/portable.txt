@@ -1,43 +1,43 @@
-GDD 文档 portable mode
+安道文档 portable mode
 
-While this file sits next to gdd-docs.exe, GDD 文档 keeps its settings, log files, crash-recovery
-autosaves and new digital IDs in the gdd-docs-data folder beside it, and writes nothing to
-%APPDATA% or %LOCALAPPDATA%. Copy the whole folder to move GDD 文档 with its settings.
+While this file sits next to antao-docs.exe, 安道文档 keeps its settings, log files, crash-recovery
+autosaves and new digital IDs in the antao-docs-data folder beside it, and writes nothing to
+%APPDATA% or %LOCALAPPDATA%. Copy the whole folder to move 安道文档 with its settings.
 
-Delete this file to use the normal per-user folders (%APPDATA%\GDD 文档 and
-%LOCALAPPDATA%\GDD 文档) instead. If gdd-docs-data can't be written (for example on a read-only
-drive), GDD 文档 says so and uses the per-user folders instead.
+Delete this file to use the normal per-user folders (%APPDATA%\安道文档 and
+%LOCALAPPDATA%\安道文档) instead. If antao-docs-data can't be written (for example on a read-only
+drive), 安道文档 says so and uses the per-user folders instead.
 
 Opening PDF files with this copy
 
 The portable copy doesn't register itself with Windows, so picking it under "Open with" may not
 stick. To offer it in Settings > Apps > Default apps, open PowerShell in this folder and run:
 
-  $exe = (Resolve-Path .\gdd-docs.exe).Path
+  $exe = (Resolve-Path .\antao-docs.exe).Path
   $c = "HKCU:\Software\Classes"
-  $cap = "HKCU:\Software\GddDocs.Portable\Capabilities"
-  foreach ($k in "$c\GddDocs.Portable\shell\open\command", "$c\.pdf\OpenWithProgids",
+  $cap = "HKCU:\Software\AntaoDocs.Portable\Capabilities"
+  foreach ($k in "$c\AntaoDocs.Portable\shell\open\command", "$c\.pdf\OpenWithProgids",
                  "$cap\FileAssociations", "HKCU:\Software\RegisteredApplications") {
     if (!(Test-Path $k)) { New-Item -Path $k -Force | Out-Null }
   }
-  Set-Item -Path "$c\GddDocs.Portable" -Value "PDF Document"
-  Set-Item -Path "$c\GddDocs.Portable\shell\open\command" -Value "`"$exe`" `"%1`""
-  New-ItemProperty -Path "$c\.pdf\OpenWithProgids" -Name GddDocs.Portable -Value "" -PropertyType String -Force | Out-Null
-  New-ItemProperty -Path $cap -Name ApplicationName -Value "GDD 文档 (portable)" -PropertyType String -Force | Out-Null
+  Set-Item -Path "$c\AntaoDocs.Portable" -Value "PDF Document"
+  Set-Item -Path "$c\AntaoDocs.Portable\shell\open\command" -Value "`"$exe`" `"%1`""
+  New-ItemProperty -Path "$c\.pdf\OpenWithProgids" -Name AntaoDocs.Portable -Value "" -PropertyType String -Force | Out-Null
+  New-ItemProperty -Path $cap -Name ApplicationName -Value "安道文档 (portable)" -PropertyType String -Force | Out-Null
   New-ItemProperty -Path $cap -Name ApplicationDescription -Value "Open-source PDF workbench" -PropertyType String -Force | Out-Null
-  New-ItemProperty -Path "$cap\FileAssociations" -Name .pdf -Value GddDocs.Portable -PropertyType String -Force | Out-Null
-  New-ItemProperty -Path "HKCU:\Software\RegisteredApplications" -Name "GDD 文档 (portable)" -Value "Software\GddDocs.Portable\Capabilities" -PropertyType String -Force | Out-Null
+  New-ItemProperty -Path "$cap\FileAssociations" -Name .pdf -Value AntaoDocs.Portable -PropertyType String -Force | Out-Null
+  New-ItemProperty -Path "HKCU:\Software\RegisteredApplications" -Name "安道文档 (portable)" -Value "Software\AntaoDocs.Portable\Capabilities" -PropertyType String -Force | Out-Null
 
-Then open Settings > Apps > Default apps, search for .pdf (or for GDD 文档) and choose it. This
+Then open Settings > Apps > Default apps, search for .pdf (or for 安道文档) and choose it. This
 changes only your own user's settings (HKEY_CURRENT_USER), and it doesn't change the default app by
 itself. If you move or rename this folder, run it again from the new place.
 
 To undo, first choose another app for .pdf in Settings > Apps > Default apps (otherwise Windows
 keeps pointing PDF files at the removed entry), then run:
 
-  Remove-Item -Path "HKCU:\Software\Classes\GddDocs.Portable", "HKCU:\Software\GddDocs.Portable" -Recurse -ErrorAction SilentlyContinue
-  Remove-ItemProperty -Path "HKCU:\Software\Classes\.pdf\OpenWithProgids" -Name GddDocs.Portable -ErrorAction SilentlyContinue
-  Remove-ItemProperty -Path "HKCU:\Software\RegisteredApplications" -Name "GDD 文档 (portable)" -ErrorAction SilentlyContinue
+  Remove-Item -Path "HKCU:\Software\Classes\AntaoDocs.Portable", "HKCU:\Software\AntaoDocs.Portable" -Recurse -ErrorAction SilentlyContinue
+  Remove-ItemProperty -Path "HKCU:\Software\Classes\.pdf\OpenWithProgids" -Name AntaoDocs.Portable -ErrorAction SilentlyContinue
+  Remove-ItemProperty -Path "HKCU:\Software\RegisteredApplications" -Name "安道文档 (portable)" -ErrorAction SilentlyContinue
   foreach ($k in "HKCU:\Software\Classes\.pdf\OpenWithProgids", "HKCU:\Software\Classes\.pdf") {
     $i = Get-Item -Path $k -ErrorAction SilentlyContinue
     if ($i -and $i.ValueCount -eq 0 -and $i.SubKeyCount -eq 0) { Remove-Item -Path $k }

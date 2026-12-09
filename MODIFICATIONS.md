@@ -4,26 +4,26 @@ This project is based on PdfCraft by the ArtCraft / storytold team.
 
 Upstream: <https://github.com/storytold/pdfcraft>
 
-PdfCraft is dual-licensed under the MIT License or the Apache License, Version 2.0. Those licenses, `NOTICE`, and the in-code copyright lines are unchanged. The PdfCraft and ArtCraft names and logos are trademarks of their owners and are not used as this fork's product identity.
+PdfCraft is dual-licensed under the MIT License or the Apache License, Version 2.0. The code licenses, upstream notices and in-code copyright lines are retained; this edition documents its new icon separately in `NOTICE`. The PdfCraft and ArtCraft names and logos are trademarks of their owners and are not used as this fork's product identity.
 
-## GDD edition
+## Antao edition
 
-The `gdd-brand` branch contains GDD 文档, branded for 浙工大设计院. The app uses the authorized official GDD mark with the label 文档, documented in `assets/app-icon/README.md`. The Windows installer and portable package use `gdd-docs.exe` and `gdd-docs-cli.exe`, and the installer has an independent upgrade code and Windows shell registrations.
+The `antao-brand` branch contains 安道文档, a PDF workbench edition for 安道设计. It has independent Windows installers, registry entries and profile directories. The original app in `main` and GDD app in `gdd-brand` are maintained separately.
 
 ## Main changes
 
-- User-facing name is **GDD 文档**. The window title, About window, menus, installer product name, Start menu shortcut, and Explorer menu text ("用GDD 文档编辑") use that name. English interface text uses **GDD 文档** as well. The PDF font name written into shaped text is **Zhaohui Docs Shaped Text**, because a PDF name object needs a Latin spelling.
-- Cargo builds `gdd-ai-pdf` and `gdd-ai-pdf-cli`. The Windows package distributes `gdd-docs.exe` and `gdd-docs-cli.exe`. Cargo package names stay `pdfcraft` and `pdfcraft-cli`.
-- Application id is `com.gdd.aipdf` (desktop file, Flatpak id, and the OS window id).
-- Windows Installer UpgradeCode is `8A045BE2-6AF3-4114-B160-C4059CD1301A`. Component GUIDs are new so an install cannot replace or be replaced by official PdfCraft:
-  - main program: `8BAAEBBB-D360-416C-9047-CC772436BD54`
-  - Start menu shortcut: `186A018B-D74D-4CC2-AA44-457898C94A6F`
-  - desktop shortcut: `1A380801-577C-4CDA-9F67-0580B42BCF90`
-  - PDF Explorer menu: `A228ECAB-5A5C-41D9-A4D6-180BFA4D6FC9`
-  - image Explorer menu: `A825FDAB-75CD-4E3E-8D61-8BAFA9EA50C3`
-- The app icon pairs the official GDD mark with the product label 文档. See `assets/app-icon/README.md` for artwork credits.
+- User-facing name is **安道文档**. The window title, About window, menus, installer product name, Start menu shortcut, and Explorer menu text ("用安道文档编辑") use that name. English interface text uses **安道文档** as well.
+- Cargo builds `gdd-ai-pdf` and `gdd-ai-pdf-cli`. The Windows package distributes `antao-docs.exe` and `antao-docs-cli.exe`. Cargo package names stay `pdfcraft` and `pdfcraft-cli`.
+- Application id is `com.antao.docs` (desktop file, Flatpak id, and the OS window id).
+- Windows Installer UpgradeCode is `F085BD26-BD3C-4E78-AB6F-6147197D8A00`. Component GUIDs are new so an install cannot replace or be replaced by official PdfCraft:
+  - main program: `F085BD26-BD3C-4E78-AB6F-6147197D8A01`
+  - Start menu shortcut: `F085BD26-BD3C-4E78-AB6F-6147197D8A02`
+  - desktop shortcut: `F085BD26-BD3C-4E78-AB6F-6147197D8A03`
+  - PDF Explorer menu: `F085BD26-BD3C-4E78-AB6F-6147197D8A04`
+  - image Explorer menu: `F085BD26-BD3C-4E78-AB6F-6147197D8A05`
+- The product icon is an original folded-page glyph, not an official corporate mark. See `assets/app-icon/README.md` for artwork credits.
 - The window, home screen, Help menu and About window do not offer Discord, community, website, GitHub, release, source or issue links.
-- Update checks use `huan1992929/gdd-ai-pdf` releases instead of `storytold/pdfcraft`, so this build cannot install an official PdfCraft update.
+- The Windows installer points to the Antao build artifacts, not the shared repository's release page.
 - GitHub Actions no longer request the original authors' signing certificates or notify their release services. Workflow **Windows installer** builds an unsigned Windows x64 MSI and portable zip, and the same for Windows ARM64.
 
 A fresh install starts in Simplified Chinese. Preferences ▸ Interface language switches between the offered languages, including 简体中文 and English. The choice is previewed while the window is open, saved with the other preferences, and restored on the next launch.

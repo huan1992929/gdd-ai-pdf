@@ -148,7 +148,7 @@ impl PdfCraftApp {
         let mark = if dirty { " •" } else { "" };
         let titled = |name: Option<String>| {
             name.or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
-                .map_or_else(|| "GDD 文档".to_owned(), |name| format!("{name}{mark} — GDD 文档"))
+                .map_or_else(|| "安道文档".to_owned(), |name| format!("{name}{mark} — 安道文档"))
         };
         let title = titled(front.and_then(|i| crate::canvas::tab_label(self, i)));
         // The web page's title is what an embedding host reads to tell which file opened, so it

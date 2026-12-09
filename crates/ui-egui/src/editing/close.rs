@@ -386,7 +386,7 @@ mod tests {
     use crate::PdfCraftApp;
 
     fn app() -> PdfCraftApp {
-        let info = AppInfo { id: "com.gdd.aipdf", name: "GDD 文档", version: env!("CARGO_PKG_VERSION") };
+        let info = AppInfo { id: "com.antao.docs", name: "安道文档", version: env!("CARGO_PKG_VERSION") };
         let host = Host::builder(info).jobs(Arc::new(ManualJobs::new())).files(Arc::new(ScriptedFiles::new())).build();
         let wake = craft::host::Wake::none();
         let clipboard = craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::SystemClipboard::new());

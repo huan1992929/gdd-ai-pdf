@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "com.gdd.aipdf.nightly"
+IDENTIFIER = "com.antao.docs.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -36,7 +36,7 @@ def render(template: bytes, version: str, commit: str) -> bytes:
         CFBundleDisplayName="朝晖文档 Nightly",
         CFBundleName="朝晖文档 Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="gdd AI pdf",
+        CFBundleExecutable="安道文档",
         CFBundleIconFile="gdd-ai-pdf-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],

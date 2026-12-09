@@ -26,16 +26,16 @@ fn main() {
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
     let mut res = winresource::WindowsResource::new();
-    res.set("ProductName", "GDD 文档")
-        .set("FileDescription", "GDD 文档 command-line tool")
+    res.set("ProductName", "安道文档")
+        .set("FileDescription", "安道文档 command-line tool")
         .set("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "gdd-docs-cli.exe")
-        .set("InternalName", "gdd-ai-pdf-cli");
+        .set("OriginalFilename", "antao-docs-cli.exe")
+        .set("InternalName", "antao-docs-cli");
     if let Err(e) = res.compile() {
         if std::env::var_os("PDFCRAFT_REQUIRE_WINRES").is_some() {
             println!("cargo::error=embedding Windows resources failed: {e}");
             return;
         }
-        println!("cargo:warning=gdd-ai-pdf-cli.exe built without version resources: {e}");
+        println!("cargo:warning=antao-docs-cli.exe built without version resources: {e}");
     }
 }

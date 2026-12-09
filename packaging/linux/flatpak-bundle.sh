@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repackage a gdd AI pdf Linux tarball as a single-file Flatpak bundle:
+# Repackage a 安道文档 Linux tarball as a single-file Flatpak bundle:
 #
 #   $DIST/pdfcraft-<version>-linux-<arch>.flatpak
 #
@@ -11,12 +11,12 @@
 # `appstreamcli compose`; the freedesktop runtime and SDK named in the manifest are
 # installed per-user from Flathub. Unless --no-test, the bundle is then installed per-user and
 # `gdd-ai-pdf-cli --version` is run inside the sandbox as a smoke test.
-# Manifest: packaging/linux/flatpak/com.gdd.aipdf.bundle.yml.
+# Manifest: packaging/linux/flatpak/com.antao.docs.bundle.yml.
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=com.gdd.aipdf
+APP_ID=com.antao.docs
 FLATPAK_ID="$APP_ID"
 # The remote indexes both app IDs on the stable ref branch; IDs isolate installations.
 FLATPAK_BRANCH=stable
@@ -51,7 +51,7 @@ for tool in flatpak flatpak-builder; do
   command -v "$tool" >/dev/null || { echo "error: $tool not found (apt install flatpak flatpak-builder librsvg2-common)" >&2; exit 1; }
 done
 
-echo "==> gdd AI pdf $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
+echo "==> 安道文档 $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
 
 WORK="$CARGO_TARGET_DIR/flatpak-bundle"
 rm -rf "$WORK"
@@ -70,19 +70,19 @@ case "${1-}" in
   # plain version query answers without touching any profile.
   --launch-profile | --version | -V) exec /app/libexec/pdfcraft "$@" ;;
 esac
-profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.var/app/com.gdd.aipdf.nightly/data}"
+profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.var/app/com.antao.docs.nightly/data}"
 exec /app/libexec/pdfcraft \
   --launch-profile nightly-v1 --profile-root "$profile_base/gdd-ai-pdf-nightly" -- "$@"
 WRAPPER
   chmod 755 "$WORK/stage/bin/pdfcraft"
   sed -e "s|^Icon=$APP_ID$|Icon=$FLATPAK_ID|" \
-      -e "s|^Name=GDD 文档$|Name=GDD 文档 Nightly|" \
-      -e 's|^StartupWMClass=.*|StartupWMClass=com.gdd.aipdf.nightly|' \
+      -e "s|^Name=安道文档$|Name=安道文档 Nightly|" \
+      -e 's|^StartupWMClass=.*|StartupWMClass=com.antao.docs.nightly|' \
       -e '/^MimeType=/d' \
       "$WORK/stage/share/applications/$APP_ID.desktop" >"$WORK/stage/share/applications/$FLATPAK_ID.desktop"
   rm -f "$WORK/stage/share/applications/$APP_ID.desktop"
   sed -e "s|<id>$APP_ID</id>|<id>$FLATPAK_ID</id>|g" \
-      -e "s|<name>GDD 文档</name>|<name>GDD 文档 Nightly</name>|g" \
+      -e "s|<name>安道文档</name>|<name>安道文档 Nightly</name>|g" \
       -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$FLATPAK_ID.desktop</launchable>|g" \
       -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$FLATPAK_ID</icon>|g" \
       "$WORK/stage/share/metainfo/$APP_ID.metainfo.xml" >"$WORK/stage/share/metainfo/$FLATPAK_ID.metainfo.xml"

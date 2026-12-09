@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build gdd AI pdf as an OCI container layout and push it to GitHub Container Registry (GHCR)
+# Build 安道文档 as an OCI container layout and push it to GitHub Container Registry (GHCR)
 # for consumption by Flatpak OCI clients (flatpak-oci-specs).
 #
 # Usage:

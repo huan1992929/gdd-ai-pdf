@@ -249,11 +249,11 @@ fn the_languages_offered_are_the_embedded_ones_of_the_list() {
         return;
     }
     let listed: Vec<&str> = LANGUAGES.iter().map(|l| l.code).collect();
-    assert_eq!(all, listed, "every language GDD 文档 lists has its catalog in craft-i18n");
+    assert_eq!(all, listed, "every language 安道文档 lists has its catalog in craft-i18n");
     assert!(Lang::from_code("pseudo").is_none(), "the pseudo locale is never a setting");
     // craft-i18n has catalogs gdd AI pdf doesn't offer (yet); they are never offered here.
     for code in CRAFT_I18N.iter().map(|(c, ..)| *c).filter(|c| !listed.contains(c)) {
-        assert_eq!(Lang::from_code(code), None, "{code} is not one of GDD 文档's languages");
+        assert_eq!(Lang::from_code(code), None, "{code} is not one of 安道文档's languages");
     }
 }
 
@@ -477,10 +477,10 @@ fn fresh_install_starts_in_simplified_chinese_and_a_switch_is_restored() {
     set_current(zh);
     assert_eq!(t("File"), "文件");
     assert_eq!(t("Interface language"), "界面语言");
-    assert_eq!(t("Welcome to GDD 文档"), "欢迎使用GDD 文档");
-    assert!(!t("About GDD 文档").contains("PdfCraft"));
+    assert_eq!(t("Welcome to 安道文档"), "欢迎使用安道文档");
+    assert!(!t("About 安道文档").contains("PdfCraft"));
     set_current(Lang::EN);
-    assert_eq!(t("Welcome to GDD 文档"), "Welcome to GDD 文档");
+    assert_eq!(t("Welcome to 安道文档"), "Welcome to 安道文档");
     assert_eq!(t("File"), "File");
     set_current(previous);
 }
@@ -579,7 +579,7 @@ fn arabic_catalog_stays_logical() {
     let ar = arabic();
     assert_eq!(tr(ar, "Save as…"), "حفظ باسم…");
     // The Arabic catalog still keys the old English wording, so the renamed label shows as written.
-    assert_eq!(tr(ar, "About GDD 文档"), "About GDD 文档");
+    assert_eq!(tr(ar, "About 安道文档"), "About 安道文档");
     assert_eq!(tr(ar, "Name:"), "الاسم:");
     assert_eq!(tr(ar, "Issued by: "), "صادرة عن: ");
     // Placeholders survive in their logical positions.
@@ -625,7 +625,7 @@ fn unused_id_rows() -> String {
                 continue;
             }
             let Some(command) = pdfcraft_engine::commands::command(&id) else {
-                out.push(format!("{}: @id {id:?} names a command GDD 文档 doesn't have", lang.code()));
+                out.push(format!("{}: @id {id:?} names a command 安道文档 doesn't have", lang.code()));
                 continue;
             };
             if !same_shape(&translation, command.label) {

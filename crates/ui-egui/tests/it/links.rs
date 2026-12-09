@@ -22,7 +22,7 @@ fn harness(setup: impl FnOnce(&mut PdfCraftApp) + 'static) -> Harness<'static, P
 fn home_has_no_community_card_or_outbound_links() {
     let h = harness(|_| {});
     for label in
-        ["Join the gdd community", "Join our Discord", "Discord", "GDD 文档 releases", "GDD 文档 source", "GDD 文档 issues", "GDD 文档 on GitHub"]
+        ["Join the gdd community", "Join our Discord", "Discord", "安道文档 releases", "安道文档 source", "安道文档 issues", "安道文档 on GitHub"]
     {
         assert!(h.query_by_label(label).is_none(), "{label} is not on the home screen");
     }
@@ -71,8 +71,8 @@ fn embedded_mode_hides_community_links_and_discord_button() {
     });
     assert!(h.query_by_label("Join the gdd community").is_none());
     assert!(h.query_by_label("Join our Discord").is_none());
-    assert!(h.query_by_label("GDD 文档 web page").is_none());
-    assert!(h.query_by_label("GDD 文档 on GitHub").is_none());
+    assert!(h.query_by_label("安道文档 web page").is_none());
+    assert!(h.query_by_label("安道文档 on GitHub").is_none());
     assert!(h.query_by_label("gdd website").is_none());
     assert!(h.query_by_label("Discord").is_none());
 }

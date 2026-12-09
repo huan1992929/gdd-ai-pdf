@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - gdd-brand
+      - antao-brand
 
 permissions:
   contents: read
@@ -73,14 +74,19 @@ jobs:
           CRAFT_FONTS_REQUIRED: "1"
           CRAFT_I18N_DIR: ${{ github.workspace }}\craft-i18n
           CRAFT_I18N_REQUIRED: "1"
-        run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
+        run: |
+          ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
+          foreach ($suffix in '.msi', '-portable.zip') {
+            $files = @(Get-ChildItem -Path dist/release -Filter "antao-docs-*-windows-${{ matrix.arch }}$suffix" -File)
+            if ($files.Count -ne 1 -or $files[0].Length -le 0) { throw "Expected one nonempty $suffix output" }
+          }
 
       - name: Upload installer and portable zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: gdd-docs-windows-${{ matrix.arch }}
+          name: antao-docs-windows-${{ matrix.arch }}
           path: |
-            dist/release/*.msi
-            dist/release/*-portable.zip
+            dist/release/antao-docs-*-windows-${{ matrix.arch }}.msi
+            dist/release/antao-docs-*-windows-${{ matrix.arch }}-portable.zip
           if-no-files-found: error
           retention-days: 14

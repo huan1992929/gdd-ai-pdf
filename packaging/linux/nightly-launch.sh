@@ -6,7 +6,7 @@ dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
 readonly dir
 target="$dir/pdfcraft-bin"
 readonly target
-profile_root="${XDG_DATA_HOME:-$HOME/.local/share}/com.gdd.aipdf.nightly"
+profile_root="${XDG_DATA_HOME:-$HOME/.local/share}/com.antao.docs.nightly"
 readonly profile_root
 case "${1-}" in
   # The gdd Launcher passes its own profile and per-install root; the app validates the pair.

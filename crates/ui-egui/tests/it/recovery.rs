@@ -68,7 +68,7 @@ struct Rig {
 fn new_app(dir: &Path) -> (PdfCraftApp, Rig) {
     let files = Arc::new(ScriptedFiles::new());
     let jobs = Arc::new(ManualJobs::new());
-    let info = AppInfo { id: "com.gdd.aipdf", name: "GDD 文档", version: env!("CARGO_PKG_VERSION") };
+    let info = AppInfo { id: "com.antao.docs", name: "安道文档", version: env!("CARGO_PKG_VERSION") };
     let host = Host::builder(info).jobs(jobs.clone()).files(files.clone()).build();
     let wake = Wake::none();
     let clipboard = craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::SystemClipboard::new());
