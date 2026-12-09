@@ -157,35 +157,32 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
         // Open is in the title bar, as in production.
         .offers_open(false)
         .pinned_title(tl!("Folders").to_string())
-        .drop_hint(tl!("Files you open in gdd AI pdf appear here. Drop a PDF anywhere to open it.").to_string())
+        .drop_hint(tl!("Files you open in 朝晖文档 appear here. Drop a PDF anywhere to open it.").to_string())
         .section(StartPlace::BeforeRecent, |ui, _| {
-            let _ = Text::new(tl!("Welcome to gdd AI pdf").to_string()).role(TypeRole::Display).show(ui);
+            let _ = Text::new(tl!("Welcome to 朝晖文档").to_string()).role(TypeRole::Display).show(ui);
             let _ = Text::new(tl!("An open-source PDF workbench — local, private, and scriptable.").to_string()).show(ui);
             if community_card {
-                Stack::new().label(tl!("Join the gdd community")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Regular).show(
-                    ui,
-                    |ui, _| {
-                        Row::new().fill_width().align(RowAlign::SpaceBetween).show(ui, |ui, _| {
-                            Row::new().show(ui, |ui, _| {
-                                brand::mark(ui, PictureSize::Thumb(ThumbSize::Medium));
-                                let _ = Text::new(tl!("Join the gdd community").to_string()).role(TypeRole::Heading).show(ui);
-                            });
-                            if clicked(&IconButton::new(IconId::new("close")).id_salt("community-close").label(tl!("Close")).show(ui)) {
-                                asked.borrow_mut().push(Asked::CloseCommunityCard);
-                            }
+                Stack::new().label(tl!("Join the gdd community")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Regular).show(ui, |ui, _| {
+                    Row::new().fill_width().align(RowAlign::SpaceBetween).show(ui, |ui, _| {
+                        Row::new().show(ui, |ui, _| {
+                            brand::mark(ui, PictureSize::Thumb(ThumbSize::Medium));
+                            let _ = Text::new(tl!("Join the gdd community").to_string()).role(TypeRole::Heading).show(ui);
                         });
-                        let _ = Text::new(tl!("Get help, share feedback and follow development on Discord.").to_string()).show(ui);
-                        Row::new().wrap(true).show(ui, |ui, _| {
-                            for (i, link) in pdfcraft_engine::links::LINKS.iter().enumerate() {
-                                let label = if i == 0 { tl!("Join our Discord") } else { tl!(link.label) };
-                                let variant = if i == 0 { craft::theme::Variant::PRIMARY } else { craft::theme::Variant::SECONDARY };
-                                if clicked(&Button::new(label.to_string()).variant(variant).icon(IconId::new(link.icon)).show(ui)) {
-                                    asked.borrow_mut().push(Asked::Link(link.command));
-                                }
+                        if clicked(&IconButton::new(IconId::new("close")).id_salt("community-close").label(tl!("Close")).show(ui)) {
+                            asked.borrow_mut().push(Asked::CloseCommunityCard);
+                        }
+                    });
+                    let _ = Text::new(tl!("Get help, share feedback and follow development on Discord.").to_string()).show(ui);
+                    Row::new().wrap(true).show(ui, |ui, _| {
+                        for (i, link) in pdfcraft_engine::links::LINKS.iter().enumerate() {
+                            let label = if i == 0 { tl!("Join our Discord") } else { tl!(link.label) };
+                            let variant = if i == 0 { craft::theme::Variant::PRIMARY } else { craft::theme::Variant::SECONDARY };
+                            if clicked(&Button::new(label.to_string()).variant(variant).icon(IconId::new(link.icon)).show(ui)) {
+                                asked.borrow_mut().push(Asked::Link(link.command));
                             }
-                        });
-                    },
-                );
+                        }
+                    });
+                });
             }
             Stack::new().label(tl!("Recommended tools")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Regular).show(ui, |ui, _| {
                 let _ = Text::new(tl!("Recommended tools").to_string()).role(TypeRole::Heading).show(ui);
@@ -219,7 +216,7 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
         .section(StartPlace::AfterSections, |ui, _| {
             let _ = Text::new(tl!("Privacy").to_uppercase()).role(TypeRole::Label).show(ui);
             let _ =
-                Text::new(tl!("gdd AI pdf works offline. No telemetry, no account, and no cloud processing unless you add a provider.").to_string())
+                Text::new(tl!("朝晖文档 works offline. No telemetry, no account, and no cloud processing unless you add a provider.").to_string())
                     .show(ui);
         });
     #[cfg(not(target_arch = "wasm32"))]
@@ -276,7 +273,7 @@ mod tests {
         let mut h = egui_kittest::Harness::builder().with_size(egui::vec2(1500.0, 1200.0)).build_eframe(|cc| {
             crate::PdfCraftApp::install_runtime(&cc.egui_ctx);
             {
-                let info = craft::host::AppInfo { id: "com.gdd.aipdf", name: "gdd AI pdf", version: "0" };
+                let info = craft::host::AppInfo { id: "com.gdd.aipdf", name: "朝晖文档", version: "0" };
                 let jobs = std::sync::Arc::new(craft::host::ManualJobs::new());
                 let host = craft::host::Host::builder(info).jobs(jobs).build();
                 let mut app = PdfCraftApp::for_unit_tests_on(std::sync::Arc::new(host));

@@ -79,8 +79,8 @@ fn embedded_mode_hides_community_links_and_discord_button() {
     });
     assert!(h.query_by_label("Join the gdd community").is_none());
     assert!(h.query_by_label("Join our Discord").is_none());
-    assert!(h.query_by_label("gdd AI pdf web page").is_none());
-    assert!(h.query_by_label("gdd AI pdf on GitHub").is_none());
+    assert!(h.query_by_label("朝晖文档 web page").is_none());
+    assert!(h.query_by_label("朝晖文档 on GitHub").is_none());
     assert!(h.query_by_label("gdd website").is_none());
     assert!(h.query_by_label("Discord").is_none());
 }

@@ -33,8 +33,8 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="gdd AI pdf Nightly",
-        CFBundleName="gdd AI pdf Nightly",
+        CFBundleDisplayName="朝晖文档 Nightly",
+        CFBundleName="朝晖文档 Nightly",
         CFBundleIdentifier=IDENTIFIER,
         CFBundleExecutable="gdd AI pdf",
         CFBundleIconFile="gdd-ai-pdf-nightly",

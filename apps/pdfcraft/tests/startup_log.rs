@@ -70,7 +70,7 @@ fn startup_breadcrumbs_reach_the_portable_log_before_quit() {
         {
             break socket;
         }
-        assert!(app.0.try_wait().unwrap().is_none(), "gdd AI pdf exited during startup");
+        assert!(app.0.try_wait().unwrap().is_none(), "朝晖文档 exited during startup");
         assert!(Instant::now() < deadline, "startup log: {:?}", std::fs::read_to_string(&log));
         std::thread::sleep(Duration::from_millis(100));
     };
@@ -98,7 +98,7 @@ fn startup_breadcrumbs_reach_the_portable_log_before_quit() {
         assert_eq!(serde_json::from_str::<serde_json::Value>(&reply).unwrap()["ok"], true);
     }
     while app.0.try_wait().unwrap().is_none() {
-        assert!(Instant::now() < deadline, "gdd AI pdf did not quit");
+        assert!(Instant::now() < deadline, "朝晖文档 did not quit");
         std::thread::sleep(Duration::from_millis(100));
     }
     assert!(app.0.wait().unwrap().success());

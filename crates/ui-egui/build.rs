@@ -61,7 +61,7 @@ fn craft_i18n() -> String {
             Vec::new()
         }
     };
-    let mut o = String::from("/// (locale, shared catalog, gdd AI pdf's catalog), one entry per locale; `\"\"` for a missing file.\n");
+    let mut o = String::from("/// (locale, shared catalog, 朝晖文档's catalog), one entry per locale; `\"\"` for a missing file.\n");
     o.push_str("pub static CRAFT_I18N: &craft_i18n::Embedded = &[\n");
     for (code, shared, app) in entries {
         // `{:?}` escapes the path (Windows backslashes) as a Rust string literal.
@@ -70,6 +70,39 @@ fn craft_i18n() -> String {
     }
     o.push_str("];\n");
     o
+}
+
+/// Prepend this fork's Simplified Chinese overlay so its rows win over the pinned catalog
+/// (the parser keeps the first row for a key). Other locales are unchanged. Without the
+/// overlay file, the catalog is embedded as craft-i18n shipped it.
+fn merge_zh_hans_overlay(code: &str, app: std::path::PathBuf) -> std::path::PathBuf {
+    if !code.eq_ignore_ascii_case("zh-hans") {
+        return app;
+    }
+    let overlay = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("i18n/zh-hans-overlay.tsv");
+    println!("cargo::rerun-if-changed={}", overlay.display());
+    let Ok(extra) = std::fs::read_to_string(&overlay) else {
+        println!("cargo::warning=missing {}; Simplified Chinese uses the craft-i18n catalog only", overlay.display());
+        return app;
+    };
+    let base = match std::fs::read_to_string(&app) {
+        Ok(text) => text,
+        Err(e) => {
+            println!("cargo::warning=reading {}: {e}", app.display());
+            return app;
+        }
+    };
+    let mut merged = extra;
+    if !merged.ends_with('\n') {
+        merged.push('\n');
+    }
+    merged.push_str(&base);
+    let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap_or_default()).join("zh-hans-pdfcraft.tsv");
+    if let Err(e) = std::fs::write(&out, merged) {
+        println!("cargo::warning=writing {}: {e}", out.display());
+        return app;
+    }
+    out
 }
 
 /// One embedded locale: its code, its `common.tsv` if it has one, and its gdd AI pdf catalog.
@@ -99,6 +132,7 @@ fn locales(dir: &std::path::Path) -> Result<Vec<Locale>, String> {
         if let Some(p) = &shared {
             println!("cargo::rerun-if-changed={}", p.display());
         }
+        let app = merge_zh_hans_overlay(&code, app);
         out.push((code, shared, app));
     }
     if out.is_empty() {

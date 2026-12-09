@@ -84,7 +84,7 @@ if (-not $haveCert -and -not $haveAzure) {
 }
 
 $script:SignTool = Find-SignTool
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'gdd AI pdf', '/du', 'https://github.com/huan1992929/gdd-ai-pdf')
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', '朝晖文档', '/du', 'https://github.com/huan1992929/gdd-ai-pdf')
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "pdfcraft-sign-$PID"
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 

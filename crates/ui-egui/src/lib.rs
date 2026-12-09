@@ -14,7 +14,7 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     id: "gdd-ai-pdf",
-    name: "gdd AI pdf",
+    name: "朝晖文档",
     tagline: "Reading, organizing and protecting PDFs",
     repo: "huan1992929/gdd-ai-pdf",
     former_ids: &[],
@@ -26,7 +26,7 @@ pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
 };
 
 /// gdd AI pdf as the framework's services know it (the host, About, recovery).
-pub const APP_INFO: craft::host::AppInfo = craft::host::AppInfo { id: "com.gdd.aipdf", name: "gdd AI pdf", version: env!("CARGO_PKG_VERSION") };
+pub const APP_INFO: craft::host::AppInfo = craft::host::AppInfo { id: "com.gdd.aipdf", name: "朝晖文档", version: env!("CARGO_PKG_VERSION") };
 
 /// Translate an English UI string into the current language (see [`i18n`]).
 macro_rules! tl {

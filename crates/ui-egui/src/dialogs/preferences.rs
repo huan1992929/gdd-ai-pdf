@@ -44,6 +44,14 @@ pub struct PreferencesSession {
     agents: Option<AgentsPart>,
 }
 
+impl PreferencesSession {
+    /// The language the open window is previewing. Drawing uses it before OK so a switch
+    /// shows immediately; Cancel leaves the saved language in place.
+    pub(crate) fn preview_language(&self) -> &str {
+        &self.draft.language
+    }
+}
+
 /// Preferences › AI Integrations: the agent settings, saved apart from the preferences where
 /// `gdd-ai-pdf-cli mcp` reads them ([`crate::agents`]), and the link's state the page shows.
 #[cfg(not(target_arch = "wasm32"))]
@@ -91,7 +99,7 @@ impl AgentsPart {
     fn show(&mut self, ui: &mut Ui) -> bool {
         if !self.mcp_flag {
             craft::ui::display::Text::new(tl!(
-                "Agents use gdd AI pdf without a window. The gdd Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on."
+                "Agents use 朝晖文档 without a window. The gdd Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on."
             ))
             .shade(craft::ui::display::Shade::Muted)
             .show(ui);
@@ -208,7 +216,7 @@ impl PrefsDraft {
         let engine = pdfcraft_engine::Session::new();
         let prefs = crate::comments::CommentPrefs::default();
         Self {
-            language: i18n::AUTO.to_string(),
+            language: i18n::DEFAULT_LANGUAGE.to_string(),
             ui_scale: None,
             tools_right: false,
             rail_right: true,
@@ -893,7 +901,7 @@ impl Prefs<'_> {
         {
             rows.push(RowSpec::new(
                 "general.reopen",
-                tl!("Reopen the files that were open when gdd AI pdf last closed"),
+                tl!("Reopen the files that were open when 朝晖文档 last closed"),
                 RowKind::Bool(d.reopen_last_session),
             ));
             rows.push(RowSpec::new(
@@ -902,7 +910,7 @@ impl Prefs<'_> {
                 RowKind::Bool(d.restore_last_view),
             ));
             rows.push(RowSpec::new("general.reload", tl!("Reload documents when their files change on disk"), RowKind::Bool(d.reload_changed_files)));
-            rows.push(RowSpec::new("general.updates", tl!("Check for updates when gdd AI pdf starts"), RowKind::Bool(d.update_check_at_start)));
+            rows.push(RowSpec::new("general.updates", tl!("Check for updates when 朝晖文档 starts"), RowKind::Bool(d.update_check_at_start)));
         }
         rows.push(RowSpec::new("general.secured_notice", tl!("Show a notice when a document is secured"), RowKind::Bool(d.show_secured_notice)));
         #[cfg(not(target_arch = "wasm32"))]
@@ -968,7 +976,7 @@ impl Prefs<'_> {
             RowSpec::new("view.zoom", tl!("Custom zoom (%)"), RowKind::int((v.zoom * 100.0).round() as i64, 8..=6400)),
             RowSpec::new("view.always", tl!("Always use my default zoom and page layout"), RowKind::Bool(d.always_default_view)),
             RowSpec::new("view.text_links", tl!("Open web and email addresses written in the page text"), RowKind::Bool(d.text_links))
-                .help(tl!("Only web (http, https) and email addresses open, and gdd AI pdf asks first, as for other links.")),
+                .help(tl!("Only web (http, https) and email addresses open, and 朝晖文档 asks first, as for other links.")),
             choice_row("view.units", tl!("Units"), d.units, &unit_table()).help(tl!("For page sizes and margins.")),
             RowSpec::new("view.show_page_boxes", tl!("Show art, trim and bleed boxes"), RowKind::Bool(d.show_page_boxes))
                 .help(tl!("Box edge marks: bleed has one tick, trim has two, and art has three.")),

@@ -148,7 +148,7 @@ impl PdfCraftApp {
         let mark = if dirty { " •" } else { "" };
         let titled = |name: Option<String>| {
             name.or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
-                .map_or_else(|| "gdd AI pdf".to_owned(), |name| format!("{name}{mark} — gdd AI pdf"))
+                .map_or_else(|| "朝晖文档".to_owned(), |name| format!("{name}{mark} — 朝晖文档"))
         };
         let title = titled(front.and_then(|i| crate::canvas::tab_label(self, i)));
         // The web page's title is what an embedding host reads to tell which file opened, so it
@@ -208,7 +208,11 @@ impl PdfCraftApp {
             FileIntake::new(Wake::none()).0,
             craft::platform::watch::FileWatch::new(Wake::none()).inline(),
         );
-        Self::with_host(host, services)
+        let mut app = Self::with_host(host, services);
+        // The window starts in Simplified Chinese. These tests address controls by their English
+        // labels, so the harness pins English the way the integration tests do.
+        app.language = "en".to_string();
+        app
     }
 
     /// Installs the framework runtime on a unit test harness's context, as the app's window does,
@@ -217,6 +221,12 @@ impl PdfCraftApp {
     pub(crate) fn install_runtime(ctx: &egui::Context) {
         let spec = craft::ui::InstallSpec::new(craft::host::target::ShellInfo::default(), Arc::new(craft::window::system::NoWindows));
         craft::ui::shell::embed::install(ctx, spec, &crate::fonts::ui_fonts(i18n::Lang::EN)).expect("the runtime installs on a fresh context");
+    }
+
+    /// The language to draw this frame in: the open Preferences draft while that window is up,
+    /// otherwise the saved preference.
+    fn drawing_language(&self) -> &str {
+        if let Some(session) = &self.preferences { session.preview_language() } else { self.language.as_str() }
     }
 
     /// The app over `host` and `services`, with no document open: every queue runs on the host's
@@ -343,7 +353,7 @@ impl PdfCraftApp {
             animation_effects: craft::theme::MotionChoice::System,
             full_screen_escape_exits: true,
             full_screen_fill: true,
-            language: i18n::AUTO.to_string(),
+            language: i18n::DEFAULT_LANGUAGE.to_string(),
             ui_scale: None,
             title_bar_choice: Default::default(),
             applied_title_bar: None,
@@ -607,7 +617,7 @@ impl PdfCraftApp {
             }
             Arc::new(sizes)
         });
-        let lang = i18n::Lang::from_pref(&self.language);
+        let lang = i18n::Lang::from_pref(self.drawing_language());
         let direction = if lang.rtl() { craft_i18n::Direction::Rtl } else { craft_i18n::Direction::Ltr };
         let system = craft::ui::runtime::env::system_text_scale(ctx).unwrap_or(1.0);
         let native = ctx.native_pixels_per_point().unwrap_or(1.0);
@@ -845,7 +855,8 @@ impl PdfCraftApp {
         #[cfg(not(target_arch = "wasm32"))]
         self.poll_script_dialog(ctx);
         // Notices raised outside `ui` (opened files, the control channel) translate too.
-        let lang = i18n::Lang::from_pref(&self.language);
+        // An open Preferences window previews its language choice before OK.
+        let lang = i18n::Lang::from_pref(self.drawing_language());
         i18n::set_current(lang);
         self.apply_status_captions(lang);
         // Form date fields name months in the date language (Preferences ▸ Date format), which
@@ -934,9 +945,10 @@ impl PdfCraftApp {
         #[cfg(test)]
         self.injected_panic(crate::frame_guard::FramePart::Ui);
         let ctx = ui.ctx().clone();
-        // The preference can change the translation language immediately. Track font installation
-        // separately so that the next frame also uses the new language's font order.
-        let lang = i18n::Lang::from_pref(&self.language);
+        // The preference, or the open Preferences draft, can change the translation language
+        // immediately. Track font installation separately so that the next frame also uses the
+        // new language's font order.
+        let lang = i18n::Lang::from_pref(self.drawing_language());
         i18n::set_current(lang);
         if self.ui_font_language != Some(lang.code()) {
             crate::fonts::ui_fonts(lang).install(&ctx);

@@ -71,8 +71,8 @@ fn main() {
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
         .set_manifest(windows_manifest::WINDOWS_MANIFEST)
-        .set("ProductName", if nightly { "gdd AI pdf Nightly" } else { "gdd AI pdf" })
-        .set("FileDescription", if nightly { "gdd AI pdf Nightly PDF workbench" } else { "gdd AI pdf PDF workbench" })
+        .set("ProductName", if nightly { "朝晖文档 Nightly" } else { "朝晖文档" })
+        .set("FileDescription", if nightly { "朝晖文档 Nightly PDF workbench" } else { "朝晖文档 PDF workbench" })
         .set("LegalCopyright", "Copyright (c) the PdfCraft contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "gdd-ai-pdf.exe")
         .set("InternalName", "gdd-ai-pdf");

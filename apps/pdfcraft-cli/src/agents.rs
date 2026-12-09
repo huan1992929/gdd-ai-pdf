@@ -46,7 +46,7 @@ pub use agent_settings::read_settings;
 /// The id the gdd Launcher's app list names gdd AI pdf by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "gdd-ai-pdf";
 /// The app's name in messages and its default agent folder (`Documents/gdd/Agents/gdd AI pdf`).
-pub const APP_NAME: &str = "gdd AI pdf";
+pub const APP_NAME: &str = "朝晖文档";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "gdd-ai-pdf";
 
@@ -69,7 +69,7 @@ pub fn allowed_now() -> bool {
 pub fn settings_dir() -> Option<PathBuf> {
     use craft::settings::paths::{self, Portable, Probe};
     let portable = Portable { markers: &["portable.txt", "gdd-ai-pdf.portable"], dir: "gdd-ai-pdf-data" };
-    paths::resolve_named("gdd-ai-pdf", "gdd AI pdf", &portable, &craft::settings::Location::Auto, &Probe::default()).dir
+    paths::resolve_named("gdd-ai-pdf", "朝晖文档", &portable, &craft::settings::Location::Auto, &Probe::default()).dir
 }
 
 // ---- The open window ---------------------------------------------------------------------------
@@ -107,10 +107,10 @@ impl Window {
             return Err(format!("{} answered the challenge without a proof; the agent token was not used", self.addr));
         };
         if !security::proof_matches(&self.token, ProofRole::Server, &client_nonce, &server_nonce, &server_proof) {
-            return Err(format!("{} could not prove it holds gdd AI pdf's agent token; nothing was sent to it", self.addr));
+            return Err(format!("{} could not prove it holds 朝晖文档's agent token; nothing was sent to it", self.addr));
         }
         let proof = security::handshake_proof(&self.token, ProofRole::Client, &client_nonce, &server_nonce).map_err(|e| e.to_string())?;
-        round_trip(&mut conn, 0, security::AUTH_METHOD, json!({"proof": proof}))?.map_err(|e| format!("gdd AI pdf refused the agent token: {e}"))?;
+        round_trip(&mut conn, 0, security::AUTH_METHOD, json!({"proof": proof}))?.map_err(|e| format!("朝晖文档 refused the agent token: {e}"))?;
         self.conn = Some(conn);
         Ok(())
     }
@@ -119,7 +119,7 @@ impl Window {
     /// have run); the next call reconnects.
     pub fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
         if self.conn.is_none() {
-            self.connect().map_err(|e| format!("the gdd AI pdf window is not reachable: {e}; `{method}`: nothing was sent"))?;
+            self.connect().map_err(|e| format!("the 朝晖文档 window is not reachable: {e}; `{method}`: nothing was sent"))?;
         }
         let id = self.next_id;
         self.next_id = self.next_id.wrapping_add(1).max(1);
@@ -128,7 +128,7 @@ impl Window {
             Ok(answer) => answer,
             Err(e) => {
                 self.conn = None;
-                Err(format!("lost the connection to the gdd AI pdf window ({e}); `{method}` may or may not have run: check the window before retrying"))
+                Err(format!("lost the connection to the 朝晖文档 window ({e}); `{method}` may or may not have run: check the window before retrying"))
             }
         }
     }
@@ -200,24 +200,24 @@ fn tool_entries() -> Vec<Value> {
         json!({"name": FOLDERS_TOOL, "title": "Agent folders", "description": FOLDERS_TOOL_DESCRIPTION,
             "inputSchema": object(json!({}), vec![]), "annotations": read_only("Agent folders")}),
         json!({"name": "ui_state", "title": "Window state",
-            "description": "The open gdd AI pdf window: its documents (name, path, page count, dirty), the active document, page and zoom, mode, panels, open dialog and notices. Needs the open window (gdd Launcher › Settings › AI agents).",
+            "description": "The open 朝晖文档 window: its documents (name, path, page count, dirty), the active document, page and zoom, mode, panels, open dialog and notices. Needs the open window (gdd Launcher › Settings › AI agents).",
             "inputSchema": object(json!({}), vec![]), "annotations": read_only("Window state")}),
         json!({"name": "ui_inspect", "title": "Window controls",
-            "description": "The controls of the open gdd AI pdf window in tree order: id, role, label, value, rect (points), enabled, toggled, focused. Filter by query (words in the label), role or focused; limit caps the list. Needs the open window.",
+            "description": "The controls of the open 朝晖文档 window in tree order: id, role, label, value, rect (points), enabled, toggled, focused. Filter by query (words in the label), role or focused; limit caps the list. Needs the open window.",
             "inputSchema": object(json!({"query": {"type": "string"}, "role": {"type": "string"}, "focused": {"type": "boolean"}, "limit": {"type": "integer", "minimum": 1}}), vec![]),
             "annotations": read_only("Window controls")}),
         json!({"name": "ui_screenshot", "title": "Window screenshot",
-            "description": "A PNG of the open gdd AI pdf window, or of region {x, y, width, height} in points. Needs the open window.",
+            "description": "A PNG of the open 朝晖文档 window, or of region {x, y, width, height} in points. Needs the open window.",
             "inputSchema": object(json!({"region": {"type": "object", "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "width": {"type": "number"}, "height": {"type": "number"}}}}), vec![]),
             "annotations": read_only("Window screenshot")}),
         json!({"name": "ui_open", "title": "Open in the window",
-            "description": "Opens a file in the open gdd AI pdf window, as the person would. The file must be in the agent read folder (agent_folders). Needs the open window.",
+            "description": "Opens a file in the open 朝晖文档 window, as the person would. The file must be in the agent read folder (agent_folders). Needs the open window.",
             "inputSchema": object(json!({"path": {"type": "string"}}), vec!["path"]), "annotations": acting("Open in the window")}),
         json!({"name": "ui_command", "title": "Run a window command",
-            "description": "Runs a gdd AI pdf menu command by id in the open window, as the menu would (control_call with method ui.commands lists the ids and whether each can run now). Needs the open window.",
+            "description": "Runs a 朝晖文档 menu command by id in the open window, as the menu would (control_call with method ui.commands lists the ids and whether each can run now). Needs the open window.",
             "inputSchema": object(json!({"id": {"type": "string"}}), vec!["id"]), "annotations": acting("Run a window command")}),
         json!({"name": "control_call", "title": "Window control method",
-            "description": "Calls any method of the open gdd AI pdf window's control channel with raw params: ui.click, ui.key, ui.type, ui.set, ui.dialog.*, ui.pick, ui.commands, ui.quit and the others the automation README lists. Files stay inside the agent folders. Needs the open window.",
+            "description": "Calls any method of the open 朝晖文档 window's control channel with raw params: ui.click, ui.key, ui.type, ui.set, ui.dialog.*, ui.pick, ui.commands, ui.quit and the others the automation README lists. Files stay inside the agent folders. Needs the open window.",
             "inputSchema": object(json!({"method": {"type": "string"}, "params": {"type": "object"}}), vec!["method"]), "annotations": acting("Window control method")}),
     ]
 }
@@ -289,8 +289,7 @@ fn roots_for(folders: &AgentFolders, confine: bool) -> Result<Option<Arc<Automat
     let roots = AutomationRoots::new(folders.read.as_deref(), folders.write.as_deref())?;
     if roots.is_none() && confine {
         return Err(
-            "there is no agent folder (Documents/gdd/Agents/gdd AI pdf could not be made, and none is set in Preferences › AI Integrations)"
-                .into(),
+            "there is no agent folder (Documents/gdd/Agents/朝晖文档 could not be made, and none is set in Preferences › AI Integrations)".into()
         );
     }
     Ok(roots)
@@ -424,7 +423,7 @@ impl LiveSessions {
             return Ok(());
         }
         Err(
-            "this command was started with folders of its own (--automation-read-root/--automation-write-root), and the gdd AI pdf window holds agents to the agent folders of its Preferences › AI Integrations instead, so the window tools are off: start the command without those flags, or set the same folders there. The document tools work."
+            "this command was started with folders of its own (--automation-read-root/--automation-write-root), and the 朝晖文档 window holds agents to the agent folders of its Preferences › AI Integrations instead, so the window tools are off: start the command without those flags, or set the same folders there. The document tools work."
                 .into(),
         )
     }
@@ -439,7 +438,7 @@ impl Sessions for LiveSessions {
                 if self.session.is_some() && self.applied.as_ref().is_some_and(|(kept, confined)| *confined && *kept == folders) {
                     return self.session.as_mut().ok_or_else(|| "no session".to_string());
                 }
-                let roots = roots_for(&folders, true).map_err(|e| format!("gdd AI pdf's agent folders can't be used: {e}"))?;
+                let roots = roots_for(&folders, true).map_err(|e| format!("朝晖文档's agent folders can't be used: {e}"))?;
                 (folders, roots)
             }
         };
@@ -495,7 +494,7 @@ impl Sessions for LiveSessions {
             match self.live.resolve()? {
                 Route::Window(window) => window_content(window.lock().unwrap_or_else(PoisonError::into_inner).call(&method, params)?),
                 Route::Headless(_) => Err(format!(
-                    "{name} needs the open gdd AI pdf window, and this session works without one: open gdd AI pdf with AI agents on in gdd Launcher › Settings › AI agents. The document tools work here."
+                    "{name} needs the open 朝晖文档 window, and this session works without one: open 朝晖文档 with AI agents on in gdd Launcher › Settings › AI agents. The document tools work here."
                 )),
             }
         }))
@@ -503,7 +502,7 @@ impl Sessions for LiveSessions {
 
     fn instructions(&self) -> Option<&str> {
         Some(
-            "While gdd AI pdf's window is open and AI agents may use it (gdd Launcher › Settings › AI agents), ui_state, ui_inspect, \
+            "While 朝晖文档's window is open and AI agents may use it (gdd Launcher › Settings › AI agents), ui_state, ui_inspect, \
              ui_screenshot, ui_open, ui_command and control_call drive that window. The document tools work on documents this session \
              opens itself, not on the window's tabs: open and save files in the folders agent_folders names, and show a saved result in \
              the window with ui_open.",

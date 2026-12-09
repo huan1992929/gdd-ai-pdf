@@ -24,10 +24,10 @@ pub struct Link {
 
 /// In the order they are shown. Every link stays on this fork.
 pub const LINKS: &[Link] = &[
-    Link { command: "help.discord", label: "gdd AI pdf on GitHub", url: DISCORD, icon: "messages-square" },
-    Link { command: "help.app_page", label: "gdd AI pdf releases", url: "https://github.com/huan1992929/gdd-ai-pdf/releases", icon: "globe" },
-    Link { command: "help.github", label: "gdd AI pdf source", url: GITHUB, icon: "code-xml" },
-    Link { command: "help.website", label: "gdd AI pdf issues", url: "https://github.com/huan1992929/gdd-ai-pdf/issues", icon: "open" },
+    Link { command: "help.discord", label: "朝晖文档 on GitHub", url: DISCORD, icon: "messages-square" },
+    Link { command: "help.app_page", label: "朝晖文档 releases", url: "https://github.com/huan1992929/gdd-ai-pdf/releases", icon: "globe" },
+    Link { command: "help.github", label: "朝晖文档 source", url: GITHUB, icon: "code-xml" },
+    Link { command: "help.website", label: "朝晖文档 issues", url: "https://github.com/huan1992929/gdd-ai-pdf/issues", icon: "open" },
 ];
 
 pub fn for_command(id: &str) -> Option<&'static Link> {

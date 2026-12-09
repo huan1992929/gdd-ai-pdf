@@ -106,7 +106,7 @@ impl PdfCraftApp {
         let left = issues.len();
         self.notify(if left == 0 {
             crate::i18n::fmt(
-                tl!("gdd AI pdf's checks now find no problems for {level}. This is not a validator result. Save to keep the changes."),
+                tl!("朝晖文档's checks now find no problems for {level}. This is not a validator result. Save to keep the changes."),
                 &[("level", level.label())],
             )
         } else if left == 1 {
@@ -177,7 +177,7 @@ impl StackDialog for PdfaDialog {
                     }
                     Some(v) if v.is_empty() => {
                         Text::new(crate::i18n::fmt(
-                            tl!("gdd AI pdf's checks found no problems for {level}. This is not a validator result."),
+                            tl!("朝晖文档's checks found no problems for {level}. This is not a validator result."),
                             &[("level", f.level.label())],
                         ))
                         .show(ui);

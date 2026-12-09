@@ -76,13 +76,13 @@ exec /app/libexec/pdfcraft \
 WRAPPER
   chmod 755 "$WORK/stage/bin/pdfcraft"
   sed -e "s|^Icon=$APP_ID$|Icon=$FLATPAK_ID|" \
-      -e "s|^Name=gdd AI pdf$|Name=gdd AI pdf Nightly|" \
+      -e "s|^Name=朝晖文档$|Name=朝晖文档 Nightly|" \
       -e 's|^StartupWMClass=.*|StartupWMClass=com.gdd.aipdf.nightly|' \
       -e '/^MimeType=/d' \
       "$WORK/stage/share/applications/$APP_ID.desktop" >"$WORK/stage/share/applications/$FLATPAK_ID.desktop"
   rm -f "$WORK/stage/share/applications/$APP_ID.desktop"
   sed -e "s|<id>$APP_ID</id>|<id>$FLATPAK_ID</id>|g" \
-      -e "s|<name>gdd AI pdf</name>|<name>gdd AI pdf Nightly</name>|g" \
+      -e "s|<name>朝晖文档</name>|<name>朝晖文档 Nightly</name>|g" \
       -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$FLATPAK_ID.desktop</launchable>|g" \
       -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$FLATPAK_ID</icon>|g" \
       "$WORK/stage/share/metainfo/$APP_ID.metainfo.xml" >"$WORK/stage/share/metainfo/$FLATPAK_ID.metainfo.xml"
